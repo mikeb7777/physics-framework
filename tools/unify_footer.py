@@ -48,7 +48,7 @@ FOOTER = f'''<footer class="site-footer">
         <p>An independent research institute advancing theoretical physics through open science. We develop falsifiable predictions across cosmology, quantum mechanics and consciousness research, and we publish every result.</p>
         <p>Every contributor keeps full ownership of their work. All findings are freely available. Open to anyone.</p>
         <div class="sf-social">
-          <a href="https://www.instagram.com/eequalsicsquared?igsh=ZWFidnFyNTBheG4z" target="_blank" rel="noopener" class="instagram">{IG}Instagram</a>
+          <a href="https://www.instagram.com/eequalsicsquared/" target="_blank" rel="noopener" class="instagram">{IG}Instagram</a>
           <a href="https://www.youtube.com/@IC2ResearchInstitute" target="_blank" rel="noopener" class="youtube">{YT}YouTube</a>
           <a href="mailto:ic2.info@proton.me" class="email">{EM}ic2.info@proton.me</a>
         </div>

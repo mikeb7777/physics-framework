@@ -10,7 +10,8 @@ from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NOT_PAGES = {"404.html", "auth_callback.html", "cookie-consent-banner.html", "googleffcd006f464d7481.html",
-             "member-bio-template.html", "search.html", "unsubscribe.html"}
+             "member-bio-template.html", "search.html", "unsubscribe.html",
+             "quest-email-template.html", "quest-issue-1.html", "quest-issue-2.html", "simulations.html"}  # drafts and old copies
 old = json.load(open(os.path.join(ROOT, "search-index.json"), encoding="utf-8"))
 anchors = [e for e in old if "#" in e["u"]]
 order = [e["u"] for e in old if "#" not in e["u"]]
