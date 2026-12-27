@@ -871,3 +871,20 @@ footer.site-footer { background: #1a1d33 !important; color: #ffffff; margin: 0 !
 @media (max-width: 768px) {
   p a, li a, td a { overflow-wrap: anywhere; }   /* long URLs and emails wrap instead of running off a phone screen */
 }
+
+/* ---- Design review, 28 Dec 2026 ---- */
+/* Text must never touch the edge of the screen. */
+@media (max-width: 1240px) {
+  .homepage-hero .hero-content,
+  .past-events > .section-container,
+  .band-rule > .section-container { padding-left: 1.25rem; padding-right: 1.25rem; box-sizing: border-box; }
+}
+/* Validation: the status badge sat on top of the heading on phones. */
+@media (max-width: 768px) {
+  .live-badge-wrap { position: static !important; transform: none !important; margin-top: .75rem; text-align: center; }
+}
+/* A soft fade between pages, in browsers that support it. No script. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .18s; }
+}
