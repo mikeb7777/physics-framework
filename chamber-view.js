@@ -13,7 +13,7 @@
     // without 3D support, show a recording and put the controls away
     function recording() {
       $('ch-title').textContent = 'A recording of the chamber'; $('ch-status').textContent = 'This browser cannot run the live 3D view, so here is a short recording: one shell, then twelve clusters.';
-      var v = document.createElement('video'); v.src = 'sim-thumbs/c-chamber.mp4?v=2'; v.poster = 'sim-thumbs/c-chamber.jpg?v=2'; v.muted = v.loop = v.playsInline = v.controls = true;
+      var v = document.createElement('video'); v.src = 'sim-thumbs/c-chamber.mp4?v=3'; v.poster = 'sim-thumbs/c-chamber.jpg?v=3'; v.muted = v.loop = v.playsInline = v.controls = true;
       v.style.cssText = 'display:block;width:100%;height:100%;object-fit:contain'; $('c-chamber').replaceWith(v); v.play().catch(function () {});
       document.querySelectorAll('.ch-views,.ch-patterns,.ch-dial,.ch-options,.ch-key').forEach(function (e) { e.style.display = 'none'; });
     }

@@ -80,7 +80,7 @@ window._simInit.chamber = function () {
     tag.onerror = function () { document.getElementById('ch-title').textContent = 'The chamber could not load'; document.getElementById('ch-status').textContent = 'Refresh the page to try again.'; };
     document.head.appendChild(tag);
   }
-  load('cymatics-model.js?v=20261227b', function () { load('chamber-view.js?v=20261227b', function () { window.startChamber(); }); });
+  load('cymatics-model.js?v=20261227b', function () { load('chamber-view.js?v=20261227c', function () { window.startChamber(); }); });
 };
 
 ''' + s[j:]
@@ -139,7 +139,7 @@ s = s[:i] + '''<style id="chamber-model-style">
     ''' + s[j:]
 
 r('<span class="sg-label">Model · Acoustic chamber</span>', '<span class="sg-label">Sound without gravity</span>')
-r('c-chamber.jpg"', 'c-chamber.jpg?v=2"'); r('c-chamber.mp4"', 'c-chamber.mp4?v=2"')
+r('c-chamber.jpg"', 'c-chamber.jpg?v=3"'); r('c-chamber.mp4"', 'c-chamber.mp4?v=3"')
 
 # ── 2. charts that never drew, or stopped ──
 for a, b in (("fig2", "fig2b"), ("fig5", "fig5b")):
