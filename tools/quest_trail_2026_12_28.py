@@ -13,7 +13,7 @@ PAST=[ # date, kind, title, text, link, link text
 ('27 December 2026','fail','A claim fails','We test the numbers in the oldest light against a better satellite. They are not there. The claim is withdrawn, and the book is being revised.','validation.html#failed-prediction','See the result'),
 ]
 NEXT=[ # date, logo, title, id, question, what would show we are wrong, status
-('Early 2027','cerulean-phoenix','Cerulean Phoenix','COSMIC-008','Is there a pattern in the way the oldest light is polarized?','No pattern at the scale we named.','Simons Observatory, Chile. Written down in May 2026, not yet formally registered.'),
+('Early 2027','cerulean-phoenix','Cerulean Phoenix','COSMIC-008','Is there a pattern in the way the oldest light is polarized?','No pattern is found.','Simons Observatory, Chile. On record since May 2026. We have not yet published the exact scale or registered it, and until we do it cannot count as a test.'),
 ('2027','midnight-eridanus','Midnight Eridanus','COSMIC-005','Is dark energy, the push behind the expanding universe, changing over time?','It turns out to be constant after all.','DESI, Arizona. Registered in September 2026.'),
 ('Mid-2028','midnight-orion','Midnight Orion','COSMIC-007','Does the universe have a preferred direction?','It looks the same in every direction.','Rubin Observatory, Chile. Registered in September 2026.'),
 ]
