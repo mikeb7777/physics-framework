@@ -511,7 +511,7 @@
     <div class="figure-container">
       <div class="figure-title">Model: Where Particles Gather in a Resonating Sphere Without Gravity</div>
       <div class="highlight">
-        <p style="color:#1a1a2e;margin:0;font-size:1rem;line-height:1.85;"><strong style="color:#005ba5;font-weight:700;">What you are seeing:</strong> The chamber planned for the CYM-002 microgravity experiment: a 40 cm rigid-walled sphere with four transducers (gold) at the corners of a tetrahedron. The model builds the sound field inside the sphere from its resonant modes and moves each particle (green) with the acoustic radiation force, which pushes small particles toward the low-energy regions of the field. Faint blue points mark where the pressure is zero.<br><br>
+        <p style="color:#1a1a2e;margin:0;font-size:1rem;line-height:1.85;"><strong style="color:#005ba5;font-weight:700;">What you are seeing:</strong> The chamber planned for the CYM-002 microgravity experiment: a 40 cm rigid-walled sphere with eight transducers at the corners of a cube. All eight (gold) are driven for the shells, and one set of four for the clusters. The model builds the sound field inside the sphere from its resonant modes and moves each particle (green) with the acoustic radiation force, which pushes small particles toward the low-energy regions of the field. Faint blue points mark where the pressure is zero.<br><br>
         <strong style="color:#005ba5;font-weight:700;">Controls:</strong> The preset buttons tune the drive to the patterns in CYM-002 Predictions 1 to 3. Frequency sets the drive directly. Earth gravity shows why the experiment needs microgravity: at these frequencies gravity outweighs the acoustic force and the particles fall.<br><br>
         <strong style="color:#005ba5;font-weight:700;">This is standard acoustics.</strong> It makes no framework assumptions. The predictions made from it are on the <a href="testing-schedule.html#cymatics-prediction" style="color:#005ba5;font-weight:600;">Testing Schedule</a>, and the experiment is described on the <a href="program-cymatics.html" style="color:#005ba5;font-weight:600;">program page</a>.</p>
       </div>
@@ -543,7 +543,7 @@
         </div>
         <div id="ch-status" style="text-align:center;margin-top:8px;font-family:'Courier New',monospace;font-size:0.82em;color:#86f5b8;">Open this panel to load the chamber model.</div>
       </div>
-      <div class="figure-caption">In the single-shell mode, water mist collects on a sphere at 0.59 of the radius, inside the pressure node at 0.70, because the radiation force also depends on how the air moves; polystyrene beads in water sit almost on the node. Tuned 0.2% below that mode, mist gathers into four clusters facing the transducers. At the next two resonances it forms twelve and then twenty-four clusters. The shell modes are not harmonics: two and three shells appear at 1.72 and 2.43 times the first shell frequency. The model assumes rigid walls, a chamber quality factor of 1,000 and a 3 kPa pressure amplitude. In water an acrylic wall is not rigid, so the water results are indicative only. The model code is open: <a href="cymatics-model.js" style="color:#005ba5;">cymatics-model.js</a>.</div>
+      <div class="figure-caption">In the single-shell mode, water mist collects on a sphere at 0.59 of the radius, inside the pressure node at 0.70, because the radiation force also depends on how the air moves; in this rigid-wall model, polystyrene beads in water sit almost on the node. With four transducers tuned 0.2% below that mode, mist gathers into four clusters facing the transducers. At the next two resonances it forms twelve and then twenty-four clusters. The shell modes are not harmonics: two and three shells appear at 1.72 and 2.43 times the first shell frequency. The model assumes rigid walls, a chamber quality factor of 1,000 and a 3 kPa pressure amplitude. In water a thin wall is not rigid, so the positions shown for beads in water do not apply to a real thin-walled sphere. The model code is open: <a href="cymatics-model.js" style="color:#005ba5;">cymatics-model.js</a>.</div>
     </div>
 
 
@@ -2960,7 +2960,7 @@ window._simInit.chamber = function () {
   var status = document.getElementById('ch-status');
   status.textContent = 'Loading the chamber model...';
   var tag = document.createElement('script');
-  tag.src = 'cymatics-model.js';
+  tag.src = 'cymatics-model.js?v=20261227';
   tag.onload = start;
   tag.onerror = function () { status.textContent = 'The chamber model could not load. Refresh the page to try again.'; };
   document.head.appendChild(tag);
@@ -2978,8 +2978,12 @@ window._simInit.chamber = function () {
       shell1: M.modeX(0, 1), shell2: M.modeX(0, 2), shell3: M.modeX(0, 3),
       four: M.modeX(0, 1) * 0.998, twelve: M.modeX(3, 1), twentyfour: M.modeX(4, 1)
     };
-    var q = [0, 1, 2, 3].map(function () { return { re: 1, im: 0 }; });
-    var state = { medium: 'mist', x: PRESETS.shell1, gravity: false };
+    // all eight transducers for the shells, one tetrahedral set of four for the clusters
+    var CUBE = M.TETRA.concat(M.TETRA.map(function (v) { return v.map(function (u) { return -u; }); }));
+    var SY = { 4: M.TETRA.map(M.ylmAt), 8: CUBE.map(M.ylmAt) };
+    var FOUR = { four: 1, twelve: 1, twentyfour: 1 };
+    function drive(n) { return CUBE.slice(0, n).map(function () { return { re: 1, im: 0 }; }); }
+    var state = { medium: 'mist', x: PRESETS.shell1, gravity: false, n: 8 };
     var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var wrap = document.getElementById('w-chamber'), canvas = document.getElementById('c-chamber');
     var acc = wrap.closest('.foundation-accordion');
@@ -3032,7 +3036,8 @@ window._simInit.chamber = function () {
     });
     scene.add(new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), new THREE.MeshBasicMaterial({ color: 0x9fd8c0, transparent: true, opacity: 0.035, depthWrite: false, side: THREE.BackSide })));
     var tMat = new THREE.MeshBasicMaterial({ color: 0xf0a13a });
-    M.TETRA.forEach(function (v) { var m = new THREE.Mesh(new THREE.SphereGeometry(0.045, 20, 14), tMat); m.position.set(v[0], v[1], v[2]); scene.add(m); });
+    var tOff = new THREE.MeshBasicMaterial({ color: 0x4a4438 });
+    var speakers = CUBE.map(function (v) { var m = new THREE.Mesh(new THREE.SphereGeometry(0.045, 20, 14), tMat); m.position.set(v[0], v[1], v[2]); scene.add(m); return m; });
 
     var dotCanvas = document.createElement('canvas'); dotCanvas.width = dotCanvas.height = 64;
     var g2 = dotCanvas.getContext('2d'), gr = g2.createRadialGradient(32, 32, 0, 32, 32, 32);
@@ -3078,7 +3083,8 @@ window._simInit.chamber = function () {
     function compute(fine) {
       var md = MEDIA[state.medium];
       var con = M.contrast(md.fluid, M.particleProps(md.particle, md.R, md.fluid));
-      field = M.field({ X: state.x, Q: Q, q: q, f1: con.f1, f2: con.f2, N: fine ? 48 : 30 });
+      speakers.forEach(function (m, i) { m.material = i < state.n ? tMat : tOff; });
+      field = M.field({ X: state.x, Q: Q, q: drive(state.n), sy: SY[state.n], f1: con.f1, f2: con.f2, N: fine ? 48 : 30 });
       budget = M.forceBudget({ fluid: md.fluid, particle: md.particle, R: md.R, f: fOf(state.x), p0: P0 });
       var nodes = M.nodePoints(field, 0.035, 30000);
       nodeGeo.setAttribute('position', new THREE.BufferAttribute(nodes, 3));
@@ -3087,7 +3093,7 @@ window._simInit.chamber = function () {
         var name = sh.n === 0 ? 'uniform compression' : (sh.l === 0 ? (sh.n === 1 ? 'one-shell mode' : sh.n + '-shell mode') : 'l = ' + sh.l + ' mode');
         return name + ' ' + Math.round(sh.share * 100) + '%';
       });
-      status.textContent = hz(fOf(state.x)) + ' · ka ' + state.x.toFixed(3) + ' · field: ' + top.join(', ') +
+      status.textContent = (state.n === 8 ? 'Eight' : 'Four') + ' transducers · ' + hz(fOf(state.x)) + ' · ka ' + state.x.toFixed(3) + ' · field: ' + top.join(', ') +
         (state.gravity ? ' · Earth gravity is ' + budget.ratio.toFixed(1) + ' times the peak acoustic force' : ' · microgravity');
       freqVal.textContent = hz(fOf(state.x));
     }
@@ -3112,7 +3118,7 @@ window._simInit.chamber = function () {
     document.querySelectorAll('.ch-preset').forEach(function (b) {
       b.addEventListener('click', function () {
         var key = b.getAttribute('data-preset');
-        state.x = PRESETS[key]; markPreset(key); syncSlider(); compute(true); scatter(); step(160);
+        state.x = PRESETS[key]; state.n = FOUR[key] ? 4 : 8; markPreset(key); syncSlider(); compute(true); scatter(); step(160);
       });
     });
 

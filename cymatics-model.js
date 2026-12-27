@@ -333,7 +333,7 @@
 
   root.SphereModel = {
     L_MAX, X_MAX, GROUPS, TETRA, groupIndex, modeX, jl, djl,
-    coupling, field, sampleForce, nodePoints,
+    coupling, field, ylmAt, sampleForce, nodePoints,
     FLUIDS, particleProps, contrast, forceBudget,
   };
 })(typeof window !== 'undefined' ? window : globalThis);
