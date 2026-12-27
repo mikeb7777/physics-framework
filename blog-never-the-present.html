@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>You Never Experience the Present | Ic² Research Institute</title>
+  <meta name="description" content="What you are calling &quot;now&quot; was over before you had it, it is not an instant but a window a few hundred milliseconds wide, and your brain finished writing it after the fact. What the delay buys you, and where physics runs out of answers." />
+  
+  <!-- AOS Animation Library -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" />
+  
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    :root {
+      --primary-color: #8B0000;
+      --secondary-color: #2c3e50;
+      --text-dark: #2c3e50;
+      --text-light: #4f5d6b;
+      --bg-light: #f8f9fa;
+      --max-width: 1200px;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      line-height: 1.6;
+      color: var(--text-dark);
+      background: var(--bg-light);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      scroll-behavior: smooth;
+    }
+    
+    /* Unified Header */
+    .site-header {
+      background: white;
+      border-bottom: 1px solid #e0e0e0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+    
+    .header-container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .site-logo img {
+      height: 50px;
+      width: auto;
+      display: block;
+    }
+    
+    .site-logo a {
+      display: block;
+      text-decoration: none;
+    }
+    
+    .main-navigation ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+    
+    .main-navigation a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+    
+    .main-navigation a:hover {
+      color: var(--primary-color);
+    }
+
+    /* Hamburger Menu */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 4px;
+      padding: 8px;
+    }
+
+    .hamburger span {
+      width: 25px;
+      height: 3px;
+      background: var(--primary-color);
+      border-radius: 3px;
+      transition: all 0.3s ease;
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(7px, 7px);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(6px, -6px);
+    }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 73px;
+      left: 0;
+      right: 0;
+      background: white;
+      border-bottom: 1px solid #e0e0e0;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      z-index: 999;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+
+    .mobile-menu.active {
+      max-height: 500px;
+    }
+
+    .mobile-menu ul {
+      list-style: none;
+      padding: 1rem;
+    }
+
+    .mobile-menu ul li {
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .mobile-menu ul li:last-child {
+      border-bottom: none;
+    }
+
+    .mobile-menu a {
+      display: block;
+      padding: 0.75rem 1rem;
+      color: var(--text-dark);
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .mobile-menu a:hover {
+      background: var(--bg-light);
+      color: var(--primary-color);
+    }
+    
+    /* Page Header */
+    .page-header {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      padding: 3rem 2rem;
+      text-align: center;
+      color: white;
+      border-radius: 0 0 8px 8px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      margin-bottom: 3rem;
+    }
+    
+    .page-header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .page-header p {
+      font-size: 1.1rem;
+      opacity: 0.95;
+      max-width: 800px;
+      margin: 0 auto;
+      color: rgba(255,255,255,0.9);
+    }
+
+    
+
+    /* The desk sits in the title panel, feathered into the panel's own navy,
+       which is the only background dark enough for its edges to disappear
+       into. It keeps clear of the centred text rather than sitting behind it,
+       so nothing is cropped through the figure, and it steps aside entirely
+       when the panel is too narrow to hold both. */
+    .page-header { min-height: 400px; }
+    .ph-desk {
+      position: absolute;
+      top: 50%;
+      right: 2%;
+      transform: translateY(-50%);
+      width: min(21%, 258px);
+      aspect-ratio: 880 / 1101;
+      z-index: 1;
+      pointer-events: none;
+      /* Four masks intersecting: the ellipse does the general dissolve, then
+         one ramp each for the left, the top and the bottom, which are the
+         edges that still showed a line against the panel. */
+      -webkit-mask-image:
+        radial-gradient(ellipse 70% 74% at 54% 50%, #000 0%, rgba(0,0,0,.96) 28%, rgba(0,0,0,.5) 64%, transparent 98%),
+        linear-gradient(to right, transparent 0%, rgba(0,0,0,.35) 12%, #000 34%),
+        linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.4) 10%, #000 26%, #000 74%, rgba(0,0,0,.4) 90%, transparent 100%);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        radial-gradient(ellipse 70% 74% at 54% 50%, #000 0%, rgba(0,0,0,.96) 28%, rgba(0,0,0,.5) 64%, transparent 98%),
+        linear-gradient(to right, transparent 0%, rgba(0,0,0,.35) 12%, #000 34%),
+        linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.4) 10%, #000 26%, #000 74%, rgba(0,0,0,.4) 90%, transparent 100%);
+      mask-composite: intersect;
+    }
+    .ph-desk img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: .95; }
+    .page-header h1, .page-header p, .page-header .ph-cta { position: relative; z-index: 2; }
+    .page-header > p { max-width: 600px; }
+    .ph-invite {
+      font-size: 1rem !important;
+      color: rgba(255,255,255,.78) !important;
+      max-width: 560px !important;
+      margin: 1rem auto 0 !important;
+    }
+    .ph-cta {
+      display: inline-block;
+      margin-top: 1.4rem;
+      padding: .7rem 1.6rem;
+      border-radius: 6px;
+      background: #8B0000;
+      color: #fff;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background .3s, transform .2s;
+    }
+    .ph-cta:hover { background: #6d0000; transform: translateY(-2px); }
+    @media (max-width: 1320px) {
+      .ph-desk { display: none; }
+      .page-header { min-height: 0; }
+    }
+
+    /* Main Content */
+    .blog-container {
+      flex: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 2rem 4rem;
+      width: 100%;
+    }
+
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+    /* Blog Index */
+    .blog-index {
+      background: white;
+      border-radius: 8px;
+      padding: 2.5rem;
+      margin-bottom: 3rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+    
+    .blog-index h2 {
+      font-size: 1.8rem;
+      color: var(--text-dark);
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid var(--primary-color);
+    }
+    
+    .index-item {
+      padding: 1.5rem 0;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    
+    .index-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    
+    .index-item:first-of-type {
+      padding-top: 0;
+    }
+    
+    .index-meta {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    
+    .index-category {
+      display: inline-block;
+      padding: 0.3rem 0.8rem;
+      background: var(--primary-color);
+      color: white;
+      border-radius: 15px;
+      font-size: .8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .index-date {
+      color: var(--text-light);
+      font-size: .875rem;
+    }
+    
+    .index-item h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+      line-height: 1.3;
+    }
+    
+    .index-item h3 a {
+      color: var(--text-dark);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    
+    .index-item h3 a:hover {
+      color: var(--primary-color);
+    }
+    
+    .index-item p {
+      color: #45525f;
+      line-height: 1.65;
+      margin: 0;
+      font-size: 1rem;
+    }
+    
+    /* Blog Post Styling */
+    .blog-post {
+      background: white;
+      border-radius: 8px;
+      padding: 3rem;
+      margin-bottom: 3rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+    
+    .post-meta {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid #e0e0e0;
+      flex-wrap: wrap;
+    }
+    
+    .post-category {
+      display: inline-block;
+      padding: 0.4rem 1rem;
+      background: var(--primary-color);
+      color: white;
+      border-radius: 20px;
+      font-size: .875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .post-date {
+      color: var(--text-light);
+      font-size: .875rem;
+      display: flex;
+      align-items: center;
+    }
+    
+    .post-author {
+      color: var(--text-light);
+      font-size: .875rem;
+      display: flex;
+      align-items: center;
+    }
+    
+    .blog-post h2 {
+      font-size: 2rem;
+      color: var(--text-dark);
+      margin-bottom: 0.5rem;
+      line-height: 1.3;
+    }
+    
+    .post-subtitle {
+      font-size: 1.1rem;
+      color: #45525f;
+      font-style: italic;
+      margin-bottom: 2rem;
+      max-width: 68ch;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .blog-post h3 {
+      font-size: 1.6rem;
+      color: var(--text-dark);
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    
+    .blog-post h4 {
+      font-size: 1.25rem;
+      color: var(--text-dark);
+      margin-top: 2rem;
+      margin-bottom: 0.8rem;
+    }
+    
+    .blog-post p,
+    .blog-post li {
+      margin-bottom: 1.2rem;
+      line-height: 1.8;
+      font-size: 1.1rem;
+    }
+    
+    .blog-post strong {
+      color: var(--text-dark);
+      font-weight: 600;
+    }
+    
+    .blog-post em {
+      font-style: italic;
+    }
+    
+    .highlight-box {
+      background: #f8f9fa;
+      border-left: 4px solid var(--primary-color);
+      padding: 1.5rem;
+      margin: 2rem 0;
+      border-radius: 4px;
+    }
+    
+    .highlight-box p:last-child {
+      margin-bottom: 0;
+    }
+    
+    .example-box {
+      background: #e8f4f8;
+      border-left: 4px solid #005ba5;
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+      border-radius: 4px;
+    }
+    
+    .example-box p:last-child {
+      margin-bottom: 0;
+    }
+    
+    .post-footer {
+      margin-top: 3rem;
+      padding: 1.5rem 1.75rem;
+      background: #4a5868;
+      border-radius: 6px;
+      font-size: .95rem;
+      color: rgba(255,255,255,0.88);
+    }
+
+    .post-footer a {
+      color: #f1e303;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .post-footer a:hover {
+      text-decoration: underline;
+    }
+
+    .post-footer strong {
+      color: white;
+    }
+    
+    /* Expand/Collapse Toggle */
+    .post-toggle {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+      margin-bottom: 1.5rem;
+    }
+    
+    .post-toggle h2 {
+      margin: 0;
+      flex: 1;
+    }
+    
+    .toggle-button {
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      flex-shrink: 0;
+      margin-left: 1rem;
+      font-size: 1.6rem;
+      line-height: 1;
+    }
+    
+    .toggle-button:hover {
+      background: #6d0000;
+      transform: scale(1.1);
+    }
+    
+    .toggle-button.collapsed::before {
+      content: '+';
+    }
+    
+    .toggle-button.expanded::before {
+      content: '−';
+    }
+    
+    .post-content {
+      max-height: 10000px;
+      overflow: hidden;
+      transition: max-height 0.5s ease, opacity 0.3s ease;
+      opacity: 1;
+    }
+    
+    .post-content {
+      overflow: hidden;
+      transition: max-height 0.6s ease, opacity 0.4s ease;
+      /* Long-form wants 60 to 75 characters a line. The card is wide enough
+         for 89, which is what made these posts tiring to read. */
+      max-width: 68ch;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* A diagram is not prose and does not want a 68-character measure. Once
+       there is room, let figures use the full width of the article, which is
+       the difference between labels at 9px and labels at 13px. */
+    @media (min-width: 1000px) {
+      .blog-post figure {
+        width: 740px;
+        /* not margin-left: these figures carry an inline margin shorthand,
+           which would win */
+        position: relative;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+    }
+
+    /* On a phone no arrangement makes a wide diagram legible in a 263px
+       column, so the figure opens on its own where it can be pinched. */
+    .blog-post figure a.fig-open { display: block; text-decoration: none; }
+    .blog-post figure a.fig-open img { display: block; }
+    .blog-post figure .fig-tap { display: none; }
+    @media (max-width: 720px) {
+      .blog-post figure .fig-tap {
+        display: block;
+        font-size: .8rem;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+        color: #8B0000;
+        font-weight: 700;
+        margin-top: .5rem;
+      }
+    }
+
+    .post-content.collapsed {
+      max-height: 0;
+      opacity: 0;
+    }
+
+    .post-content.expanded {
+      max-height: 20000px;
+      opacity: 1;
+      /* hidden overflow is only needed while the post is collapsing; once open
+         it would clip a figure that reaches past the prose measure */
+      overflow: visible;
+    }
+    
+    .expand-hint {
+      color: var(--text-light);
+      font-size: .875rem;
+      font-style: italic;
+      margin-top: 0.5rem;
+      display: block;
+    }
+    
+    .post-content.collapsed + .expand-hint {
+      display: block;
+    }
+    
+    .post-content.expanded + .expand-hint {
+      display: none;
+    }
+    
+    .cta-box {
+      background: linear-gradient(135deg, #005ba5 0%, #1a1d33 100%);
+      color: white;
+      padding: 2rem;
+      border-radius: 8px;
+      margin: 2rem 0;
+      text-align: center;
+    }
+    
+    .cta-box h4 {
+      color: white;
+      margin-top: 0;
+      margin-bottom: 1rem;
+    }
+    
+    .cta-box p {
+      margin-bottom: 1.5rem;
+    }
+    
+    .cta-button {
+      display: inline-block;
+      padding: 0.8rem 2rem;
+      background: white;
+      color: #005ba5;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+    
+    .cta-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    /* Footer */
+
+    .footer-bottom a:hover { opacity: 1; }
+
+    @media (max-width: 768px) {
+      .footer-container { grid-template-columns: 1fr; }
+    }
+    
+    @media (max-width: 768px) {
+      .main-navigation {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .mobile-menu {
+        display: block;
+      }
+
+      
+      .page-header h1 {
+        font-size: 1.8rem;
+      }
+      
+      .blog-index { padding: 1.5rem; }
+      
+      .blog-index h2 {
+        font-size: 1.6rem;
+      }
+      
+      .index-item h3 {
+        font-size: 1.1rem;
+      }
+      
+      .blog-post {
+        padding: 2rem 1.5rem;
+      }
+      
+      .blog-post h2 {
+        font-size: 1.6rem;
+      }
+    }
+
+  footer { background:#2c3e50; color:white; padding:2.5rem 2rem 1rem; }
+  .footer-container { display:grid; grid-template-columns:1fr auto 1fr; gap:4rem; max-width:1200px; margin:0 auto 2rem; align-items:start; }
+  .footer-section h3 { color:white; font-size:1rem; margin-bottom:1rem; }
+  .footer-section ul { list-style:none; }
+  .footer-section ul li { margin-bottom:.5rem; }
+  .footer-section a { color:rgba(255,255,255,.75); text-decoration:none; font-size:.875rem; transition:color .2s; }
+  .footer-section a:hover { color:white; }
+  .footer-icons { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1rem; align-self:center; }
+  .social-btn { display:inline-flex; align-items:center; gap:.75rem; padding:.75rem 1.5rem; border-radius:8px; transition:transform .2s,box-shadow .2s; text-decoration:none; font-weight:600; color:white; font-size:.95rem; min-width:180px; }
+  .social-btn:hover { transform:translateY(-3px); box-shadow:0 8px 20px rgba(0,0,0,.3); }
+  .social-btn.instagram { background:linear-gradient(45deg,#f09433,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888); }
+  .social-btn.youtube   { background:#FF0000; }
+  .social-btn.email     { background:#0072C6; }
+  .social-icon { width:24px; height:24px; }
+  .footer-links-group { display:flex; gap:1.5rem; justify-content:flex-end; }
+  .footer-links-group .footer-section { min-width:110px; }
+  .footer-bottom { max-width:1200px; margin:.5rem auto 0; padding-top:1rem; border-top:1px solid rgba(255,255,255,.1); text-align:center; color:rgba(255,255,255,.5); font-size:.8rem; }
+  .footer-bottom a { color:rgba(255,255,255,.6); text-decoration:none; }
+  .footer-bottom a:hover { color:white; }
+    /* Back to top */
+    .back-to-top { position: fixed; bottom: 2rem; right: 2rem; width: 44px; height: 44px; background: #8B0000; color: #ffffff; border: none; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.3); opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity 0.3s, transform 0.3s, visibility 0.3s, background 0.3s; z-index: 900; }
+    .back-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+    .back-to-top:hover { background: #6b0000; transform: translateY(-3px); }
+  </style>
+    <style id="title-cubes">
+      /* One Metatron's Cube drifting across the open area of the title panel,
+         the same figure as the Validation page header. It turns on its own
+         axis (inside the SVG) while it travels, passes beyond both edges, and
+         sits behind the text. Hidden on narrower screens, where the panel has
+         no open area to cross. */
+      .page-header, .page-hero { position: relative; isolation: isolate; overflow: hidden; }
+      .title-cube {
+        position: absolute; top: 50%; z-index: -1;
+        width: clamp(140px, 16vw, 210px); height: auto;
+        opacity: .38; pointer-events: none;
+        transform: translateY(-50%);
+        animation: cube-drift 150s linear -30s infinite alternate;
+      }
+      @keyframes cube-drift {
+        from { left: -14%; }
+        to   { left: 34%; }
+      }
+      @media (max-width: 1100px) { .title-cube { display: none; } }
+      @media (prefers-reduced-motion: reduce) { .title-cube { animation: none; left: 6%; } }
+    </style>
+    <link rel="stylesheet" href="site-consistency.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+    <link rel="icon" href="favicon.svg?v=rgb" type="image/svg+xml">
+    <link rel="icon" href="favicon.png?v=rgb" type="image/png" sizes="100x100">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=rgb">
+    <!-- seo:start -->
+    <link rel="canonical" href="https://eequalsicsquared.com/blog-never-the-present.html">
+    <meta property="og:site_name" content="Ic² Research Institute">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="You Never Experience the Present">
+    <meta property="og:description" content="What you are calling &quot;now&quot; was over before you had it, it is not an instant but a window a few hundred milliseconds wide, and your brain finished writing it after the fact. What the delay buys you, and where physics runs out of answers.">
+    <meta property="og:url" content="https://eequalsicsquared.com/blog-never-the-present.html">
+    <meta property="og:image" content="https://eequalsicsquared.com/share-card.jpg?v=rgb">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Ic² Research Institute. Information, connection, curiosity. eequalsicsquared.com">
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- seo:end -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "You Never Experience the Present", "description": "What you are calling \"now\" was over before you had it, it is not an instant but a window a few hundred milliseconds wide, and your brain finished writing it after the fact. What the delay buys you, and where physics runs out of answers.", "url": "https://eequalsicsquared.com/blog-never-the-present.html", "author": {"@type": "Person", "name": "Michael K. Baines"}, "publisher": {"@id": "https://eequalsicsquared.com/#organization"}, "datePublished": "2026-09-22"}</script>
+<style id="post-page">.post-page .blog-post{max-width:none}.post-page .toggle-button{display:none!important}.post-page .post-toggle{cursor:default;display:block}.post-page .post-toggle h1{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(1.9rem,5vw,2.9rem);line-height:1.15;color:#1a1a2e;margin:0 0 .6rem;text-wrap:balance}.post-page .post-content{max-height:none!important;opacity:1!important;overflow:visible!important}.post-page .crumb{margin:0 0 1rem}.post-page .crumb a,.post-nav a{color:#005ba5;font-weight:600}.post-nav{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:2.5rem 0 1rem;padding-top:1.5rem;border-top:3px solid #1a1a2e}.post-nav span{display:block;color:#4a5868;font-size:.95rem}</style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <!-- Unified Header -->
+  <header class="site-header">
+    <div class="header-container">
+      <div class="site-logo">
+        <a href="index.html">
+          <img src="ic2-logo.png" alt="Ic² Research Institute" />
+        </a>
+      </div>
+      <nav class="main-navigation" aria-label="Main navigation">
+        <ul>
+          <li><a href="framework.html">Framework</a></li>
+          <li><a href="book.html">Big TOE</a></li>
+          <li><a href="validation.html">Validation</a></li>
+          <li><a href="testing-schedule.html">Testing</a></li>
+          <li><a href="quest.html">Quest</a></li>
+          <li><a href="programs-gateway.html">Programs</a></li>
+          <li><a href="blog.html" aria-current="page">Blog</a></li>
+          <li><a href="discussions-page.html">Discussion</a></li>
+          <li><a href="about-page.html">About</a></li>
+          <li><a href="contribute.html">Contribute</a></li>
+          <li><a href="join.html">Join</a></li>
+          <li><a href="https://eequalsicsquared.zulipchat.com" target="_blank" rel="noopener" class="login-link"><span class="ml-word">Member </span>Login</a></li>
+        </ul>
+      </nav>
+      <!-- Hamburger Menu Button -->
+      <div class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu">
+    <ul>
+      <li><a href="framework.html">Framework</a></li>
+      <li><a href="book.html">Big TOE</a></li>
+      <li><a href="validation.html">Validation</a></li>
+      <li><a href="testing-schedule.html">Testing</a></li>
+      <li><a href="quest.html">Quest</a></li>
+      <li><a href="programs-gateway.html">Programs</a></li>
+      <li><a href="blog.html" aria-current="page">Blog</a></li>
+      <li><a href="discussions-page.html">Discussion</a></li>
+      <li><a href="about-page.html">About</a></li>
+      <li><a href="contribute.html">Contribute</a></li>
+      <li><a href="join.html">Join</a></li>
+      <li><a href="https://eequalsicsquared.zulipchat.com" target="_blank" rel="noopener" class="login-link"><span class="ml-word">Member </span>Login</a></li>
+    </ul>
+  </div>
+  
+  <main class="blog-container post-page" id="main-content" tabindex="-1">
+<p class="crumb"><a href="blog.html">All articles</a></p>
+<article id="never-the-present" class="blog-post">
+      <div class="post-meta">
+        <span class="post-category">Philosophy of Science</span>
+        <span class="post-author">By Michael K. Baines</span>
+        <span class="post-date">September 22, 2026</span>
+      </div>
+
+      <div class="post-toggle">
+        <div>
+          <h1>You Never Experience the Present</h1>
+          <p class="post-subtitle">What you are calling "now" was over before you had it, it is not an instant but a window, and your brain finished writing it after the fact.</p>
+        </div>
+        
+      </div>
+
+      <div class="post-content expanded" id="never-the-present-content">
+
+        <p>The light from this screen reached your eyes in a few billionths of a second. Your brain then took something closer to a tenth of a second to turn it into the sentence you're reading. Signals need about seventy to a hundred milliseconds just to arrive in the visual cortex, and conscious perception takes longer still.</p>
+
+        <p>So you've never seen anything at the moment it happened. Everything you've ever witnessed, you witnessed late.</p>
+
+        <p>Sit with that for a second before moving on. Not some things. Every sunset, every face across a table, every word anyone's ever said to you, all of it delivered after the fact.</p>
+
+        <p>That much is old news, and it's the least interesting part. The strange part is what your brain does to cover it up.</p>
+
+        <h3>Now Has a Width</h3>
+
+        <p>Ask what the present is, and the obvious answer is: an instant. A dimensionless point separating what has happened from what has not.</p>
+
+        <p>Nothing in your experience corresponds to that. A point has no duration, and a system with no duration cannot integrate a signal, compare two sounds, or produce an experience of anything at all. Whatever "now" is for you, it takes time.</p>
+
+        <p>The psychologist E. Robert Kelly named this in 1882 and William James made it famous: the <strong>specious present</strong>.<sup><a href="#pres-ref-1">[1]</a></sup> Not a knife edge but a window, with a real width.</p>
+
+        <p>How wide? The estimates are all over the map. James entertained figures as long as a dozen seconds. Work on subjective rhythm suggests something nearer three seconds. Brief-presentation studies push it down to under a second, and some estimates reach a few hundred milliseconds.</p>
+
+        <p>The scatter isn't a flaw in the measurement. It's the finding. The window is not one fixed thing. It stretches and contracts depending on the task, the sense involved, and what you're attending to. Vision and hearing are bound into a single event only if they fall within a <strong>temporal binding window</strong>, and that window can be narrowed with training.</p>
+
+        <p>Your "now" isn't a slice of time. It's an adjustable aperture.</p>
+
+        <p>That's the right word for it. A photograph isn't taken at an instant either. The shutter stays open for a while, and whatever moves during that time is gathered into a single image. Your present works the same way, and like a photographer, your brain changes the exposure to suit the light.</p>
+
+        <figure style="margin: 2rem 0; text-align: center;">
+          <a class="fig-open" href="time-specious-present.svg" target="_blank" rel="noopener" aria-label="Open figure 1 full size"><img src="time-specious-present.svg" alt="Two panels. Above, the familiar picture: a line with the past to the left, the future to the right, a marker at t equals zero, and arrows flowing right to left as events pass from future into past. Below, what perception delivers: the experienced present is a band with real width lying entirely to the left of t equals zero, separated from it by the roughly one tenth of a second it takes anything to become conscious, and the band's width keeps changing." style="width: 100%; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.2);"></a>
+          <span class="fig-tap">Tap to open full size</span>
+          <figcaption style="font-size: .95rem; color: #5a6878; margin-top: 0.75rem; line-height: 1.6;">Figure 1: The top panel is the picture everyone carries. The bottom panel is the one the evidence supports. Nothing you are experiencing sits at t&nbsp;=&nbsp;0; all of it lies behind the line, and the window keeps changing width.<br><span style="display:inline-block;margin-top:.45rem;"><a href="visualizations.html#now-window" style="color:#8B0000;font-weight:700;border-bottom:1px solid rgba(139,0,0,.35);text-decoration:none;">Try it: move the delay and the width yourself &rarr;</a></span></figcaption>
+        </figure>
+
+        <h3>Your Brain Edits Backward</h3>
+
+        <p>Here's where it stops being just a lag and starts being a construction.</p>
+
+        <p>Show someone a dot in one place, then a dot nearby a fraction of a second later, and they don't see two dots. They see one dot moving. Now consider what that requires. The experience of the dot traveling <em>toward</em> the second position has to be constructed after the second dot appears. The brain reported motion through a place and time where nothing was ever shown, and it could only do so by waiting.</p>
+
+        <p>Read that again slowly, because the order is the strange part. The movement you saw between the two dots was put together after the second dot had already appeared. Your brain showed you a smooth journey through a place where nothing was ever displayed, and it couldn't have done so until it knew where the journey ended.</p>
+
+        <p>This sounds like fiction. It isn't. It's one of the most reliably reproduced effects in all of perception, and you have watched it happen every time a cursor jumps across a screen and you see it travel.</p>
+
+        <figure style="margin: 2rem 0; text-align: center;">
+          <a class="fig-open" href="time-postdiction.svg" target="_blank" rel="noopener" aria-label="Open figure 2 full size"><img src="time-postdiction.svg" alt="A chart with time running left to right and screen position bottom to top. Two dots are all that is ever displayed: one at time t one, a second at a different position at time t two, with nothing between them. What is experienced is a single dot travelling smoothly from the first position to the second, and an arrow pointing back in time from t two shows that the journey can only have been assembled after the second dot appeared." style="width: 100%; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.2);"></a>
+          <span class="fig-tap">Tap to open full size</span>
+          <figcaption style="font-size: .95rem; color: #5a6878; margin-top: 0.75rem; line-height: 1.6;">Figure 2: Two flashes are all that is ever shown. The smooth journey between them is written afterwards, backwards, into a stretch of time that had already passed, which is why the red arrow points the way it does.<br><span style="display:inline-block;margin-top:.45rem;"><a href="visualizations.html#phi-motion" style="color:#8B0000;font-weight:700;border-bottom:1px solid rgba(139,0,0,.35);text-decoration:none;">Try it: watch your own brain fill the gap &rarr;</a></span></figcaption>
+        </figure>
+
+        <p>This is <strong>postdiction</strong>: a later event changing what you consciously experience of an earlier one. The same thing shows up when a moving object appears to lead a flash that was physically aligned with it, and in the cutaneous rabbit, where a series of taps on the wrist and elbow is felt as something hopping up the arm, including at spots never touched.<sup><a href="#pres-ref-2">[2]</a></sup></p>
+
+        <p>Recent work has been mapping when the brain does this and why. A 2026 study in <em>Scientific Reports</em> found that crossmodal postdiction follows causal inference: your brain revises the past when doing so produces a more coherent account of what caused what.<sup><a href="#pres-ref-3">[3]</a></sup> And in a 2026 viewpoint, Zhuanghua Shi and Virginie van Wassenhove describe the field's shift away from the idea of a central internal clock toward timing as active inference, crediting the brain with what they call a remarkable ability to rewrite recent history through postdictive inference in order to maintain a unified "now."<sup><a href="#pres-ref-4">[4]</a></sup></p>
+
+        <p>Read that again, because it's the whole thesis in one line. <strong>The unity of your present moment is maintained by editing.</strong></p>
+
+        <h3>Because It Is Always Guessing Ahead</h3>
+
+        <p>The editing is possible because the brain isn't waiting passively for input. It's running ahead of the world, predicting what's about to arrive, and then correcting itself.</p>
+
+        <p>That's no longer a philosophical position. It's measurable. In 2025, Grabenhorst, Poeppel and Michalareas recorded brain activity while people waited for sounds and flashes that could arrive at various times.<sup><a href="#pres-ref-5">[5]</a></sup> Two results matter here. First, people's reaction times tracked the full <strong>probability density</strong> of when the event might occur, rather than the simpler statistic the field had long assumed. Second, <em>before the stimulus arrived</em>, oscillations in the alpha and beta ranges already encoded that probability distribution, across three distinct cortical areas, and those signals predicted how fast the person would respond.</p>
+
+        <p>Consider what that requires. Before the sound played, the brain was already holding a distribution over when it might arrive, and you can read that distribution off the oscillations.</p>
+
+        <p>Your brain holds a live, updating map of when things are likely to happen next. Your sense that time is flowing is what that machinery feels like from the inside.</p>
+
+        <h3>Husserl Had the Shape of It a Century Early</h3>
+
+        <p>Edmund Husserl, working with nothing but careful introspection, argued that the present has three parts rather than one: <strong>retention</strong>, the just-departed still held in the grip of awareness; the moment presented; and <strong>protention</strong>, the leaning-forward into what's about to happen.<sup><a href="#pres-ref-6">[6]</a></sup> Not memory and forecast bolted onto an instant, but constituents of the living present itself.</p>
+
+        <p>That structure has aged well. In <em>Constructing the Present</em> (Springer, 2025), Camden Alexander McKenna builds a full account on it, arguing that the experienced present is produced by the brain's continuous predictive activity, which he calls Temporality as Iterative Expectation Revision.<sup><a href="#pres-ref-7">[7]</a></sup> His striking claim is that the felt present arises from the <em>activity</em> of that process rather than from anything the process represents.</p>
+
+        <p>If that's right, the present isn't a thing your mind contains. It's something your mind is doing. Stop doing it and there's no now left over.</p>
+
+        <h3>And Physics Has No "Now" to Hand You</h3>
+
+        <p>If experience cannot supply a true instant, perhaps physics can. It can't, and the reason is over a century old.</p>
+
+        <p>In special relativity, simultaneity depends on motion. Two events that happen at the same time for you happen at different times for someone moving past you. There's no universal slice of "everywhere, right now" that all observers share. Whose present would it be?</p>
+
+        <p>That sounds like a technicality about fast-moving spaceships. It isn't. It means "now, everywhere" is not a fact about the universe at all. It's a fact about you, and about how you happen to be moving.</p>
+
+        <p>From there the arguments get genuinely unsettled, and it's worth being honest about that. The <strong>block universe</strong> reading treats past, present and future as equally real, with the flow of time as a fact about observers rather than about the universe. It's a serious position, and it isn't a proven one. Philosophers of physics continue to argue that relativity does not force it, and cosmology still finds a preferred cosmic time useful in practice.</p>
+
+        <p>The sharpest version of the puzzle lives in quantum gravity. The Wheeler-DeWitt equation, the canonical attempt to write quantum mechanics and general relativity in one breath, has no external time parameter in it at all. One response is that time is <strong>relational</strong>: not a background the universe sits in, but something that emerges from how the parts of a system change with respect to one another.</p>
+
+        <p>That idea has now touched an experiment. In 2026, a group led by Giovanni Barontini published work in <em>Physical Review Research</em> using a Bose-Einstein condensate split by an optical barrier into an observed and an unobserved region.<sup><a href="#pres-ref-8">[8]</a></sup> From the observed region's own entropy they constructed an internal time, and showed it could reliably order events there, with an effective equation reproducing the measured evolution.</p>
+
+        <p>It's important to say precisely what that's and is not. It's a controlled laboratory system in which relational time can be tested quantitatively, which is a real advance. It is not a demonstration that the universe works this way.</p>
+
+        <h3>A Heavier World, and the Clock You Cannot Feel</h3>
+
+        <p>If the present has no fixed width, and no universal instant to sit on, then a fair question is what happens to it somewhere else. Put someone on a super-Earth. Gravity is stronger. Does their time run differently?</p>
+
+        <p>Yes, exactly and calculably, and it is the least interesting part of the answer.</p>
+
+        <figure style="margin: 1.75rem 0; overflow-x: auto;">
+          <table style="width:100%; border-collapse:collapse; font-size:.95rem; line-height:1.6; min-width:30rem;">
+            <caption style="caption-side:top; text-align:left; font-size:.8rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#5a6878; padding-bottom:.6rem;">Standing on four worlds</caption>
+            <thead><tr>
+              <th style="padding:.5rem .8rem .5rem 0; border-bottom:1px solid #e3e9ee;" >&nbsp;</th>
+              <th style="padding:.5rem .8rem .5rem 0; border-bottom:1px solid #e3e9ee; text-align:right; font-variant-numeric:tabular-nums;" >Surface gravity</th>
+              <th style="padding:.5rem .8rem .5rem 0; border-bottom:1px solid #e3e9ee; text-align:right; font-variant-numeric:tabular-nums;" >Your clock, per year</th>
+              <th style="padding:.5rem .8rem .5rem 0; border-bottom:1px solid #e3e9ee; text-align:right; font-variant-numeric:tabular-nums;" >A 1.5 m fall</th>
+            </tr></thead>
+            <tbody>
+              <tr><td style="padding:.5rem .8rem .5rem 0; border-bottom:1px solid #e3e9ee;">Mars</td><td style="padding:.5rem .8rem .5rem 0; border-bottom:1px solid #e3e9ee; text-align:right; font-variant-numeric:tabular-nums;">3.7 m/s&sup2;</td><td style="padding:.5rem .8rem .5rem 0; border-bottom:1px solid #e3e9ee; text-align:right; font-variant-numeric:tabular-nums;">18 ms ahead</td><td style="padding:.5rem .8rem .5rem 0; border-bottom:1px solid #e3e9ee; text-align:right; font-variant-numeric:tabular-nums;">0.90 s</td></tr>
+              <tr style="background:#fdf6f6;"><td style="padding:.5rem .8rem .5rem 0; border-bottom:1px solid #e3e9ee;"><strong>Earth</strong></td><td style="padding:.5rem .8rem .5rem 0; border-bottom:1px solid #e3e9ee; text-align:right; font-variant-numeric:tabular-nums;"><strong>9.8 m/s&sup2;</strong></td><td style="padding:.5rem .8rem .5rem 0; border-bottom:1px solid #e3e9ee; text-align:right; font-variant-numeric:tabular-nums;"><strong>&mdash;</strong></td><td style="padding:.5rem .8rem .5rem 0; border-bottom:1px solid #e3e9ee; text-align:right; font-variant-numeric:tabular-nums;"><strong>0.55 s</strong></td></tr>
+              <tr><td style="padding:.5rem .8rem .5rem 0; border-bottom:1px solid #e3e9ee;">Super-Earth, 5 masses</td><td style="padding:.5rem .8rem .5rem 0; border-bottom:1px solid #e3e9ee; text-align:right; font-variant-numeric:tabular-nums;">21.8 m/s&sup2;</td><td style="padding:.5rem .8rem .5rem 0; border-bottom:1px solid #e3e9ee; text-align:right; font-variant-numeric:tabular-nums;">51 ms behind</td><td style="padding:.5rem .8rem .5rem 0; border-bottom:1px solid #e3e9ee; text-align:right; font-variant-numeric:tabular-nums;">0.37 s</td></tr>
+              <tr><td style="padding:.5rem .8rem .5rem 0; border-bottom:1px solid #e3e9ee;">Super-Earth, 10 masses</td><td style="padding:.5rem .8rem .5rem 0; border-bottom:1px solid #e3e9ee; text-align:right; font-variant-numeric:tabular-nums;">30.3 m/s&sup2;</td><td style="padding:.5rem .8rem .5rem 0; border-bottom:1px solid #e3e9ee; text-align:right; font-variant-numeric:tabular-nums;">100 ms behind</td><td style="padding:.5rem .8rem .5rem 0; border-bottom:1px solid #e3e9ee; text-align:right; font-variant-numeric:tabular-nums;">0.32 s</td></tr>
+            </tbody>
+          </table>
+          <figcaption style="font-size:.95rem; color:#5a6878; margin-top:0.75rem; line-height:1.6;">Radii of 1.5 and 1.8 Earths assumed. Clock rates are relative to an Earth-surface clock; the fall is from about hand height, starting from rest.</figcaption>
+        </figure>
+
+        <p>Live a full life on the heavier of those worlds and you come home about <strong>seven seconds</strong> younger than your twin. That is the entire gravitational effect on a human lifetime.</p>
+
+        <p>And here is the part that matters more than the number. <strong>They would never feel a moment of it.</strong> Not because seven seconds is small, but because there is nothing there to feel. Their clocks run slow, and so do their chemistry, their heartbeats and their neurons, all by precisely the same factor. Every measurement they could make of themselves comes out normal. A time dilation is never something you are in; it is only ever something that shows up when two clocks are compared. If you could feel it from the inside, relativity would be wrong.</p>
+
+        <h4>What would actually change is the speed of the world</h4>
+
+        <p>Your conscious delay is about a tenth of a second, and gravity does not touch it. What gravity sets is how fast everything else moves.</p>
+
+        <p>On the heavier super-Earth, a dropped glass reaches the floor in 0.32 seconds instead of 0.55. In the tenth of a second before you are conscious that it has slipped, it has fallen <strong>15 centimetres instead of five</strong>. Nothing about you has slowed down. The world has sped up, and the same fixed lag now costs three times the distance.</p>
+
+        <p>That, and not the seven seconds, is what living under heavier gravity would feel like: an aperture of unchanged width, pointed at a world that arrives sooner. Whether brains raised there would narrow that window in response is a fair guess and nothing more. It follows the same logic as the flicker-fusion pattern, where smaller and faster-burning animals sample more finely, but nobody has raised anything at two gravities for a lifetime and measured it.</p>
+
+        <h4>The part nobody mentions about spaceflight</h4>
+
+        <p>Orbit is stranger, because two effects pull against each other. Height lifts you out of the potential well and speeds your clock up. Orbital speed slows it down. For a circular orbit both depend only on the radius, so somewhere they cancel exactly, and they do: at <strong>3,186 kilometres</strong> above the surface, an orbiting clock and a surface clock keep identical time.</p>
+
+        <p>The Space Station flies at 408 km, well below that line, so speed wins: it loses about 24.6 microseconds a day. Over Scott Kelly's 340 days in orbit that is roughly <strong>8 milliseconds</strong> of a life not lived. GPS satellites at 20,200 km are far above the line, so height wins and their clocks gain about 38 microseconds a day, which is the correction mentioned earlier in this article.<sup><a href="#pres-ref-9">[9]</a></sup> Same physics, opposite sign, decided by nothing but how high you are.</p>
+
+        <p>Does the speed touch an astronaut's metabolism? No, and it cannot, for the same reason as before: if going fast altered your chemistry from the inside, you could measure your own motion without looking out of the window, and that is precisely what relativity says is impossible.</p>
+
+        <p>But something does. The NASA Twins Study flew one identical twin for a year and kept the other on the ground, which is about as clean a control as human biology ever gets.<sup><a href="#pres-ref-13">[13]</a></sup> It found real changes: gene expression shifted, telomeres lengthened in orbit and then shortened sharply on return, and there was metabolic evidence that his mitochondria were not running at full capacity. Around 90 percent of the gene expression changes reverted once he was home.</p>
+
+        <p>None of that is time dilation. It is weightlessness, radiation, carbon dioxide, disrupted sleep and sixteen sunrises a day. The instinct that something about spaceflight reaches into the body is right. It simply arrives by a different road than the clock.</p>
+
+        <p>Which leaves the thread this article keeps pulling. A super-Earth clock is slow only against ours. The Station's clock is slow against the ground, and fast against a GPS satellite, and at 3,186 kilometres it is neither. There is no rate a clock has by itself. There is only the rate it keeps against something else, which is the same shape as the specious present being a window rather than a point, and the same shape as postdiction being an ordering that only exists once there is a later event to order against.</p>
+
+        <h3>Does a Fly See You in Slow Motion?</h3>
+
+        <p>Everyone has a version of this. Flies are impossible to swat because they see us lumbering toward them. Dogs live in a different tempo. Cats have reflexes we can only envy. The measurements exist, some of them are genuinely startling, and they correct part of the story.</p>
+
+        <p>The measure is <strong>critical flicker fusion</strong>: the slowest flicker rate at which a blinking light stops looking like blinking and starts looking steady. Below that rate an animal sees the flashes. Above it, the flashes fuse. It is the closest thing we have to asking how many slices of the world a pair of eyes can deliver per second.</p>
+
+        <p>In 2013 Kevin Healy and colleagues gathered the figures for 34 vertebrate species and looked for the pattern.<sup><a href="#pres-ref-10">[10]</a></sup></p>
+
+        <figure style="margin: 1.75rem 0; overflow-x: auto;">
+          <table style="width:100%; border-collapse:collapse; font-size:1rem; line-height:1.6; min-width:22rem;">
+            <caption style="caption-side:top; text-align:left; font-size:.8rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#5a6878; padding-bottom:.6rem;">Slices per second</caption>
+            <tbody>
+              <tr><td style="padding:.5rem .8rem .5rem 0; border-bottom:1px solid #e3e9ee;">European eel</td><td style="padding:.5rem 0; border-bottom:1px solid #e3e9ee; text-align:right; font-variant-numeric:tabular-nums;">14 Hz</td></tr>
+              <tr><td style="padding:.5rem .8rem .5rem 0; border-bottom:1px solid #e3e9ee;">Loggerhead turtle</td><td style="padding:.5rem 0; border-bottom:1px solid #e3e9ee; text-align:right; font-variant-numeric:tabular-nums;">40 Hz</td></tr>
+              <tr><td style="padding:.5rem .8rem .5rem 0; border-bottom:1px solid #e3e9ee;">Cat</td><td style="padding:.5rem 0; border-bottom:1px solid #e3e9ee; text-align:right; font-variant-numeric:tabular-nums;">55 Hz</td></tr>
+              <tr style="background:#fdf6f6;"><td style="padding:.5rem .8rem .5rem 0; border-bottom:1px solid #e3e9ee;"><strong>You</strong></td><td style="padding:.5rem 0; border-bottom:1px solid #e3e9ee; text-align:right; font-variant-numeric:tabular-nums;"><strong>60 Hz</strong></td></tr>
+              <tr><td style="padding:.5rem .8rem .5rem 0; border-bottom:1px solid #e3e9ee;">Dog</td><td style="padding:.5rem 0; border-bottom:1px solid #e3e9ee; text-align:right; font-variant-numeric:tabular-nums;">80 Hz</td></tr>
+              <tr><td style="padding:.5rem .8rem .5rem 0; border-bottom:1px solid #e3e9ee;">Ground squirrel</td><td style="padding:.5rem 0; border-bottom:1px solid #e3e9ee; text-align:right; font-variant-numeric:tabular-nums;">120 Hz</td></tr>
+              <tr><td style="padding:.5rem .8rem .5rem 0;">Blowfly</td><td style="padding:.5rem 0; text-align:right; font-variant-numeric:tabular-nums;">about 265 Hz</td></tr>
+            </tbody>
+          </table>
+          <figcaption style="font-size:.95rem; color:#5a6878; margin-top:0.75rem; line-height:1.6;">Vertebrate figures from Healy and colleagues, 2013.<sup><a href="#pres-ref-10">[10]</a></sup> The blowfly comes from a separate line of work on insects and a different method, so read it as the right order of magnitude rather than a number measured the same way as the others.<sup><a href="#pres-ref-11">[11]</a></sup></figcaption>
+        </figure>
+
+        <p>The pattern Healy found is that this tracks body size and mass-specific metabolic rate, tilted by how much light the animal lives in. Small bodies burning fast in bright places take the most slices. Large bodies burning slowly in dim places take the fewest. Time perception, the authors suggest, may be a dimension of ecological niche that nobody had been counting.</p>
+
+        <p>So the fly is real. A blowfly samples the world something like four times more finely than you do, and a hand arriving at swatting speed is, to it, an object whose approach is generously reported. The dog is real too, and it explains something you may have seen: on the old cathode-ray televisions that refreshed around 50 times a second, dogs could see the flicker, because 50 sits below their threshold and well below their 80.</p>
+
+        <h4>The cat is where the story breaks</h4>
+
+        <p>Cats come in at 55 Hz. That is <em>below</em> ours. Whatever is behind a cat landing a paw on a moving object before you have finished seeing it move, it is not that cats receive more frames of the world than you do. They receive slightly fewer.</p>
+
+        <p>Which means that at least two different things have been getting the same name. How fast an animal <em>reacts</em> is mostly a matter of short nerve paths and fast muscle, and a spinal reflex does not wait for the brain to form a picture at all. How finely an animal <em>samples</em> is critical flicker fusion. A cat is unremarkable on the second and formidable on the first, and it took a measurement to separate them.</p>
+
+        <p>There is a third thing underneath both, and it is the one the question is really asking: what is it <em>like</em>? Does the fly's afternoon feel longer to the fly?</p>
+
+        <h4>The one time anyone tested the link</h4>
+
+        <p>That question cannot be asked of a fly, but a version of it can be asked of a person, and in 2007 Chess Stetson, Matthew Fiesta and David Eagleman did exactly that.<sup><a href="#pres-ref-12">[12]</a></sup> They dropped volunteers 31 meters into a safety net, which reliably produces the familiar report that everything slowed down. Each volunteer wore a chronometer on the wrist flashing a number and then its inverse, alternating just too fast to read. If frightened time really ran slower, the digits should have become readable.</p>
+
+        <p>They did not. Not for anyone. Temporal resolution did not improve at all, while the same volunteers estimated their own fall as lasting <strong>36 percent longer</strong> than they judged the identical falls of others.</p>
+
+        <p>Read that carefully, because it is the whole answer. Felt duration stretched. Sampling rate did not move. Subjective time is not one dial that speeds and slows; it is at least two things that come apart under load. And the stretching turned out to be built afterwards, out of unusually dense memory laid down during the fall, which is the same backwards construction the rest of this article is about.</p>
+
+        <p>So: do animals experience time differently? Their machinery demonstrably differs, by a factor of nearly twenty between an eel and a blowfly, and it differs in a way that tracks their size and their metabolism. Whether that adds up to a different <em>experience</em> is a separate claim, and the only direct test of that link, in the only species that can tell us what happened, found the two pulling apart. Flicker fusion is also a visual measure, which quietly biases it against animals that live by smell, or sound, or in the dark.</p>
+
+        <p>Which leaves the fly's afternoon exactly where this article leaves your own. We can measure the apparatus. We cannot get inside the thing it builds. You cannot introspect your own postdictive revisions, and you certainly cannot introspect a blowfly's.</p>
+
+        <h3>What This Is Not</h3>
+
+        <p>It would be easy to end on vertigo, and it would be wrong.</p>
+
+        <p>None of this says time is an illusion, that nothing is real, or that your senses are lying to you. The window, the delay and the editing aren't defects. <strong>They're what perception costs, and what it buys.</strong></p>
+
+        <p>A brain that refused to integrate over time couldn't hear a melody, only unrelated pitches. It couldn't understand speech, which depends on holding a syllable while the next one arrives. It couldn't catch a ball, because catching requires predicting where the ball will be rather than reporting where it was. The specious present isn't a flaw in an otherwise faithful instrument. It's the achievement that makes music, language and coordinated movement possible at all.</p>
+
+        <p>There's one genuinely humbling consequence, and Ernst Bloch put it best when he wrote about the darkness of the lived moment: the present is the one thing too close to be seen clearly. You can't introspect the postdictive revision that determined what you just saw. You can't feel the alpha-band distribution encoding when you expect the next sound. The machinery that builds your now isn't itself available in your now.</p>
+
+        <p>And here's why this is so hard to hold on to, even once you accept it. Even when it's explained to you, it's difficult to visualize, because the illusion of experience runs on the same hardware you use to experience reality. You're being asked to picture the machinery with the machinery.</p>
+
+        <p>The construction is invisible inside the thing it constructs.</p>
+
+        <h3>Why We Are Interested</h3>
+
+        <p>A word about where this started, since it was not with a paper. The thought that set it off is one of my own, and it's speculation rather than a finding: that time may not be a thing at all, but a relationship between things, with each thing tracing out its own line of time rather than all of us sharing one.</p>
+
+        <p>Two honest qualifications belong with that. The first is that it is not original to me. Leibniz argued against Newton that space and time are relations among objects rather than containers holding them; Ernst Mach pressed the same case; and it's carried on today by physicists including Julian Barbour and Carlo Rovelli. Reaching an idea independently isn't the same as discovering it, and the rule on this site is to say so.</p>
+
+        <p>The second is that part of it isn't speculation at all. In general relativity every object really does carry its own time along its worldline. How much time passes depends on the path taken, clocks that travel differently genuinely disagree when they're brought back together, and this is measured daily rather than argued about: the clocks aboard GPS satellites run fast relative to ours by roughly 38 microseconds a day, and if that were not corrected, positions would drift by something like ten kilometres every day.<sup><a href="#pres-ref-9">[9]</a></sup> There's no universal clock, and engineering already assumes there isn't.</p>
+
+        <p>What stays speculative is the stronger claim: that the relations are all there is, with no background time underneath them at all. That's the part nobody has established, and it's the part this framework is betting on.</p>
+
+        <p>This institute works on a framework in which information relationships are treated as more fundamental than the objects and the background they're usually described against. If that's the right way round, then time being relational rather than a container is the kind of result you would expect, and experiments like the cold-atom work are the kind of test that matters.</p>
+
+        <p>So is any of this settled? Some of it, and not the parts people usually assume. We hold ourselves to the rule this site runs on, so the grading is explicit.</p>
+
+        <p><strong>Solid:</strong> sensory delay, the temporal binding window, postdiction, predictive timing, and the differences in visual temporal resolution between species. These are measured, replicated, and not seriously disputed.</p>
+
+        <p><strong>Live and contested:</strong> whether the universe is a block, whether time is emergent, what the problem of time implies, and whether a faster eye means a slower-feeling world. Anyone who tells you these are settled is selling something.</p>
+
+        <p><strong>Ours, and untested:</strong> that information relationships are the substrate from which all of it emerges. That's a position, not a finding, and it'll be worth exactly what its predictions turn out to be worth.</p>
+
+        <p>So: do you ever experience the present?</p>
+
+        <p>If you mean an instant of physical time, no, and nothing could. If you mean the lived now, yes, but that now is a few hundred milliseconds to a few seconds wide, assembled from signals that already arrived late, revised in light of what came next, shaped by predictions your brain made before anything happened.</p>
+
+        <p>You've never experienced the present. You've experienced a very good reconstruction, delivered late, and labeled as live.</p>
+
+        <hr style="margin: 2rem 0; border: none; border-top: 2px solid #e0e0e0;">
+
+        <h3 id="pres-references">References</h3>
+
+        <p style="font-size:.875rem; line-height:1.8; color:#555;">
+          <span id="pres-ref-1">[1] Kelly, E. R. (1882). <em>The Alternative: A Study in Psychology</em>. London: Macmillan. Popularized in James, W. (1890), <em>The Principles of Psychology</em>, ch. XV.</span><br>
+          <span id="pres-ref-2">[2] Geldard, F. A., and Sherrick, C. E. (1972). "The cutaneous 'rabbit': a perceptual illusion." <em>Science</em> 178, 178&ndash;179.</span><br>
+          <span id="pres-ref-3">[3] "Causal inference shapes crossmodal postdiction in multisensory integration." <em>Scientific Reports</em> (2026).</span><br>
+          <span id="pres-ref-4">[4] Shi, Z., and van Wassenhove, V. (2026). "Viewpoint on Multisensory Time Perception." <em>Multisensory Research</em>.</span><br>
+          <span id="pres-ref-5">[5] Grabenhorst, M., Poeppel, D., and Michalareas, G. (2025). "Neural signatures of temporal anticipation in human cortex represent event probability density." <em>Nature Communications</em> 16, 2602.</span><br>
+          <span id="pres-ref-6">[6] Husserl, E. <em>On the Phenomenology of the Consciousness of Internal Time</em>.</span><br>
+          <span id="pres-ref-7">[7] McKenna, C. A. (2025). <em>Constructing the Present: An Investigation into Time-Consciousness</em>. Springer, Studies in Brain and Mind.</span><br>
+          <span id="pres-ref-8">[8] Barontini, G., et al. (2026). "Testing the problem of time with cold atoms." <em>Physical Review Research</em> 8, L022047. Preprint: arXiv:2509.07745.</span><br>
+          <span id="pres-ref-9">[9] Combined relativistic correction for GPS: about +45 microseconds per day from the weaker gravitational field, about &minus;7 from orbital speed, a net gain near 38 microseconds per day. See Pogge, R. W., "Real-World Relativity: The GPS Navigation System," Ohio State University.</span>
+          <span id="pres-ref-10">[10] Healy, K., McNally, L., Ruxton, G. D., Cooper, N., and Jackson, A. L. (2013). "Metabolic rate and body size are linked with perception of temporal information." <em>Animal Behaviour</em> 86(4), 685&ndash;696. Critical flicker fusion figures for 34 vertebrate species.</span>
+          <span id="pres-ref-11">[11] Insect figures originate with Autrum's work from 1949 and are reported in later reviews, which give the blowfly <em>Calliphora</em> around 265 Hz, diurnal insects a mean near 201 Hz and nocturnal insects near 70 Hz. Methods differ from the vertebrate studies, and measured values in insects rise substantially with light adaptation.</span>
+          <span id="pres-ref-12">[12] Stetson, C., Fiesta, M. P., and Eagleman, D. M. (2007). "Does Time Really Slow Down during a Frightening Event?" <em>PLoS ONE</em> 2(12), e1295.</span>
+          <span id="pres-ref-13">[13] Garrett-Bakelman, F. E., et al. (2019). "The NASA Twins Study: A multidimensional analysis of a year-long human spaceflight." <em>Science</em> 364(6436), eaau8650.</span>
+        </p>
+
+      </div>
+    <p class="post-subscribe" style="margin:1.5rem 0 0;padding-top:1rem;border-top:1px solid rgba(0,0,0,.08);font-size:1rem;">The next post, and each test result as it comes in, can come to you by email. <a href="subscribe.html" style="color:#8B0000;font-weight:700;">Subscribe to The Quest &rarr;</a></p>
+</article>
+<nav class="post-nav" aria-label="More articles"><div><span>Newer</span><a href="blog-changing-its-mind.html">How Often Does Physics Actually Change Its Mind?</a></div><div><span>Older</span><a href="blog-raise-your-vibration.html">Raise Your Vibration? What Resonance Really Does, and the Work It Cannot Skip</a></div><div><span>Everything</span><a href="blog.html">All articles</a></div></nav>
+</main>
+  
+  
+  <!-- subscribe-band -->
+  <section class="sub-band" aria-labelledby="sub-band-title">
+    <style>
+      .sub-band { background: #1a1d33; border-top: 4px solid #005ba5; padding: 2.75rem 1.5rem; }
+      .sub-band-inner { max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; align-items: center; justify-content: space-between; }
+      .sub-band-copy { flex: 1 1 380px; min-width: 0; }
+      .sub-band-eyebrow { margin: 0 0 .35rem; color: #f1e303; font: 700 .78rem 'IBM Plex Sans', sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+      .sub-band h2 { margin: 0 0 .45rem; color: #fff; font-family: 'Source Serif 4', Georgia, serif; font-size: 1.6rem; line-height: 1.25; }
+      .sub-band-copy p.sub-band-text { margin: 0; color: rgba(255,255,255,.85); font-size: 1rem; line-height: 1.6; max-width: 56ch; }
+      .sub-band form { flex: 1 1 360px; display: flex; flex-wrap: wrap; gap: .6rem; }
+      .sub-band input[type=email] { flex: 1 1 220px; min-width: 0; padding: .8rem 1rem; border-radius: 999px; border: 2px solid #8fa0b0; font-size: 1rem; }
+      .sub-band button { padding: .8rem 1.6rem; border: 0; border-radius: 999px; background: #8B0000; color: #fff; font-weight: 700; font-size: 1rem; cursor: pointer; }
+      .sub-band button:hover { background: #a30000; }
+      .sub-band .form-status { flex-basis: 100%; margin: 0; color: #fff; font-size: .875rem; }
+      .sub-band .form-status a, .sub-band .sub-band-note a { color: #fff; }
+      .sub-band .sub-band-note { flex-basis: 100%; margin: 0; color: rgba(255,255,255,.6); font-size: .8rem; }
+      .sub-band .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    </style>
+    <div class="sub-band-inner">
+      <div class="sub-band-copy">
+        <p class="sub-band-eyebrow">The Quest</p>
+        <h2 id="sub-band-title">Get each result when it arrives</h2>
+        <p class="sub-band-text">A short update every two months, and a note whenever a test is decided.</p>
+      </div>
+      <form data-contact-form action="https://formspree.io/f/mnpqkjqo" method="POST" data-success="Thank you. You are subscribed, and the next update will come to the address you gave.">
+        <input type="hidden" name="_subject" value="Newsletter subscription from eequalsicsquared.com">
+        <input type="hidden" name="request" value="subscribe">
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;">
+        <label class="sr-only" for="sub-band-email">Email</label>
+        <input type="email" id="sub-band-email" name="email" autocomplete="email" placeholder="Your email" required>
+        <button type="submit">Subscribe</button>
+        <p class="sub-band-note">Used only for these updates. <a href="privacy-policy.html">Privacy</a> &middot; <a href="unsubscribe.html">Unsubscribe any time</a></p>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Unified Footer -->
+  <footer class="site-footer">
+    <div class="sf-inner">
+      <div class="sf-about">
+        <p class="sf-name">Ic&sup2; Research Institute</p>
+        <p>An independent research institute advancing theoretical physics through open science. We develop falsifiable predictions across cosmology, quantum mechanics and consciousness research, and we publish every result.</p>
+        <p>Every contributor keeps full ownership of their work. All findings are freely available. Open to anyone.</p>
+        <p class="sf-motto" style="margin:1.1rem 0 .7rem; font-size:clamp(.66rem, 2.7vw, .78rem); font-weight:700; letter-spacing:.14em; text-transform:uppercase; opacity:.85;">Information<span aria-hidden="true" style="margin:0 .5em;">&bull;</span>Consciousness<span aria-hidden="true" style="margin:0 .5em;">&bull;</span>Curiosity</p>
+        <div class="sf-social">
+          <a href="https://www.instagram.com/eequalsicsquared/" target="_blank" rel="noopener" class="instagram"><svg viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>Instagram</a>
+          <a href="https://www.youtube.com/@IC2ResearchInstitute" target="_blank" rel="noopener" class="youtube"><svg viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>YouTube</a>
+          <a href="mailto:ic2.info@proton.me" class="email"><svg viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>ic2.info@proton.me</a>
+        </div>
+      </div>
+      <nav class="sf-links" aria-label="Site links"><div class="sf-col"><h3>Research</h3><ul><li><a href="framework.html">Framework</a></li><li><a href="validation.html">Validation</a></li><li><a href="testing-schedule.html">Testing</a></li><li><a href="results.html">Results</a></li><li><a href="programs-gateway.html">Programs</a></li><li><a href="research-publications.html">Publications</a></li><li><a href="global-research.html">Global Research</a></li><li><a href="visualizations.html">Visualizations</a></li></ul></div><div class="sf-col"><h3>Explore</h3><ul><li><a href="book.html">The Big TOE</a></li><li><a href="quest.html">The Quest</a></li><li><a href="mission-log.html">Mission Log</a></li><li><a href="media.html">Horizon Scanner</a></li><li><a href="blog.html">Blog</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="search.html">Search</a></li></ul></div><div class="sf-col"><h3>Institute</h3><ul><li><a href="about-page.html">About</a></li><li><a href="members.html">Our Members</a></li><li><a href="events.html">Events</a></li><li><a href="discussions-page.html">Discussions</a></li><li><a href="faq-page.html">FAQ</a></li><li><a href="https://www.michaelkbaines.com" target="_blank" rel="noopener">Author's Website</a></li><li><a href="about-page.html#contact">Contact</a></li></ul></div><div class="sf-col"><h3>Take Part</h3><ul><li><a href="subscribe.html">Subscribe</a></li><li><a href="join.html">Join</a></li><li><a href="contribute.html">Contribute</a></li><li><a href="support.html">Support Our Research</a></li><li><a href="become-member.html">Work With Us</a></li><li><a href="shop.html">Shop (opening soon)</a></li></ul></div></nav>
+    </div>
+    <div class="sf-bottom"><p>&copy; 2026 Ic&sup2; Research Institute. All rights reserved. | <a href="legal.html">Legal</a> | <a href="privacy-policy.html">Privacy Policy</a> | <a href="terms-conditions.html">Terms &amp; Conditions</a> | <a href="unsubscribe.html">Unsubscribe</a></p></div>
+  </footer>
+  
+  <!-- AOS Animation Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script>
+    try { window.AOS && AOS.init({ duration: 800, once: true, offset: 80 }); } catch(e) {}
+  </script>
+
+  <script>
+    // Hamburger menu functionality
+    const hamburger = document.querySelector('.hamburger');
+    const mobileMenu = document.querySelector('.mobile-menu');
+    
+    if (hamburger && mobileMenu) {
+      hamburger.addEventListener('click', function() {
+        this.classList.toggle('active');
+        mobileMenu.classList.toggle('active');
+      });
+      
+      // Close mobile menu when clicking a link
+      document.querySelectorAll('.mobile-menu a').forEach(link => {
+        link.addEventListener('click', function() {
+          hamburger.classList.remove('active');
+          mobileMenu.classList.remove('active');
+        });
+      });
+    }
+  </script>
+
+
+  <script>
+    // Expand/Collapse Article Toggle
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('.post-toggle').forEach(function (toggle) {
+        toggle.addEventListener('click', function () {
+          var article = this.closest('article');
+          if (!article) return;
+          var articleId = article.id;
+          var content = document.getElementById(articleId + '-content');
+          var button = this.querySelector('.toggle-button');
+          if (!content || !button) return;
+
+          if (content.classList.contains('collapsed')) {
+            content.classList.remove('collapsed');
+            content.classList.add('expanded');
+            button.classList.remove('collapsed');
+            button.classList.add('expanded');
+            button.setAttribute('aria-label', 'Collapse article');
+          } else {
+            content.classList.remove('expanded');
+            content.classList.add('collapsed');
+            button.classList.remove('expanded');
+            button.classList.add('collapsed');
+            button.setAttribute('aria-label', 'Expand article');
+          }
+        });
+      });
+    });
+  </script>
+<style id="aos-failsafe-style">
+html.aos-failsafe [data-aos]{opacity:1!important;transform:none!important;transition:none!important;animation:none!important;}
+
+    /* Grid and flex children default to min-width:auto, so they refuse to
+       shrink below their min-content width. The footer link columns are three
+       nowrap flex items, giving the footer grid track a 378px floor inside a
+       311px container, which pushed the whole document wider than the viewport
+       on phones. Letting them shrink and wrap fixes it at the source. */
+    .footer-container > *,
+    .footer-links-group > * { min-width: 0; }
+    @media (max-width: 720px) {
+      .footer-links-group { flex-wrap: wrap; }
+      .footer-icons { flex-wrap: wrap; }
+    }
+
+    /* AOS parks fade-left and fade-right elements with a horizontal translate
+       until they are revealed, which lets a phone briefly scroll sideways
+       before the animation triggers. clip stops that without creating a scroll
+       container, so position:sticky keeps working; hidden would break it. */
+    html, body { overflow-x: clip; }
+
+    /* On pages where the nav cannot rely on a hamburger, or where the desktop
+       nav stays visible, let it wrap rather than push the page sideways. */
+    @media (max-width: 860px) {
+      nav.main-navigation ul { flex-wrap: wrap; justify-content: center; row-gap: .5rem; }
+    }
+</style>
+<noscript><style>[data-aos]{opacity:1!important;transform:none!important;}</style></noscript>
+<script id="aos-failsafe-script">
+(function(){
+  /* Content must be visible at rest. AOS parks [data-aos] elements at
+     opacity:0 and only reveals them on scroll, so link previews, crawlers,
+     archiving tools and any reader who does not scroll saw a blank page.
+     Styles are set on the elements directly - a stylesheet rule loses to
+     AOS's own doubled-attribute selector. */
+  var reveal = function(){
+    document.documentElement.classList.add('aos-failsafe');
+    var els = document.querySelectorAll('[data-aos]');
+    for (var i = 0; i < els.length; i++){
+      els[i].style.setProperty('transition','none','important');
+      els[i].style.setProperty('animation','none','important');
+      els[i].style.setProperty('opacity','1','important');
+      els[i].style.setProperty('transform','none','important');
+    }
+  };
+  var t = setTimeout(reveal, 1200);
+  window.addEventListener('load', function(){
+    if (!window.AOS){ clearTimeout(t); reveal(); return; }
+    setTimeout(function(){
+      if (!document.querySelector('[data-aos].aos-animate')){ clearTimeout(t); reveal(); }
+    }, 900);
+  });
+})();
+</script>
+
+<!-- goatcounter:start -->
+<script data-goatcounter="https://ic2.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<!-- goatcounter:end -->
+
+    <!-- Scroll to top button -->
+    <button class="back-to-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top"><svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"></path></svg></button>
+    <script>
+    (function () {
+      var b = document.getElementById('scrollTop');
+      if (!b) return;
+      window.addEventListener('scroll', function () { b.classList.toggle('visible', window.scrollY > 400); });
+    })();
+    </script>
+<script src="contact-form.js" defer></script>
+<script src="on-this-page.js" defer></script>
+</body>
+</html>

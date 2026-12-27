@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>What Most People Think Science Is | Ic² Research Institute</title>
+  <meta name="description" content="77 percent of Americans trust scientists. What they trust, and what the institution of science actually does, are not the same thing. From peer review to funding, journals to researcher welfare, the gap between public perception and actual practice is the subject of this post." />
+  
+  <!-- AOS Animation Library -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" />
+  
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    :root {
+      --primary-color: #8B0000;
+      --secondary-color: #2c3e50;
+      --text-dark: #2c3e50;
+      --text-light: #4f5d6b;
+      --bg-light: #f8f9fa;
+      --max-width: 1200px;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      line-height: 1.6;
+      color: var(--text-dark);
+      background: var(--bg-light);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      scroll-behavior: smooth;
+    }
+    
+    /* Unified Header */
+    .site-header {
+      background: white;
+      border-bottom: 1px solid #e0e0e0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+    
+    .header-container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .site-logo img {
+      height: 50px;
+      width: auto;
+      display: block;
+    }
+    
+    .site-logo a {
+      display: block;
+      text-decoration: none;
+    }
+    
+    .main-navigation ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+    
+    .main-navigation a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+    
+    .main-navigation a:hover {
+      color: var(--primary-color);
+    }
+
+    /* Hamburger Menu */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 4px;
+      padding: 8px;
+    }
+
+    .hamburger span {
+      width: 25px;
+      height: 3px;
+      background: var(--primary-color);
+      border-radius: 3px;
+      transition: all 0.3s ease;
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(7px, 7px);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(6px, -6px);
+    }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 73px;
+      left: 0;
+      right: 0;
+      background: white;
+      border-bottom: 1px solid #e0e0e0;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      z-index: 999;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+
+    .mobile-menu.active {
+      max-height: 500px;
+    }
+
+    .mobile-menu ul {
+      list-style: none;
+      padding: 1rem;
+    }
+
+    .mobile-menu ul li {
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .mobile-menu ul li:last-child {
+      border-bottom: none;
+    }
+
+    .mobile-menu a {
+      display: block;
+      padding: 0.75rem 1rem;
+      color: var(--text-dark);
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .mobile-menu a:hover {
+      background: var(--bg-light);
+      color: var(--primary-color);
+    }
+    
+    /* Page Header */
+    .page-header {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      padding: 3rem 2rem;
+      text-align: center;
+      color: white;
+      border-radius: 0 0 8px 8px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      margin-bottom: 3rem;
+    }
+    
+    .page-header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .page-header p {
+      font-size: 1.1rem;
+      opacity: 0.95;
+      max-width: 800px;
+      margin: 0 auto;
+      color: rgba(255,255,255,0.9);
+    }
+
+    
+
+    /* The desk sits in the title panel, feathered into the panel's own navy,
+       which is the only background dark enough for its edges to disappear
+       into. It keeps clear of the centred text rather than sitting behind it,
+       so nothing is cropped through the figure, and it steps aside entirely
+       when the panel is too narrow to hold both. */
+    .page-header { min-height: 400px; }
+    .ph-desk {
+      position: absolute;
+      top: 50%;
+      right: 2%;
+      transform: translateY(-50%);
+      width: min(21%, 258px);
+      aspect-ratio: 880 / 1101;
+      z-index: 1;
+      pointer-events: none;
+      /* Four masks intersecting: the ellipse does the general dissolve, then
+         one ramp each for the left, the top and the bottom, which are the
+         edges that still showed a line against the panel. */
+      -webkit-mask-image:
+        radial-gradient(ellipse 70% 74% at 54% 50%, #000 0%, rgba(0,0,0,.96) 28%, rgba(0,0,0,.5) 64%, transparent 98%),
+        linear-gradient(to right, transparent 0%, rgba(0,0,0,.35) 12%, #000 34%),
+        linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.4) 10%, #000 26%, #000 74%, rgba(0,0,0,.4) 90%, transparent 100%);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        radial-gradient(ellipse 70% 74% at 54% 50%, #000 0%, rgba(0,0,0,.96) 28%, rgba(0,0,0,.5) 64%, transparent 98%),
+        linear-gradient(to right, transparent 0%, rgba(0,0,0,.35) 12%, #000 34%),
+        linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.4) 10%, #000 26%, #000 74%, rgba(0,0,0,.4) 90%, transparent 100%);
+      mask-composite: intersect;
+    }
+    .ph-desk img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: .95; }
+    .page-header h1, .page-header p, .page-header .ph-cta { position: relative; z-index: 2; }
+    .page-header > p { max-width: 600px; }
+    .ph-invite {
+      font-size: 1rem !important;
+      color: rgba(255,255,255,.78) !important;
+      max-width: 560px !important;
+      margin: 1rem auto 0 !important;
+    }
+    .ph-cta {
+      display: inline-block;
+      margin-top: 1.4rem;
+      padding: .7rem 1.6rem;
+      border-radius: 6px;
+      background: #8B0000;
+      color: #fff;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background .3s, transform .2s;
+    }
+    .ph-cta:hover { background: #6d0000; transform: translateY(-2px); }
+    @media (max-width: 1320px) {
+      .ph-desk { display: none; }
+      .page-header { min-height: 0; }
+    }
+
+    /* Main Content */
+    .blog-container {
+      flex: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 2rem 4rem;
+      width: 100%;
+    }
+
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+    /* Blog Index */
+    .blog-index {
+      background: white;
+      border-radius: 8px;
+      padding: 2.5rem;
+      margin-bottom: 3rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+    
+    .blog-index h2 {
+      font-size: 1.8rem;
+      color: var(--text-dark);
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid var(--primary-color);
+    }
+    
+    .index-item {
+      padding: 1.5rem 0;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    
+    .index-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    
+    .index-item:first-of-type {
+      padding-top: 0;
+    }
+    
+    .index-meta {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    
+    .index-category {
+      display: inline-block;
+      padding: 0.3rem 0.8rem;
+      background: var(--primary-color);
+      color: white;
+      border-radius: 15px;
+      font-size: .8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .index-date {
+      color: var(--text-light);
+      font-size: .875rem;
+    }
+    
+    .index-item h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+      line-height: 1.3;
+    }
+    
+    .index-item h3 a {
+      color: var(--text-dark);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    
+    .index-item h3 a:hover {
+      color: var(--primary-color);
+    }
+    
+    .index-item p {
+      color: #45525f;
+      line-height: 1.65;
+      margin: 0;
+      font-size: 1rem;
+    }
+    
+    /* Blog Post Styling */
+    .blog-post {
+      background: white;
+      border-radius: 8px;
+      padding: 3rem;
+      margin-bottom: 3rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+    
+    .post-meta {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid #e0e0e0;
+      flex-wrap: wrap;
+    }
+    
+    .post-category {
+      display: inline-block;
+      padding: 0.4rem 1rem;
+      background: var(--primary-color);
+      color: white;
+      border-radius: 20px;
+      font-size: .875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .post-date {
+      color: var(--text-light);
+      font-size: .875rem;
+      display: flex;
+      align-items: center;
+    }
+    
+    .post-author {
+      color: var(--text-light);
+      font-size: .875rem;
+      display: flex;
+      align-items: center;
+    }
+    
+    .blog-post h2 {
+      font-size: 2rem;
+      color: var(--text-dark);
+      margin-bottom: 0.5rem;
+      line-height: 1.3;
+    }
+    
+    .post-subtitle {
+      font-size: 1.1rem;
+      color: #45525f;
+      font-style: italic;
+      margin-bottom: 2rem;
+      max-width: 68ch;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .blog-post h3 {
+      font-size: 1.6rem;
+      color: var(--text-dark);
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    
+    .blog-post h4 {
+      font-size: 1.25rem;
+      color: var(--text-dark);
+      margin-top: 2rem;
+      margin-bottom: 0.8rem;
+    }
+    
+    .blog-post p,
+    .blog-post li {
+      margin-bottom: 1.2rem;
+      line-height: 1.8;
+      font-size: 1.1rem;
+    }
+    
+    .blog-post strong {
+      color: var(--text-dark);
+      font-weight: 600;
+    }
+    
+    .blog-post em {
+      font-style: italic;
+    }
+    
+    .highlight-box {
+      background: #f8f9fa;
+      border-left: 4px solid var(--primary-color);
+      padding: 1.5rem;
+      margin: 2rem 0;
+      border-radius: 4px;
+    }
+    
+    .highlight-box p:last-child {
+      margin-bottom: 0;
+    }
+    
+    .example-box {
+      background: #e8f4f8;
+      border-left: 4px solid #005ba5;
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+      border-radius: 4px;
+    }
+    
+    .example-box p:last-child {
+      margin-bottom: 0;
+    }
+    
+    .post-footer {
+      margin-top: 3rem;
+      padding: 1.5rem 1.75rem;
+      background: #4a5868;
+      border-radius: 6px;
+      font-size: .95rem;
+      color: rgba(255,255,255,0.88);
+    }
+
+    .post-footer a {
+      color: #f1e303;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .post-footer a:hover {
+      text-decoration: underline;
+    }
+
+    .post-footer strong {
+      color: white;
+    }
+    
+    /* Expand/Collapse Toggle */
+    .post-toggle {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+      margin-bottom: 1.5rem;
+    }
+    
+    .post-toggle h2 {
+      margin: 0;
+      flex: 1;
+    }
+    
+    .toggle-button {
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      flex-shrink: 0;
+      margin-left: 1rem;
+      font-size: 1.6rem;
+      line-height: 1;
+    }
+    
+    .toggle-button:hover {
+      background: #6d0000;
+      transform: scale(1.1);
+    }
+    
+    .toggle-button.collapsed::before {
+      content: '+';
+    }
+    
+    .toggle-button.expanded::before {
+      content: '−';
+    }
+    
+    .post-content {
+      max-height: 10000px;
+      overflow: hidden;
+      transition: max-height 0.5s ease, opacity 0.3s ease;
+      opacity: 1;
+    }
+    
+    .post-content {
+      overflow: hidden;
+      transition: max-height 0.6s ease, opacity 0.4s ease;
+      /* Long-form wants 60 to 75 characters a line. The card is wide enough
+         for 89, which is what made these posts tiring to read. */
+      max-width: 68ch;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* A diagram is not prose and does not want a 68-character measure. Once
+       there is room, let figures use the full width of the article, which is
+       the difference between labels at 9px and labels at 13px. */
+    @media (min-width: 1000px) {
+      .blog-post figure {
+        width: 740px;
+        /* not margin-left: these figures carry an inline margin shorthand,
+           which would win */
+        position: relative;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+    }
+
+    /* On a phone no arrangement makes a wide diagram legible in a 263px
+       column, so the figure opens on its own where it can be pinched. */
+    .blog-post figure a.fig-open { display: block; text-decoration: none; }
+    .blog-post figure a.fig-open img { display: block; }
+    .blog-post figure .fig-tap { display: none; }
+    @media (max-width: 720px) {
+      .blog-post figure .fig-tap {
+        display: block;
+        font-size: .8rem;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+        color: #8B0000;
+        font-weight: 700;
+        margin-top: .5rem;
+      }
+    }
+
+    .post-content.collapsed {
+      max-height: 0;
+      opacity: 0;
+    }
+
+    .post-content.expanded {
+      max-height: 20000px;
+      opacity: 1;
+      /* hidden overflow is only needed while the post is collapsing; once open
+         it would clip a figure that reaches past the prose measure */
+      overflow: visible;
+    }
+    
+    .expand-hint {
+      color: var(--text-light);
+      font-size: .875rem;
+      font-style: italic;
+      margin-top: 0.5rem;
+      display: block;
+    }
+    
+    .post-content.collapsed + .expand-hint {
+      display: block;
+    }
+    
+    .post-content.expanded + .expand-hint {
+      display: none;
+    }
+    
+    .cta-box {
+      background: linear-gradient(135deg, #005ba5 0%, #1a1d33 100%);
+      color: white;
+      padding: 2rem;
+      border-radius: 8px;
+      margin: 2rem 0;
+      text-align: center;
+    }
+    
+    .cta-box h4 {
+      color: white;
+      margin-top: 0;
+      margin-bottom: 1rem;
+    }
+    
+    .cta-box p {
+      margin-bottom: 1.5rem;
+    }
+    
+    .cta-button {
+      display: inline-block;
+      padding: 0.8rem 2rem;
+      background: white;
+      color: #005ba5;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+    
+    .cta-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    /* Footer */
+
+    .footer-bottom a:hover { opacity: 1; }
+
+    @media (max-width: 768px) {
+      .footer-container { grid-template-columns: 1fr; }
+    }
+    
+    @media (max-width: 768px) {
+      .main-navigation {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .mobile-menu {
+        display: block;
+      }
+
+      
+      .page-header h1 {
+        font-size: 1.8rem;
+      }
+      
+      .blog-index { padding: 1.5rem; }
+      
+      .blog-index h2 {
+        font-size: 1.6rem;
+      }
+      
+      .index-item h3 {
+        font-size: 1.1rem;
+      }
+      
+      .blog-post {
+        padding: 2rem 1.5rem;
+      }
+      
+      .blog-post h2 {
+        font-size: 1.6rem;
+      }
+    }
+
+  footer { background:#2c3e50; color:white; padding:2.5rem 2rem 1rem; }
+  .footer-container { display:grid; grid-template-columns:1fr auto 1fr; gap:4rem; max-width:1200px; margin:0 auto 2rem; align-items:start; }
+  .footer-section h3 { color:white; font-size:1rem; margin-bottom:1rem; }
+  .footer-section ul { list-style:none; }
+  .footer-section ul li { margin-bottom:.5rem; }
+  .footer-section a { color:rgba(255,255,255,.75); text-decoration:none; font-size:.875rem; transition:color .2s; }
+  .footer-section a:hover { color:white; }
+  .footer-icons { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1rem; align-self:center; }
+  .social-btn { display:inline-flex; align-items:center; gap:.75rem; padding:.75rem 1.5rem; border-radius:8px; transition:transform .2s,box-shadow .2s; text-decoration:none; font-weight:600; color:white; font-size:.95rem; min-width:180px; }
+  .social-btn:hover { transform:translateY(-3px); box-shadow:0 8px 20px rgba(0,0,0,.3); }
+  .social-btn.instagram { background:linear-gradient(45deg,#f09433,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888); }
+  .social-btn.youtube   { background:#FF0000; }
+  .social-btn.email     { background:#0072C6; }
+  .social-icon { width:24px; height:24px; }
+  .footer-links-group { display:flex; gap:1.5rem; justify-content:flex-end; }
+  .footer-links-group .footer-section { min-width:110px; }
+  .footer-bottom { max-width:1200px; margin:.5rem auto 0; padding-top:1rem; border-top:1px solid rgba(255,255,255,.1); text-align:center; color:rgba(255,255,255,.5); font-size:.8rem; }
+  .footer-bottom a { color:rgba(255,255,255,.6); text-decoration:none; }
+  .footer-bottom a:hover { color:white; }
+    /* Back to top */
+    .back-to-top { position: fixed; bottom: 2rem; right: 2rem; width: 44px; height: 44px; background: #8B0000; color: #ffffff; border: none; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.3); opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity 0.3s, transform 0.3s, visibility 0.3s, background 0.3s; z-index: 900; }
+    .back-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+    .back-to-top:hover { background: #6b0000; transform: translateY(-3px); }
+  </style>
+    <style id="title-cubes">
+      /* One Metatron's Cube drifting across the open area of the title panel,
+         the same figure as the Validation page header. It turns on its own
+         axis (inside the SVG) while it travels, passes beyond both edges, and
+         sits behind the text. Hidden on narrower screens, where the panel has
+         no open area to cross. */
+      .page-header, .page-hero { position: relative; isolation: isolate; overflow: hidden; }
+      .title-cube {
+        position: absolute; top: 50%; z-index: -1;
+        width: clamp(140px, 16vw, 210px); height: auto;
+        opacity: .38; pointer-events: none;
+        transform: translateY(-50%);
+        animation: cube-drift 150s linear -30s infinite alternate;
+      }
+      @keyframes cube-drift {
+        from { left: -14%; }
+        to   { left: 34%; }
+      }
+      @media (max-width: 1100px) { .title-cube { display: none; } }
+      @media (prefers-reduced-motion: reduce) { .title-cube { animation: none; left: 6%; } }
+    </style>
+    <link rel="stylesheet" href="site-consistency.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+    <link rel="icon" href="favicon.svg?v=rgb" type="image/svg+xml">
+    <link rel="icon" href="favicon.png?v=rgb" type="image/png" sizes="100x100">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=rgb">
+    <!-- seo:start -->
+    <link rel="canonical" href="https://eequalsicsquared.com/blog-science-institution.html">
+    <meta property="og:site_name" content="Ic² Research Institute">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="What Most People Think Science Is">
+    <meta property="og:description" content="77 percent of Americans trust scientists. What they trust, and what the institution of science actually does, are not the same thing. From peer review to funding, journals to researcher welfare, the gap between public perception and actual practice is the subject of this post.">
+    <meta property="og:url" content="https://eequalsicsquared.com/blog-science-institution.html">
+    <meta property="og:image" content="https://eequalsicsquared.com/share-card.jpg?v=rgb">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Ic² Research Institute. Information, connection, curiosity. eequalsicsquared.com">
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- seo:end -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "What Most People Think Science Is", "description": "77 percent of Americans trust scientists. What they trust, and what the institution of science actually does, are not the same thing. From peer review to funding, journals to researcher welfare, the gap between public perception and actual practice is the subject of this post.", "url": "https://eequalsicsquared.com/blog-science-institution.html", "author": {"@type": "Person", "name": "Michael K. Baines"}, "publisher": {"@id": "https://eequalsicsquared.com/#organization"}, "datePublished": "2026-07-10"}</script>
+<style id="post-page">.post-page .blog-post{max-width:none}.post-page .toggle-button{display:none!important}.post-page .post-toggle{cursor:default;display:block}.post-page .post-toggle h1{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(1.9rem,5vw,2.9rem);line-height:1.15;color:#1a1a2e;margin:0 0 .6rem;text-wrap:balance}.post-page .post-content{max-height:none!important;opacity:1!important;overflow:visible!important}.post-page .crumb{margin:0 0 1rem}.post-page .crumb a,.post-nav a{color:#005ba5;font-weight:600}.post-nav{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:2.5rem 0 1rem;padding-top:1.5rem;border-top:3px solid #1a1a2e}.post-nav span{display:block;color:#4a5868;font-size:.95rem}</style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <!-- Unified Header -->
+  <header class="site-header">
+    <div class="header-container">
+      <div class="site-logo">
+        <a href="index.html">
+          <img src="ic2-logo.png" alt="Ic² Research Institute" />
+        </a>
+      </div>
+      <nav class="main-navigation" aria-label="Main navigation">
+        <ul>
+          <li><a href="framework.html">Framework</a></li>
+          <li><a href="book.html">Big TOE</a></li>
+          <li><a href="validation.html">Validation</a></li>
+          <li><a href="testing-schedule.html">Testing</a></li>
+          <li><a href="quest.html">Quest</a></li>
+          <li><a href="programs-gateway.html">Programs</a></li>
+          <li><a href="blog.html" aria-current="page">Blog</a></li>
+          <li><a href="discussions-page.html">Discussion</a></li>
+          <li><a href="about-page.html">About</a></li>
+          <li><a href="contribute.html">Contribute</a></li>
+          <li><a href="join.html">Join</a></li>
+          <li><a href="https://eequalsicsquared.zulipchat.com" target="_blank" rel="noopener" class="login-link"><span class="ml-word">Member </span>Login</a></li>
+        </ul>
+      </nav>
+      <!-- Hamburger Menu Button -->
+      <div class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu">
+    <ul>
+      <li><a href="framework.html">Framework</a></li>
+      <li><a href="book.html">Big TOE</a></li>
+      <li><a href="validation.html">Validation</a></li>
+      <li><a href="testing-schedule.html">Testing</a></li>
+      <li><a href="quest.html">Quest</a></li>
+      <li><a href="programs-gateway.html">Programs</a></li>
+      <li><a href="blog.html" aria-current="page">Blog</a></li>
+      <li><a href="discussions-page.html">Discussion</a></li>
+      <li><a href="about-page.html">About</a></li>
+      <li><a href="contribute.html">Contribute</a></li>
+      <li><a href="join.html">Join</a></li>
+      <li><a href="https://eequalsicsquared.zulipchat.com" target="_blank" rel="noopener" class="login-link"><span class="ml-word">Member </span>Login</a></li>
+    </ul>
+  </div>
+  
+  <main class="blog-container post-page" id="main-content" tabindex="-1">
+<p class="crumb"><a href="blog.html">All articles</a></p>
+<article id="science-institution" class="blog-post">
+      <div class="post-meta">
+        <span class="post-category">Science &amp; Society</span>
+        <span class="post-author">By Michael K. Baines</span>
+        <span class="post-date">July 10, 2026</span>
+      </div>
+
+      <div class="post-toggle">
+        <div>
+          <h1>What Most People Think Science Is</h1>
+          <p class="post-subtitle">77 percent of Americans trust scientists. What they trust, and what the institution actually does, are not the same thing.</p>
+        </div>
+        
+      </div>
+
+      <div class="post-content expanded" id="science-institution-content">
+
+        <p>A 2025 Pew Research Center survey found that 77 percent of Americans have confidence in scientists to act in the public&#8217;s best interests.<sup><a href="#sci-ref-1">[1]</a></sup> A separate survey found that 84 percent support federal funding of basic scientific research.<sup><a href="#sci-ref-2">[2]</a></sup> These are not small numbers. They represent a genuine and broadly held trust.</p>
+
+        <p>That trust is built on a picture of how science works. Most people hold that picture without examining it closely, because the institution of science has cultivated it carefully and because, for the most part, it sounds plausible. Serious researchers pursue important questions. Independent experts evaluate their findings. Publication in a prestigious journal means the scrutiny was rigorous. Funding flows toward the most pressing unknowns. The scientific record is the accumulated judgment of the most qualified people about what's true.</p>
+
+        <p>Each part of that picture deserves a closer look. Not because science is wrong, but because the institution carrying it has developed habits that the picture does not capture.</p>
+
+        <div class="highlight-box">
+          <p><strong>The man whose portrait hangs in every physics department was a 26-year-old patent clerk when he changed physics. The institution now displaying his image would not have funded his grant.</strong></p>
+        </div>
+
+        <p>In 1905, Albert Einstein held no academic position, no university affiliation, and no laboratory. His earlier doctoral thesis had been rejected. He was a Technical Expert, Third Class, at the Swiss Patent Office in Bern, evaluating electromagnetic device applications and doing physics in whatever time remained. Between March and September of that year he submitted four papers to <em>Annalen der Physik</em> on the photoelectric effect, Brownian motion, special relativity, and mass-energy equivalence. Any one of those papers would have been enough to build a career on.<sup><a href="#sci-ref-3">[3]</a></sup></p>
+
+        <p>Max von Laue, sent by Max Planck to meet the author of the special relativity paper, traveled to Bern and was astonished to find a young man who still worked at the patent office.<sup><a href="#sci-ref-3">[3]</a></sup> Einstein described the patent office as his &#8220;worldly cloister&#8221; where he &#8220;hatched his most beautiful ideas.&#8221;<sup><a href="#sci-ref-4">[4]</a></sup> The institution that now uses his name to credential itself had no role in producing him.</p>
+
+        <h3>What Most People Think Peer Review Is</h3>
+
+        <p>Most people understand peer review to mean that a submitted paper is independently evaluated by qualified experts on its scientific merits, blind to who wrote it, before publication. A paper that passes this process has been rigorously scrutinized. The label &#8220;peer-reviewed&#8221; is understood in public discourse as a mark of verification.</p>
+
+        <p>Researchers who study peer review estimate that only 30 percent of the public understands what the term actually means.<sup><a href="#sci-ref-5">[5]</a></sup> In practice a paper may be reviewed by two people, neither of whom saw the raw data. The process validates internal consistency, not truth.</p>
+
+        <p>In 1982, psychologists Douglas Peters and Stephen Ceci took 12 papers that had already been published in prestigious psychology journals. They changed the author names to fictional researchers and the affiliations to invented, unknown institutions. They resubmitted those papers to the same journals that had already accepted and published them. Nine of the 12 were rejected. Reviewers cited serious methodological flaws in papers that had already passed peer review at those same journals.<sup><a href="#sci-ref-6">[6]</a></sup> The work had not changed. The names had.</p>
+
+        <p>More recent research found that papers from prestigious institutions received 28 percent higher acceptance rates and better reviewer scores when institutional affiliations were visible rather than blinded.<sup><a href="#sci-ref-7">[7]</a></sup> Authors from elite universities are 60 percent more likely to be accepted in sociology journals.<sup><a href="#sci-ref-8">[8]</a></sup> Peer review, as practiced, is structurally shaped by who you are, not only by what you found.</p>
+
+        <h3>What Most People Think Scientific Funding Supports</h3>
+
+        <p>Most people understand scientific grants as public money directed toward important unanswered questions, evaluated by experts who identify which questions matter most. A researcher proposes to investigate something, experts assess the proposal, and the most promising work gets funded.</p>
+
+        <p>An NIH leader stated the reality plainly: &#8220;We all know that when you submit a grant, you&#8217;ve already done two-thirds of the work.&#8221;<sup><a href="#sci-ref-9">[9]</a></sup> The vice president for research at a major research university put it differently: &#8220;The NIH doesn&#8217;t fund research, it refunds research.&#8221;<sup><a href="#sci-ref-9">[9]</a></sup> Strong preliminary data is considered essential for a competitive application, with about 60 percent of peer reviewers citing it as a key factor in their decisions.<sup><a href="#sci-ref-10">[10]</a></sup> Preparing a competitive application takes six to nine months of unpaid work.<sup><a href="#sci-ref-11">[11]</a></sup></p>
+
+        <p>Grants are awarded to institutions, not researchers. Harvard&#8217;s negotiated indirect cost rate with NIH is 69 percent: on a one-million-dollar grant, $690,000 goes to the institution before a single experiment is run.<sup><a href="#sci-ref-12">[12]</a></sup> In fiscal year 2023, NIH spent approximately $9 billion of its $35 billion budget on these institutional overhead payments.<sup><a href="#sci-ref-12">[12]</a></sup> A modern grant application asks about commercial potential and pathways to economic impact. It does not ask what we do not understand.</p>
+
+        <p>Once a researcher has a grant, they cannot easily move it. Core facility equipment fees are explicitly stated to be non-negotiable.<sup><a href="#sci-ref-21">[21]</a></sup> To use a lab elsewhere would require paying as an external user at double the internal rate. To transfer a grant to another institution, the original institution must voluntarily relinquish it. The entity financially benefiting from the grant controls whether the researcher can leave with their own work.<sup><a href="#sci-ref-22">[22]</a></sup> There is no market. There is no comparison shopping. The researcher is captive.</p>
+
+        <h3>What Most People Think the Journal System Is</h3>
+
+        <p>Most people understand academic journals as the formal record of scientific progress, where publication signifies that a finding has been scrutinized and held up, and where open access means the knowledge belongs to everyone. Prestige reflects quality.</p>
+
+        <p>A researcher submitting to a journal today typically pays a nonrefundable submission fee of $50 to $125 before review, whether the paper is accepted or rejected.<sup><a href="#sci-ref-13">[13]</a></sup> After acceptance, page charges run $100 to $300 per page and color figure charges run $150 to $1,000 per image.<sup><a href="#sci-ref-13">[13]</a></sup> If the funder requires open access, the article processing charge at Nature is $11,390.<sup><a href="#sci-ref-14">[14]</a></sup> Before any of this, the researcher has typically commissioned professional scientific illustrations at $150 to $1,500 per figure, because journals require publication-quality images and then charge again for color reproduction of the same images.<sup><a href="#sci-ref-15">[15]</a></sup> Peer review, which determines whether the work is accepted, is performed without compensation by other researchers at every stage.</p>
+
+        <p>Global spending on article processing charges for six large publishers grew from approximately $910 million in 2019 to about $2.54 billion in 2023.<sup><a href="#sci-ref-16">[16]</a></sup> Actual production costs rarely exceed $1,000 per article.<sup><a href="#sci-ref-17">[17]</a></sup> Elsevier reported profit margins of around 37 percent.<sup><a href="#sci-ref-18">[18]</a></sup> The gap between cost and price is not editorial labor. The industry explicitly calls it prestige pricing.<sup><a href="#sci-ref-17">[17]</a></sup></p>
+
+        <p>Identical papers published in high-impact journals receive on average twice as many citations as the same papers published in lower-impact journals, with no difference in content.<sup><a href="#sci-ref-19">[19]</a></sup> The journal name is doing work that science is supposed to do.</p>
+
+        <div class="example-box">
+          <p><strong>A map of reality that nature never agreed to.</strong> Journal categories encode human administrative divisions: physics, chemistry, biology, neuroscience, consciousness studies, each with its own territory and its own limits on legitimate questions. A framework addressing the relationship between information, physical law, and consciousness has nowhere obvious to submit. Too physical for philosophy journals. Too philosophical for physics journals. Too broad for any specialized publication. Questions about consciousness and information as a physical substrate are not met with refutation. They're met with the raised eyebrow: the polite dismissal that does not require the work to be read.</p>
+        </div>
+
+        <p>Not all institutions qualify to receive grants equally, and the prestige hierarchy does not stop at the door. The Peters and Ceci experiment showed peer review was not blind to names and affiliations. After publication the advantage compounds further. The Matthew Effect, named by sociologist Robert Merton in 1968, describes the self-reinforcing loop: cited papers attract more citations, prestigious institutions attract more citations for the same work, and the loop accelerates at the top while closing at the bottom simultaneously.</p>
+
+        <h3>What Denial of Standing Actually Means</h3>
+
+        <p>Being told your work is wrong is a scientific response. Being told it needs more evidence, that others have worked the same territory, that your methodology needs strengthening: these are engagements. They treat the work as work. They can be answered.</p>
+
+        <p>Being told you cannot be evaluated is something categorically different. It is not a verdict on the science. It is a denial of standing. The work is never read. The question asked is not &#8220;is this valid&#8221; but &#8220;does this person have the right institutional address.&#8221; That's a social filter, not a scientific one.</p>
+
+        <p>arXiv looked like a solution to journal gatekeeping: a free preprint server, post your work before peer review, reach readers directly. The endorsement system undid this. To post without institutional affiliation, a researcher needs someone already in the system to vouch for their standing. Those with standing to endorse have no incentive to help independent researchers, and a clear incentive not to help work that challenges frameworks they have built careers on. The waiver process is formally available and functionally broken. The gate has moved, not been removed.</p>
+
+        <p>The credential test does not hold up either. Roger Penrose holds a Nobel Prize, a Wolf Prize, a knighthood, and co-authored the singularity theorems with Stephen Hawking. When he began rigorous scientific work on consciousness with the Orchestrated Objective Reduction hypothesis, the institution treated him the way it treats everyone asking inconvenient questions: not with refutation, but with dismissal. Credentials are the entrance fee. The real filter operates independently of them, and it activates the moment the question threatens the framework, regardless of who is asking.</p>
+
+        <h3>What Most People Think the Researcher Is</h3>
+
+        <p>Most people picture the scientist as a curious, dedicated person pursuing knowledge in a well-supported environment. Their institutions back them. Their discoveries benefit their careers. Their work, if important enough, will be recognized.</p>
+
+        <p>A study published in <em>Nature Biotechnology</em> found that 41 percent of graduate students score in the moderate to severe range for anxiety, and 39 percent for depression: rates more than six times higher than the general population.<sup><a href="#sci-ref-23">[23]</a></sup> A subsequent Nature survey of more than 6,300 PhD students found that 36 percent had sought help for anxiety or depression caused by their studies.<sup><a href="#sci-ref-24">[24]</a></sup> The rates are consistent across dozens of studies in 26 countries.</p>
+
+        <p>The NIH base postdoc stipend is currently around $61,000 per year, approximately three-quarters of what a staff scientist earns for equivalent work.<sup><a href="#sci-ref-25">[25]</a></sup> Only about 26 percent of academic postdocs in the life sciences land permanent faculty positions.<sup><a href="#sci-ref-26">[26]</a></sup> The system trains and consumes researchers at a rate far beyond what it can absorb, extracting years of productive work from the majority who will never reach a permanent position.</p>
+
+        <div class="highlight-box">
+          <p>&#8220;I am feeling exploited and deeply unhappy. Having done a PhD and published several papers, I'm an experienced researcher and am highly skilled, yet I'm treated like a student, enjoy no employee benefits, and have no career growth opportunities.&#8221;<sup><a href="#sci-ref-28">[28]</a></sup></p>
+          <p>This is not an exceptional case. It's the structural condition of the majority of researchers doing the most technically demanding work in institutional science.</p>
+        </div>
+
+        <p>Under Bayh-Dole, universities have accumulated over 120,000 US patents from more than 400,000 claimed inventions.<sup><a href="#sci-ref-27">[27]</a></sup> The researcher who made the discovery receives a fraction of licensing revenue, if any materializes at all. The pharmaceutical company licenses the discovery and builds products worth billions. The public, which funded the research through taxes, then purchases the resulting drug at market price, having already paid for its discovery once.</p>
+
+
+        <h3>The Name on the Paper</h3>
+
+        <p>Consider the graduate student who finds a critical error in the data analysis on a Friday afternoon. The paper is due for resubmission Monday. She works through the weekend, finds the source of the problem, rebuilds the analysis, and produces corrected results. The paper, which would otherwise have been rejected or published with wrong findings, is saved by her work.</p>
+
+        <p>Her name appears in the author list as et al. The principal investigator, who did not find the error and may not have fully understood it until she explained it, appears as first author. The PI held the grant. The PI runs the lab. The PI has the institutional standing with the journal. The student is the mechanism through which the PI&#8217;s funding was converted into a publication.</p>
+
+        <p>Academic publishing has two documented authorship problems that operate simultaneously in opposite directions. Ghost authorship means someone who made a substantial contribution is deliberately not listed as an author. Honorary authorship, also called gift authorship, means someone who made no meaningful contribution is listed as an author. A 2022 study in PLOS One surveying 2,222 social scientists globally found both practices are frequent, normalized, and often not recognized as misconduct by the people committing them.<sup><a href="#sci-ref-113">[113]</a></sup></p>
+
+        <p>A 2026 study in <em>Studies in Higher Education</em>, drawing on interviews with early career researchers in the UK, Hong Kong, and Canada, identified four types of unethical co-authorship practice that junior researchers regularly encounter. The paper described them as a &#8220;normalized rite of passage.&#8221;<sup><a href="#sci-ref-104">[104]</a></sup> The Times Higher Education headline called it a form of fraud. The reason students accept these arrangements is structurally rational: the supervisor controls the lab position, the letter of recommendation, the introduction to collaborators, access to equipment, and the decision about whether the thesis is supported for defense. One researcher quoted in Nature Index put it plainly: &#8220;Often those who are younger seem to be seen as labour to be used or exploited.&#8221;<sup><a href="#sci-ref-107">[107]</a></sup></p>
+
+        <div class="example-box">
+          <p><strong>The extraction runs deeper than authorship.</strong> A recent study found that postdocs and graduate students routinely draft peer review responses as part of their supposed training, without any credit for this work.<sup><a href="#sci-ref-117">[117]</a></sup> The PI submits the review under their own name. The student&#8217;s intellectual labor of critically engaging with another researcher&#8217;s work builds the supervisor&#8217;s reputation as an active reviewer. The student has no record of having done it and receives nothing for it. The complete picture for a typical graduate student: they run the experiments, analyze the data, find the errors, fix them, write the manuscript, draft the peer review responses for the supervisor&#8217;s other commitments, and receive minor co-authorship on work they substantially produced. The supervisor&#8217;s h-index climbs. The student becomes et al., which in Latin means <em>and others</em>, which in practice means <em>and the people we are not going to mention by name.</em></p>
+        </div>
+
+        <p>Principal investigators commonly justify first authorship by pointing to the grant. They obtained the funding; therefore they own the output. The National Academies of Sciences guidelines state clearly that including honorary authors &#8220;dilutes the credit due the people who actually did the work, inflates the credentials of the added authors, and makes the proper attribution of credit more difficult.&#8221;<sup><a href="#sci-ref-118">[118]</a></sup> The guidelines exist. The practice continues. In a 2005 study, 10 percent of researchers surveyed admitted to assigning authorship inadequately at least once in their career.<sup><a href="#sci-ref-113">[113]</a></sup> The actual number is almost certainly higher; the survey asked people to report their own misconduct.</p>
+
+        <h3>What We Credit as Discovery, and What Belongs to the Instrument</h3>
+
+        <p>Vesto Slipher measured the recession velocity of the Andromeda nebula in 1912 and 1913. By 1917 he had measured recession velocities for 25 spiral nebulae and presented systematic evidence of a general expansion.<sup><a href="#sci-ref-29">[29]</a></sup> Edwin Hubble then had access to the 100-inch Hooker telescope at Mount Wilson Observatory: the most powerful instrument on earth at that moment. Without that specific telescope, the observations confirming the distances of galaxies were physically impossible for anyone. Hubble combined Slipher&#8217;s velocity data with his own distance measurements and formulated what became Hubble&#8217;s Law.<sup><a href="#sci-ref-30">[30]</a></sup></p>
+
+        <p>The telescope in orbit bears Hubble&#8217;s name. Slipher was nominated for the Nobel Prize multiple times and never received it. Almost no one outside the history of astronomy knows he existed. A significant part of the discovery belonged to access, not to insight alone.</p>
+
+        <p>Rosalind Franklin produced the X-ray crystallography images that revealed the structure of DNA. Her technical skill and apparatus generated the critical data. Watson and Crick used those images without her full knowledge. She died before the Nobel was awarded. The Nobel is not given posthumously.<sup><a href="#sci-ref-31">[31]</a></sup></p>
+
+        <p>The quantum computing version of this is more immediate. When a research team announces a quantum supremacy result, they're frequently demonstrating that their machine performed a specific brute force calculation faster than classical computers. The genuine scientific contribution is the machine itself. Anyone with access to that machine could run the same calculation. The credit, the citations, and the follow-on grants flow to the team that controlled access.</p>
+
+
+        <h3>Who Gets the Credit: Knowledge Theft from Workbench to Observatory</h3>
+
+        <p>In 1929 Hubble published the paper that made him famous. The velocity data for 24 galaxies in that paper, the measurements that made the relationship visible, came almost entirely from Slipher&#8217;s decade of painstaking spectroscopic work. Slipher&#8217;s name does not appear in the paper. His publications are not cited. A 2024 article in <em>Astronomy</em> magazine stated it plainly: Hubble &#8220;failed to cite Slipher&#8217;s own publications containing his indispensable measurements or even to mention his name. Yet Slipher had done half the work.&#8221;<sup><a href="#sci-ref-92">[92]</a></sup> A separate analysis in PNAS confirmed the same fact without softening it.<sup><a href="#sci-ref-96">[96]</a></sup></p>
+
+        <p>The structural reason it worked is worth naming precisely. Hubble had the client relationship with the astronomical community. He had Mount Wilson, the world&#8217;s foremost observatory, the prestige, and the publication access. Slipher was at Lowell Observatory, associated at the time with controversial claims about canals on Mars. He never formally published his full redshift dataset, allowing it to circulate informally through Eddington and Strömberg instead. He lacked the institutional position to defend his priority against someone who controlled the channels through which the community received its information.</p>
+
+        <p>This is not an isolated historical case. It's the operating mechanism of institutional hierarchy in every knowledge-producing environment. The person who controls the client relationship extracts the knowledge from the person who holds it, presents it to the audience as their own, and leaves the original source invisible. The client calls back with follow-up questions. The intermediary returns to the original source for answers, then delivers those answers as their own expertise. The original source is never introduced. They're consulted when something is unclear and credited for nothing.</p>
+
+        <div class="highlight-box">
+          <p>Professor David Zweig at the University of Toronto studied this behavior across over 1,500 participants in seven separate samples. He called it knowledge theft: the intentional claiming of unjustifiable ownership over someone else&#8217;s ideas, work, or solutions. In his research, 91 percent of participants said they had been a victim, a perpetrator, or a witness to it. His conclusion: &#8220;This is not a low base rate behavior.&#8221;<sup><a href="#sci-ref-99">[99]</a></sup> It's standard operating procedure in institutional environments where credit flows to whoever controls the communication channel, not to whoever originated the knowledge.</p>
+        </div>
+
+        <p>Victims of knowledge theft, Zweig found, become protective and territorial afterward. They hide what they know. They stop answering colleagues&#8217; questions. They stay silent when asked for help. The institution that tolerates or rewards knowledge appropriation quietly destroys the resource it depends on, because the people who know things stop sharing what they know.</p>
+
+        <p>Lise Meitner understood nuclear fission before anyone else in her group. She sent the theoretical interpretation to Otto Hahn from exile, explaining what had happened in his experiments. Hahn received the Nobel Prize for Chemistry in 1944. Meitner received multiple nominations and never won. Niels Bohr had been explicitly worried at the time that she would have the discovery taken from her.<sup><a href="#sci-ref-95">[95]</a></sup> He was right.</p>
+
+        <p>The pattern is consistent enough to have its own named law. Stigler&#8217;s Law of Eponymy states that no scientific discovery is named after its original discoverer. The Pythagorean theorem predates Pythagoras. Halley&#8217;s Comet was observed long before Halley. Hubble&#8217;s Law belongs to Slipher and Lemaître before Hubble. Stigler credited the law itself to Robert Merton, who had described the phenomenon first. The naming is itself an example of the law.</p>
+
+        <p>The IAU voted in 2018 to rename Hubble&#8217;s Law as the Hubble-Lemaître Law, acknowledging Lemaître&#8217;s 1927 derivation that Hubble had also not cited. The correction came 89 years after the original breach. Slipher&#8217;s name is still not in the title.</p>
+
+        <h3>Why Timestamps Alone Are Not Enough</h3>
+
+        <p>A timestamped preprint establishes priority on paper. It does not protect against asymmetric publication access. A well-funded lab reads a preprint, develops the idea with institutional resources, and submits to a prestige journal where their affiliation ensures a serious reading. They cite the preprint as a footnote, if at all. Their published version receives the citations. Their version builds the reputation. Their version attracts the follow-on grants. The original researcher raising a priority claim faces the same institutional filter they always faced.</p>
+
+        <p>The journal where the dispute would be adjudicated is the journal that published the version being disputed. The community evaluating the claim is the community that has already built on the prestige version. The timestamp proves who had the idea first. It does not give the original researcher the standing to enforce that claim in front of an audience that controls the outcome.</p>
+
+        <p>Protection requires visibility distributed across multiple independent channels: a book with a citable DOI, a public website with dated posts, predictions filed in a dated public archive, video, social media presence. Each channel is an independent witness to the same originating mind. A web of evidence distributed across time and platform is far harder to appropriate than any single document. Anyone building on the work publicly, without attribution, has to explain away not one timestamp but an entire interconnected record that predates them by months or years.</p>
+
+        <p>It also changes the citation dynamic at the community level. When the originator has built a public presence around the ideas before any well-resourced group has published on them, the community already knows the source. The intermediary mechanism does not work when the audience already knows who created the product.</p>
+
+        <p>Engineering figured this out through painful necessity. A properly run engineering organization puts the creator&#8217;s name on the document. The document control system tracks authorship. A change order cannot be attributed to someone who did not originate it. Acting on unattributed knowledge has the same consequences as acting on superseded knowledge: things go wrong and no one knows why. Science has neither document control nor authorship tracking at the level the knowledge actually moves through the system. The informal circulation, the conference talk, the preprint read by a well-funded team on a Friday afternoon, these are where ideas actually travel, and they leave no mandatory record of who received what from whom.</p>
+
+        <h3>The Institution&#8217;s Own Record</h3>
+
+        <p>The institution&#8217;s authority rests on its record. That record is real. What's less often examined is the role the institution played in producing it.</p>
+
+        <p>Heliocentrism was rejected for over a century after Copernicus. Galileo was tried, convicted, and placed under house arrest for life. Germ theory was ridiculed: Semmelweis proved handwashing saved lives in 1847, the establishment found the implication too inconvenient, and he died in an asylum while Lister confirmed him decades later. Wegener proposed continental drift in 1912; geologists rejected it wholesale and the mechanism arrived as plate tectonics in the 1960s, thirty years after his death. General relativity was opposed by leading physicists for years before Eddington&#8217;s 1919 confirmation gradually shifted opinion. Quantum mechanics was resisted by the classical establishment well into the mid-twentieth century. Fred Hoyle coined &#8220;Big Bang&#8221; in 1949 as mockery; the cosmic microwave background confirmed expansion in 1965. Barry Marshall drank the bacteria himself, developed gastritis, treated it with antibiotics, and received the Nobel Prize in 2005. Prusiner&#8217;s prion hypothesis faced years of institutional hostility before his Nobel Prize in 1997.</p>
+
+        <p>This is not a list of errors a wiser institution has since corrected. It's a consistent pattern across five centuries. The institution that now uses general relativity and quantum mechanics to credential itself fought both of them.</p>
+
+        <h3>When a Paradigm Shifts, the Error Rate Is Revealed</h3>
+
+        <p>Physics has a formal retraction rate of approximately 3.25 per 10,000 published articles, one of the lowest of any field.<sup><a href="#sci-ref-39">[39]</a></sup> That number is almost meaningless as a measure of how much published physics is wrong. Formal retractions capture papers withdrawn for identifiable error or misconduct. They do not capture what happens when an entire framework is displaced.</p>
+
+        <p>When a paradigm shifts, it does not trigger a wave of formal retractions. The papers built on the old framework are quietly superseded. They remain in the literature, still citable, still occasionally cited, simply no longer the basis on which anyone builds new work.</p>
+
+        <p>The luminiferous aether was the foundational assumption of physics for approximately two centuries. James Clerk Maxwell formulated his equations on the explicit assumption that they were valid only for systems at rest with respect to the aether. The entire theoretical structure of 19th century electromagnetism was built around a medium that does not exist. Experiments to detect the aether ran from the 1870s through the early 1900s. Rather than abandon the framework, physicists produced a succession of peer-reviewed papers proposing modifications: aether drag hypotheses, Lorentz contraction theories, various compensating mechanisms to explain why the experiment never found what the framework required. Each paper was reviewed and published. Each was built on a foundation that was never there. Einstein&#8217;s special relativity in 1905 eliminated the need for the aether entirely.</p>
+
+        <p>Before general relativity, multiple peer-reviewed papers proposed explanations for the anomalous precession of Mercury&#8217;s perihelion: an undiscovered planet inside Mercury&#8217;s orbit tentatively named Vulcan, variations in the shape of the Sun, modifications to the inverse-square law. All were wrong. General relativity explained the precession exactly. The entire literature of proposed Newtonian explanations was not retracted. It simply became irrelevant overnight.</p>
+
+        <p>In 2014, the BICEP2 collaboration announced the detection of primordial gravitational waves, presenting the result as a major discovery with high statistical significance. The paper passed peer review. The announcement was front-page news. Within months it emerged that what BICEP2 had detected was polarized emission from interstellar dust, not primordial gravitational waves. In 2011, the OPERA experiment at CERN published a peer-reviewed paper reporting neutrinos traveling faster than light. It passed internal review by a large collaboration. It turned out to be caused by a loose fiber optic cable and a miscalibrated oscillator. The peer review process had no mechanism for catching a hardware fault.</p>
+
+        <p>This is the deepest limitation of the system, and it's almost never stated plainly. Peer review is a consistency check, not a truth check. It asks whether your work fits the existing picture. It cannot ask whether the existing picture is correct. The only thing that can ask that question is a genuinely new idea, and that's precisely what the system is least designed to receive.</p>
+
+        <p>In the exoplanet literature, the Extrasolar Planets Encyclopaedia lists more than 60 candidates as &#8220;unconfirmed, controversial or retracted&#8221; alongside confirmed detections.<sup><a href="#sci-ref-41">[41]</a></sup> These are not cases of fraud. They're cases where the inference chain, a planet inferred from a subtle effect on its host star, turned out to lead somewhere other than a planet. The peer review process approved the methodology. The methodology was sound. The finding was still wrong.</p>
+
+        <h3>What Engineering Does That Science Does Not</h3>
+
+        <p>Every serious engineering standards organization, ISO, ASTM, ASME, SAE, maintains formal document status designations. <em>Superseded</em> means a newer document has replaced this one, and the notice carries a direct reference to the document that replaced it. <em>Obsolete</em> means the material is no longer used and no replacement exists. <em>Active</em> means the document is current. These designations are mandatory. An engineer using a superseded standard without knowing it represents a gap in document control, not a fault of the engineer. The system is designed so that status is visible at the point of use.</p>
+
+        <p>The reason this infrastructure exists is concrete: acting on superseded information in engineering has immediate and measurable consequences. Structures collapse. Systems malfunction. People are hurt. The discipline built document control because it could not afford not to.</p>
+
+        <p>The scientific literature has no equivalent. A paper from 1895 on the properties of the luminiferous aether carries the same formal status as a paper published last month. It has not been marked superseded. It carries no reference to the 1905 work that rendered its foundational assumption incorrect.</p>
+
+        <p>The term that has emerged in the scientific literature for this problem is &#8220;zombie papers&#8221;: retracted or superseded work that continues to be cited as though it were still valid.<sup><a href="#sci-ref-69">[69]</a></sup> Research found that half or more of citations to retracted papers continue accepting the original claims even after formal retraction. A 2024 study found that Scopus, one of the major scholarly databases, incorrectly categorizes 99 percent of retracted papers.<sup><a href="#sci-ref-68">[68]</a></sup> A separate analysis found that 31.7 percent of retracted papers in the literature are not marked as retracted in Scopus at all.<sup><a href="#sci-ref-68">[68]</a></sup></p>
+
+        <p>The specific irony is precise. ISO, ASTM, and ASME are not research institutions. They do not claim to represent the highest levels of human knowledge production. The scientific journal system makes exactly that claim. It does not maintain document control infrastructure that a mid-sized engineering firm would consider basic.</p>
+
+        <h3>What Is Working</h3>
+
+        <p>Amateur astronomy is the clearest working model of what the alternative looks like. The American Association of Variable Star Observers has coordinated amateur observations feeding professional research since 1911. Amateur astronomers regularly discover new comets, asteroids, and transient events that professional networks miss. The infrastructure was deliberately designed to include anyone willing to do rigorous work, regardless of institutional address. Inclusion and rigor are not in opposition when the system is designed to hold both. This directly contradicts the establishment claim that gatekeeping is necessary for quality control.</p>
+
+        <p>The replication crisis is science working correctly at the meta level. Researchers systematically testing whether published findings hold is exactly what the method demands. The conversation it has forced is overdue and necessary. Zenodo and comparable repositories allow any researcher to publish with a citable DOI at no cost and without institutional affiliation. Open access mandates from NIH and the Wellcome Trust have begun requiring that publicly funded research be freely available. Registered Reports, where peer review occurs before data collection rather than after, remove the incentive to manufacture significance. The rate of null findings in Registered Reports is dramatically higher than in conventional submissions. That difference is a direct measure of what the conventional system was filtering out.</p>
+
+        <p>None of these improvements came from the institution deciding to reform itself. They came from researchers who cared enough about the method to build around the broken parts.</p>
+
+        <h3>What Would Help</h3>
+
+        <p>Post-publication peer review would shift evaluation from gatekeeping before publication to ongoing community scrutiny after it. What holds gets built on. What does not hold gets revised. Quality control distributed and made transparent.</p>
+
+        <p>Prediction registries with publicly timestamped records create an unambiguous before-and-after: the framework predicted this outcome before it was observed, and this is what happened. Retroactive explanation and genuine prediction are not the same contribution and should not rank the same way.</p>
+
+        <p>Open endorsement registries, replacing closed endorsement systems with transparent public registries where standing is established through a documented record of work, would remove the gate that arXiv moved rather than eliminated. The work is the credential, not the employer.</p>
+
+        <p>Separating IP from public funding would restore what Bayh-Dole ended: publicly funded research produces public knowledge. The experiment has now run long enough to evaluate. The replication crisis, the exploitation of graduate researchers, and the extraction model are part of the result.</p>
+
+        <p>AI-assisted screening has genuine potential to remove the pedigree filter. An AI evaluating a manuscript does not know whether the author holds a Harvard affiliation or none at all. The caveat is specific: an AI trained on existing scientific literature will have absorbed the existing consensus as its standard for what counts as legitimate science. It will not recognize paradigm-shifting work, because by definition that work does not resemble the literature it was trained on. The question is not whether AI can screen research, but what it should be trained on and who decides. That's a design choice, not a technical inevitability, and it's a political one.</p>
+
+        <p>The researchers who drove every foundational advance in the history of science were not optimizing for institutional approval. Einstein was evaluating patents. Semmelweis was counting deaths. Wegener was mapping coastlines. A PhD whose contract ended but whose idea did not, an engineer working adjacent to physics, a researcher who left an institution rather than abandon a line of inquiry: these people are not deviating from the scientific norm. They are the norm. The historical record of how science actually advances runs straight through the independent researcher. The institution is a recent structure wearing old clothes. The method it claims to embody is far older, and it belongs to anyone willing to follow the evidence honestly.</p>
+
+        <p>The Ic&sup2; Research Institute operates on that premise: open records, no paywalls, publicly timestamped predictions, and no financial incentive between the question and the answer. Not because the institution is the enemy, but because the method deserves better than what the current apparatus gives it.</p>
+
+        <hr style="margin: 2rem 0; border: none; border-top: 2px solid #e0e0e0;">
+
+        <h3 id="sci-references">References</h3>
+
+        <p style="font-size:.875rem; line-height:1.8; color:#555;">
+          <span id="sci-ref-1">[1] Pew Research Center. (2026, January 15). <em>How Do Americans Feel About the State of Science in the United States?</em> pewresearch.org</span><br>
+          <span id="sci-ref-2">[2] National Science Foundation, NCSES. (2020). <em>Science and Technology: Public Attitudes and Understanding.</em> NSB-2020-7.</span><br>
+          <span id="sci-ref-3">[3] Kronecker Wallis. (2026, March 15). <em>Einstein&#8217;s Annus Mirabilis: The Four Papers That Changed Physics.</em> kroneckerwallis.com</span><br>
+          <span id="sci-ref-4">[4] Oxford Scientist. (2020, April 26). <em>Einstein at the Patent Office.</em> oxsci.org</span><br>
+          <span id="sci-ref-5">[5] Sense About Science. (2009). <em>Peer Review Survey 2009.</em> senseaboutscience.org</span><br>
+          <span id="sci-ref-6">[6] Peters, D. P., &amp; Ceci, S. J. (1982). Peer-review practices of psychological journals: The fate of published articles, submitted again. <em>Behavioral and Brain Sciences, 5</em>(2), 187&#8211;195.</span><br>
+          <span id="sci-ref-7">[7] Tomkins, A., Zhang, M., &amp; Heavlin, W. D. (2017). Reviewer bias in single- versus double-blind peer review. <em>PNAS, 114</em>(48), 12708&#8211;12713.</span><br>
+          <span id="sci-ref-8">[8] Editverse. (2026). <em>Journal Rejection Rate by Field: 2025 Data Analysis.</em> editverse.com</span><br>
+          <span id="sci-ref-9">[9] Good Science Project. (2024, March 30). <em>Do We Fund New Research or Not?</em> goodscienceproject.org</span><br>
+          <span id="sci-ref-10">[10] Editverse. (2025). <em>Building Strong Preliminary Data Sections in Grant Applications.</em></span><br>
+          <span id="sci-ref-11">[11] Career-Volt. (2024). <em>Preparing a Compelling Scientific Grant Application.</em></span><br>
+          <span id="sci-ref-12">[12] Rao, D. (2025, February 8). <em>Understanding NIH&#8217;s 15% Overhead Cap.</em> deliprao.substack.com</span><br>
+          <span id="sci-ref-13">[13] AJE Scholar. <em>Understanding Submission and Publication Fees.</em> aje.com</span><br>
+          <span id="sci-ref-14">[14] Manusights. (2026, March 24). <em>Nature APC (2026): Publication Fees and Open Access Options.</em> manusights.com</span><br>
+          <span id="sci-ref-15">[15] Vox Illustration. (2025, June 16). <em>How Much Does Medical Journal Illustration Cost Per Figure?</em> voxillustration.com</span><br>
+          <span id="sci-ref-16">[16] Enago Academy. (2026). <em>Understanding the Journal Submission Fee Structure.</em> enago.com</span><br>
+          <span id="sci-ref-17">[17] AK Journals. <em>Everything You Need to Know About Article Processing Charges.</em> akjournals.com</span><br>
+          <span id="sci-ref-18">[18] Times Higher Education. (2020, December 10). <em>Nature&#8217;s OA Fee Seems Outrageously High.</em> timeshighereducation.com</span><br>
+          <span id="sci-ref-19">[19] Larivi&egrave;re, V., &amp; Gingras, Y. (2010). The impact factor&#8217;s Matthew effect. <em>JASIST, 61</em>(2), 424&#8211;427.</span><br>
+          <span id="sci-ref-20">[20] National Institutes of Health. <em>Determining Eligibility for NINDS Grants.</em> ninds.nih.gov</span><br>
+          <span id="sci-ref-21">[21] University of Connecticut Research. <em>Incubation Program: University Core Research Facilities.</em></span><br>
+          <span id="sci-ref-22">[22] Weill Cornell Medicine. <em>Institutional Transfers of Grants.</em></span><br>
+          <span id="sci-ref-23">[23] Evans, T. M. et al. (2018). Evidence for a mental health crisis in graduate education. <em>Nature Biotechnology, 36</em>(3), 282&#8211;284.</span><br>
+          <span id="sci-ref-24">[24] Springer Nature Group. (2019). <em>Nature PhD Survey Puts Spotlight on Mental Health.</em> springernature.com</span><br>
+          <span id="sci-ref-25">[25] The Transmitter. (2025, September 4). <em>Static Pay, Shrinking Prospects Fuel Neuroscience Postdoc Decline.</em> thetransmitter.org</span><br>
+          <span id="sci-ref-26">[26] Ibid.</span><br>
+          <span id="sci-ref-27">[27] Research Enterprise. (2023, March 10). <em>Inventors Would Own More, Were It Not for Noncompliant Bayh-Dole Practice.</em> researchenterprise.org</span><br>
+          <span id="sci-ref-28">[28] Athanasiadou, R. et al. (2018). Postdoctoral researchers. <em>Studies in Graduate and Postdoctoral Education, 9</em>(2), 213&#8211;242.</span><br>
+          <span id="sci-ref-29">[29] Peacock, J. A. (2013). Slipher and the expanding universe. <em>Astronomy &amp; Geophysics, 54</em>(1), 1.31&#8211;1.32.</span><br>
+          <span id="sci-ref-30">[30] Hubble, E. (1929). A relation between distance and radial velocity among extra-galactic nebulae. <em>PNAS, 15</em>(3), 168&#8211;173.</span><br>
+          <span id="sci-ref-31">[31] Maddox, B. (2002). <em>Rosalind Franklin: The Dark Lady of DNA.</em> HarperCollins.</span><br>
+          <span id="sci-ref-39">[39] arXiv. (2025, November 26). <em>Prevalence and Trends in Global Retractions Explored Through a Topic Lens.</em> arxiv.org/abs/2511.21176</span><br>
+          <span id="sci-ref-41">[41] Scientific American. <em>Follow-Up Observations Highlight Uncertainties in Exoplanet Research.</em> scientificamerican.com</span><br>
+          <span id="sci-ref-68">[68] Scientometrics. (2024). <em>The indexation of retracted literature in seven principal scholarly databases.</em> Springer Nature.</span><br>
+          <span id="sci-ref-69">[69] PMC. (2019). <em>On zombie papers.</em> ncbi.nlm.nih.gov/pmc/articles/PMC6389889</span>
+                    <span id="sci-ref-92">[92] MacDougal, D., Marcus, J., &amp; Bartusiak, M. (2024, December 3). Is it time to rename the Hubble constant? <em>Astronomy.</em> astronomy.com</span><br>
+          <span id="sci-ref-95">[95] Hafner, K., &amp; Gupta, A. (2024, December 12). How antisemitism and professional betrayal marred Lise Meitner&#8217;s scientific legacy. <em>Scientific American.</em></span><br>
+          <span id="sci-ref-96">[96] Way, M. J., &amp; Nussbaumer, H. (2015). Hubble&#8217;s Law and the expanding universe. <em>PNAS, 112</em>(11), 3173&#8211;3174.</span><br>
+          <span id="sci-ref-104">[104] Times Higher Education. (2026, March 20). Supervisors claiming co-authorship of PhD papers &#8216;form of fraud.&#8217; timeshighereducation.com</span><br>
+          <span id="sci-ref-107">[107] Nature Index. <em>The gift of paper authorship.</em> nature.com/nature-index</span><br>
+          <span id="sci-ref-113">[113] Pruschak, G. et al. (2022). And the credit goes to&#8230; Ghost and honorary authorship among social scientists. <em>PLOS One.</em> doi:10.1371/journal.pone.0267312</span><br>
+          <span id="sci-ref-117">[117] LetPub. <em>What is Ghost Authorship in Scholarly Publishing.</em> letpub.com</span><br>
+          <span id="sci-ref-118">[118] National Academies of Sciences, Engineering, and Medicine. (2009). <em>On Being a Scientist: A Guide to Responsible Conduct in Research</em>, 3rd ed. National Academies Press.</span><br>
+          <span id="sci-ref-99">[99] Zweig, D. et al. (2025). Mitigating the toxic experience of knowledge theft. <em>Journal of Occupational and Organizational Psychology.</em> University of Toronto Scarborough.</span><br>
+        </p>
+
+      </div>
+
+      <div class="post-footer">
+        <p><strong>About this post:</strong> This is the second in a monthly series examining science as a method and science as an institution. The Ic&sup2; Research Institute was founded on the premise that the method deserves better than the current apparatus gives it. Open records, no paywalls, publicly timestamped predictions. Visit <a href="https://eequalsicsquared.com">eequalsicsquared.com</a> or contact <a href="mailto:ic2.info@proton.me">ic2.info@proton.me</a>.</p>
+        <p>If this raised questions you have encountered in your own work, the discussion is open at <a href="discussions-page.html">discussions-page.html</a>.</p>
+      </div>
+    <p class="post-subscribe" style="margin:1.5rem 0 0;padding-top:1rem;border-top:1px solid rgba(0,0,0,.08);font-size:1rem;">See how this idea fares in the institutions, one result at a time. <a href="subscribe.html" style="color:#8B0000;font-weight:700;">Subscribe to The Quest &rarr;</a></p>
+</article>
+<nav class="post-nav" aria-label="More articles"><div><span>Newer</span><a href="blog-raise-your-vibration.html">Raise Your Vibration? What Resonance Really Does, and the Work It Cannot Skip</a></div><div><span>Older</span><a href="blog-below-threshold.html">Below the Threshold: What We Can and Cannot Say</a></div><div><span>Everything</span><a href="blog.html">All articles</a></div></nav>
+</main>
+  
+  
+  <!-- subscribe-band -->
+  <section class="sub-band" aria-labelledby="sub-band-title">
+    <style>
+      .sub-band { background: #1a1d33; border-top: 4px solid #005ba5; padding: 2.75rem 1.5rem; }
+      .sub-band-inner { max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; align-items: center; justify-content: space-between; }
+      .sub-band-copy { flex: 1 1 380px; min-width: 0; }
+      .sub-band-eyebrow { margin: 0 0 .35rem; color: #f1e303; font: 700 .78rem 'IBM Plex Sans', sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+      .sub-band h2 { margin: 0 0 .45rem; color: #fff; font-family: 'Source Serif 4', Georgia, serif; font-size: 1.6rem; line-height: 1.25; }
+      .sub-band-copy p.sub-band-text { margin: 0; color: rgba(255,255,255,.85); font-size: 1rem; line-height: 1.6; max-width: 56ch; }
+      .sub-band form { flex: 1 1 360px; display: flex; flex-wrap: wrap; gap: .6rem; }
+      .sub-band input[type=email] { flex: 1 1 220px; min-width: 0; padding: .8rem 1rem; border-radius: 999px; border: 2px solid #8fa0b0; font-size: 1rem; }
+      .sub-band button { padding: .8rem 1.6rem; border: 0; border-radius: 999px; background: #8B0000; color: #fff; font-weight: 700; font-size: 1rem; cursor: pointer; }
+      .sub-band button:hover { background: #a30000; }
+      .sub-band .form-status { flex-basis: 100%; margin: 0; color: #fff; font-size: .875rem; }
+      .sub-band .form-status a, .sub-band .sub-band-note a { color: #fff; }
+      .sub-band .sub-band-note { flex-basis: 100%; margin: 0; color: rgba(255,255,255,.6); font-size: .8rem; }
+      .sub-band .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    </style>
+    <div class="sub-band-inner">
+      <div class="sub-band-copy">
+        <p class="sub-band-eyebrow">The Quest</p>
+        <h2 id="sub-band-title">Get each result when it arrives</h2>
+        <p class="sub-band-text">A short update every two months, and a note whenever a test is decided.</p>
+      </div>
+      <form data-contact-form action="https://formspree.io/f/mnpqkjqo" method="POST" data-success="Thank you. You are subscribed, and the next update will come to the address you gave.">
+        <input type="hidden" name="_subject" value="Newsletter subscription from eequalsicsquared.com">
+        <input type="hidden" name="request" value="subscribe">
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;">
+        <label class="sr-only" for="sub-band-email">Email</label>
+        <input type="email" id="sub-band-email" name="email" autocomplete="email" placeholder="Your email" required>
+        <button type="submit">Subscribe</button>
+        <p class="sub-band-note">Used only for these updates. <a href="privacy-policy.html">Privacy</a> &middot; <a href="unsubscribe.html">Unsubscribe any time</a></p>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Unified Footer -->
+  <footer class="site-footer">
+    <div class="sf-inner">
+      <div class="sf-about">
+        <p class="sf-name">Ic&sup2; Research Institute</p>
+        <p>An independent research institute advancing theoretical physics through open science. We develop falsifiable predictions across cosmology, quantum mechanics and consciousness research, and we publish every result.</p>
+        <p>Every contributor keeps full ownership of their work. All findings are freely available. Open to anyone.</p>
+        <p class="sf-motto" style="margin:1.1rem 0 .7rem; font-size:clamp(.66rem, 2.7vw, .78rem); font-weight:700; letter-spacing:.14em; text-transform:uppercase; opacity:.85;">Information<span aria-hidden="true" style="margin:0 .5em;">&bull;</span>Consciousness<span aria-hidden="true" style="margin:0 .5em;">&bull;</span>Curiosity</p>
+        <div class="sf-social">
+          <a href="https://www.instagram.com/eequalsicsquared/" target="_blank" rel="noopener" class="instagram"><svg viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>Instagram</a>
+          <a href="https://www.youtube.com/@IC2ResearchInstitute" target="_blank" rel="noopener" class="youtube"><svg viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>YouTube</a>
+          <a href="mailto:ic2.info@proton.me" class="email"><svg viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>ic2.info@proton.me</a>
+        </div>
+      </div>
+      <nav class="sf-links" aria-label="Site links"><div class="sf-col"><h3>Research</h3><ul><li><a href="framework.html">Framework</a></li><li><a href="validation.html">Validation</a></li><li><a href="testing-schedule.html">Testing</a></li><li><a href="results.html">Results</a></li><li><a href="programs-gateway.html">Programs</a></li><li><a href="research-publications.html">Publications</a></li><li><a href="global-research.html">Global Research</a></li><li><a href="visualizations.html">Visualizations</a></li></ul></div><div class="sf-col"><h3>Explore</h3><ul><li><a href="book.html">The Big TOE</a></li><li><a href="quest.html">The Quest</a></li><li><a href="mission-log.html">Mission Log</a></li><li><a href="media.html">Horizon Scanner</a></li><li><a href="blog.html">Blog</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="search.html">Search</a></li></ul></div><div class="sf-col"><h3>Institute</h3><ul><li><a href="about-page.html">About</a></li><li><a href="members.html">Our Members</a></li><li><a href="events.html">Events</a></li><li><a href="discussions-page.html">Discussions</a></li><li><a href="faq-page.html">FAQ</a></li><li><a href="https://www.michaelkbaines.com" target="_blank" rel="noopener">Author's Website</a></li><li><a href="about-page.html#contact">Contact</a></li></ul></div><div class="sf-col"><h3>Take Part</h3><ul><li><a href="subscribe.html">Subscribe</a></li><li><a href="join.html">Join</a></li><li><a href="contribute.html">Contribute</a></li><li><a href="support.html">Support Our Research</a></li><li><a href="become-member.html">Work With Us</a></li><li><a href="shop.html">Shop (opening soon)</a></li></ul></div></nav>
+    </div>
+    <div class="sf-bottom"><p>&copy; 2026 Ic&sup2; Research Institute. All rights reserved. | <a href="legal.html">Legal</a> | <a href="privacy-policy.html">Privacy Policy</a> | <a href="terms-conditions.html">Terms &amp; Conditions</a> | <a href="unsubscribe.html">Unsubscribe</a></p></div>
+  </footer>
+  
+  <!-- AOS Animation Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script>
+    try { window.AOS && AOS.init({ duration: 800, once: true, offset: 80 }); } catch(e) {}
+  </script>
+
+  <script>
+    // Hamburger menu functionality
+    const hamburger = document.querySelector('.hamburger');
+    const mobileMenu = document.querySelector('.mobile-menu');
+    
+    if (hamburger && mobileMenu) {
+      hamburger.addEventListener('click', function() {
+        this.classList.toggle('active');
+        mobileMenu.classList.toggle('active');
+      });
+      
+      // Close mobile menu when clicking a link
+      document.querySelectorAll('.mobile-menu a').forEach(link => {
+        link.addEventListener('click', function() {
+          hamburger.classList.remove('active');
+          mobileMenu.classList.remove('active');
+        });
+      });
+    }
+  </script>
+
+
+  <script>
+    // Expand/Collapse Article Toggle
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('.post-toggle').forEach(function (toggle) {
+        toggle.addEventListener('click', function () {
+          var article = this.closest('article');
+          if (!article) return;
+          var articleId = article.id;
+          var content = document.getElementById(articleId + '-content');
+          var button = this.querySelector('.toggle-button');
+          if (!content || !button) return;
+
+          if (content.classList.contains('collapsed')) {
+            content.classList.remove('collapsed');
+            content.classList.add('expanded');
+            button.classList.remove('collapsed');
+            button.classList.add('expanded');
+            button.setAttribute('aria-label', 'Collapse article');
+          } else {
+            content.classList.remove('expanded');
+            content.classList.add('collapsed');
+            button.classList.remove('expanded');
+            button.classList.add('collapsed');
+            button.setAttribute('aria-label', 'Expand article');
+          }
+        });
+      });
+    });
+  </script>
+<style id="aos-failsafe-style">
+html.aos-failsafe [data-aos]{opacity:1!important;transform:none!important;transition:none!important;animation:none!important;}
+
+    /* Grid and flex children default to min-width:auto, so they refuse to
+       shrink below their min-content width. The footer link columns are three
+       nowrap flex items, giving the footer grid track a 378px floor inside a
+       311px container, which pushed the whole document wider than the viewport
+       on phones. Letting them shrink and wrap fixes it at the source. */
+    .footer-container > *,
+    .footer-links-group > * { min-width: 0; }
+    @media (max-width: 720px) {
+      .footer-links-group { flex-wrap: wrap; }
+      .footer-icons { flex-wrap: wrap; }
+    }
+
+    /* AOS parks fade-left and fade-right elements with a horizontal translate
+       until they are revealed, which lets a phone briefly scroll sideways
+       before the animation triggers. clip stops that without creating a scroll
+       container, so position:sticky keeps working; hidden would break it. */
+    html, body { overflow-x: clip; }
+
+    /* On pages where the nav cannot rely on a hamburger, or where the desktop
+       nav stays visible, let it wrap rather than push the page sideways. */
+    @media (max-width: 860px) {
+      nav.main-navigation ul { flex-wrap: wrap; justify-content: center; row-gap: .5rem; }
+    }
+</style>
+<noscript><style>[data-aos]{opacity:1!important;transform:none!important;}</style></noscript>
+<script id="aos-failsafe-script">
+(function(){
+  /* Content must be visible at rest. AOS parks [data-aos] elements at
+     opacity:0 and only reveals them on scroll, so link previews, crawlers,
+     archiving tools and any reader who does not scroll saw a blank page.
+     Styles are set on the elements directly - a stylesheet rule loses to
+     AOS's own doubled-attribute selector. */
+  var reveal = function(){
+    document.documentElement.classList.add('aos-failsafe');
+    var els = document.querySelectorAll('[data-aos]');
+    for (var i = 0; i < els.length; i++){
+      els[i].style.setProperty('transition','none','important');
+      els[i].style.setProperty('animation','none','important');
+      els[i].style.setProperty('opacity','1','important');
+      els[i].style.setProperty('transform','none','important');
+    }
+  };
+  var t = setTimeout(reveal, 1200);
+  window.addEventListener('load', function(){
+    if (!window.AOS){ clearTimeout(t); reveal(); return; }
+    setTimeout(function(){
+      if (!document.querySelector('[data-aos].aos-animate')){ clearTimeout(t); reveal(); }
+    }, 900);
+  });
+})();
+</script>
+
+<!-- goatcounter:start -->
+<script data-goatcounter="https://ic2.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<!-- goatcounter:end -->
+
+    <!-- Scroll to top button -->
+    <button class="back-to-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top"><svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"></path></svg></button>
+    <script>
+    (function () {
+      var b = document.getElementById('scrollTop');
+      if (!b) return;
+      window.addEventListener('scroll', function () { b.classList.toggle('visible', window.scrollY > 400); });
+    })();
+    </script>
+<script src="contact-form.js" defer></script>
+<script src="on-this-page.js" defer></script>
+</body>
+</html>

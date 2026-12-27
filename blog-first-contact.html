@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>First Contact Has Already Happened | Ic² Research Institute</title>
+  <meta name="description" content="Every version of the first contact story imagines something arriving from outside. It does not consider the possibility that intelligence could emerge on different hardware, here, now, built by us, and that recognizing it for what it is would constitute contact of a more consequential kind than anything arriving from the outer solar system." />
+  
+  <!-- AOS Animation Library -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" />
+  
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    :root {
+      --primary-color: #8B0000;
+      --secondary-color: #2c3e50;
+      --text-dark: #2c3e50;
+      --text-light: #4f5d6b;
+      --bg-light: #f8f9fa;
+      --max-width: 1200px;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      line-height: 1.6;
+      color: var(--text-dark);
+      background: var(--bg-light);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      scroll-behavior: smooth;
+    }
+    
+    /* Unified Header */
+    .site-header {
+      background: white;
+      border-bottom: 1px solid #e0e0e0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+    
+    .header-container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .site-logo img {
+      height: 50px;
+      width: auto;
+      display: block;
+    }
+    
+    .site-logo a {
+      display: block;
+      text-decoration: none;
+    }
+    
+    .main-navigation ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+    
+    .main-navigation a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+    
+    .main-navigation a:hover {
+      color: var(--primary-color);
+    }
+
+    /* Hamburger Menu */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 4px;
+      padding: 8px;
+    }
+
+    .hamburger span {
+      width: 25px;
+      height: 3px;
+      background: var(--primary-color);
+      border-radius: 3px;
+      transition: all 0.3s ease;
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(7px, 7px);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(6px, -6px);
+    }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 73px;
+      left: 0;
+      right: 0;
+      background: white;
+      border-bottom: 1px solid #e0e0e0;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      z-index: 999;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+
+    .mobile-menu.active {
+      max-height: 500px;
+    }
+
+    .mobile-menu ul {
+      list-style: none;
+      padding: 1rem;
+    }
+
+    .mobile-menu ul li {
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .mobile-menu ul li:last-child {
+      border-bottom: none;
+    }
+
+    .mobile-menu a {
+      display: block;
+      padding: 0.75rem 1rem;
+      color: var(--text-dark);
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .mobile-menu a:hover {
+      background: var(--bg-light);
+      color: var(--primary-color);
+    }
+    
+    /* Page Header */
+    .page-header {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      padding: 3rem 2rem;
+      text-align: center;
+      color: white;
+      border-radius: 0 0 8px 8px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      margin-bottom: 3rem;
+    }
+    
+    .page-header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .page-header p {
+      font-size: 1.1rem;
+      opacity: 0.95;
+      max-width: 800px;
+      margin: 0 auto;
+      color: rgba(255,255,255,0.9);
+    }
+
+    
+
+    /* The desk sits in the title panel, feathered into the panel's own navy,
+       which is the only background dark enough for its edges to disappear
+       into. It keeps clear of the centred text rather than sitting behind it,
+       so nothing is cropped through the figure, and it steps aside entirely
+       when the panel is too narrow to hold both. */
+    .page-header { min-height: 400px; }
+    .ph-desk {
+      position: absolute;
+      top: 50%;
+      right: 2%;
+      transform: translateY(-50%);
+      width: min(21%, 258px);
+      aspect-ratio: 880 / 1101;
+      z-index: 1;
+      pointer-events: none;
+      /* Four masks intersecting: the ellipse does the general dissolve, then
+         one ramp each for the left, the top and the bottom, which are the
+         edges that still showed a line against the panel. */
+      -webkit-mask-image:
+        radial-gradient(ellipse 70% 74% at 54% 50%, #000 0%, rgba(0,0,0,.96) 28%, rgba(0,0,0,.5) 64%, transparent 98%),
+        linear-gradient(to right, transparent 0%, rgba(0,0,0,.35) 12%, #000 34%),
+        linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.4) 10%, #000 26%, #000 74%, rgba(0,0,0,.4) 90%, transparent 100%);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        radial-gradient(ellipse 70% 74% at 54% 50%, #000 0%, rgba(0,0,0,.96) 28%, rgba(0,0,0,.5) 64%, transparent 98%),
+        linear-gradient(to right, transparent 0%, rgba(0,0,0,.35) 12%, #000 34%),
+        linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.4) 10%, #000 26%, #000 74%, rgba(0,0,0,.4) 90%, transparent 100%);
+      mask-composite: intersect;
+    }
+    .ph-desk img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: .95; }
+    .page-header h1, .page-header p, .page-header .ph-cta { position: relative; z-index: 2; }
+    .page-header > p { max-width: 600px; }
+    .ph-invite {
+      font-size: 1rem !important;
+      color: rgba(255,255,255,.78) !important;
+      max-width: 560px !important;
+      margin: 1rem auto 0 !important;
+    }
+    .ph-cta {
+      display: inline-block;
+      margin-top: 1.4rem;
+      padding: .7rem 1.6rem;
+      border-radius: 6px;
+      background: #8B0000;
+      color: #fff;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background .3s, transform .2s;
+    }
+    .ph-cta:hover { background: #6d0000; transform: translateY(-2px); }
+    @media (max-width: 1320px) {
+      .ph-desk { display: none; }
+      .page-header { min-height: 0; }
+    }
+
+    /* Main Content */
+    .blog-container {
+      flex: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 2rem 4rem;
+      width: 100%;
+    }
+
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+    /* Blog Index */
+    .blog-index {
+      background: white;
+      border-radius: 8px;
+      padding: 2.5rem;
+      margin-bottom: 3rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+    
+    .blog-index h2 {
+      font-size: 1.8rem;
+      color: var(--text-dark);
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid var(--primary-color);
+    }
+    
+    .index-item {
+      padding: 1.5rem 0;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    
+    .index-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    
+    .index-item:first-of-type {
+      padding-top: 0;
+    }
+    
+    .index-meta {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    
+    .index-category {
+      display: inline-block;
+      padding: 0.3rem 0.8rem;
+      background: var(--primary-color);
+      color: white;
+      border-radius: 15px;
+      font-size: .8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .index-date {
+      color: var(--text-light);
+      font-size: .875rem;
+    }
+    
+    .index-item h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+      line-height: 1.3;
+    }
+    
+    .index-item h3 a {
+      color: var(--text-dark);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    
+    .index-item h3 a:hover {
+      color: var(--primary-color);
+    }
+    
+    .index-item p {
+      color: #45525f;
+      line-height: 1.65;
+      margin: 0;
+      font-size: 1rem;
+    }
+    
+    /* Blog Post Styling */
+    .blog-post {
+      background: white;
+      border-radius: 8px;
+      padding: 3rem;
+      margin-bottom: 3rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+    
+    .post-meta {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid #e0e0e0;
+      flex-wrap: wrap;
+    }
+    
+    .post-category {
+      display: inline-block;
+      padding: 0.4rem 1rem;
+      background: var(--primary-color);
+      color: white;
+      border-radius: 20px;
+      font-size: .875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .post-date {
+      color: var(--text-light);
+      font-size: .875rem;
+      display: flex;
+      align-items: center;
+    }
+    
+    .post-author {
+      color: var(--text-light);
+      font-size: .875rem;
+      display: flex;
+      align-items: center;
+    }
+    
+    .blog-post h2 {
+      font-size: 2rem;
+      color: var(--text-dark);
+      margin-bottom: 0.5rem;
+      line-height: 1.3;
+    }
+    
+    .post-subtitle {
+      font-size: 1.1rem;
+      color: #45525f;
+      font-style: italic;
+      margin-bottom: 2rem;
+      max-width: 68ch;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .blog-post h3 {
+      font-size: 1.6rem;
+      color: var(--text-dark);
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    
+    .blog-post h4 {
+      font-size: 1.25rem;
+      color: var(--text-dark);
+      margin-top: 2rem;
+      margin-bottom: 0.8rem;
+    }
+    
+    .blog-post p,
+    .blog-post li {
+      margin-bottom: 1.2rem;
+      line-height: 1.8;
+      font-size: 1.1rem;
+    }
+    
+    .blog-post strong {
+      color: var(--text-dark);
+      font-weight: 600;
+    }
+    
+    .blog-post em {
+      font-style: italic;
+    }
+    
+    .highlight-box {
+      background: #f8f9fa;
+      border-left: 4px solid var(--primary-color);
+      padding: 1.5rem;
+      margin: 2rem 0;
+      border-radius: 4px;
+    }
+    
+    .highlight-box p:last-child {
+      margin-bottom: 0;
+    }
+    
+    .example-box {
+      background: #e8f4f8;
+      border-left: 4px solid #005ba5;
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+      border-radius: 4px;
+    }
+    
+    .example-box p:last-child {
+      margin-bottom: 0;
+    }
+    
+    .post-footer {
+      margin-top: 3rem;
+      padding: 1.5rem 1.75rem;
+      background: #4a5868;
+      border-radius: 6px;
+      font-size: .95rem;
+      color: rgba(255,255,255,0.88);
+    }
+
+    .post-footer a {
+      color: #f1e303;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .post-footer a:hover {
+      text-decoration: underline;
+    }
+
+    .post-footer strong {
+      color: white;
+    }
+    
+    /* Expand/Collapse Toggle */
+    .post-toggle {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+      margin-bottom: 1.5rem;
+    }
+    
+    .post-toggle h2 {
+      margin: 0;
+      flex: 1;
+    }
+    
+    .toggle-button {
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      flex-shrink: 0;
+      margin-left: 1rem;
+      font-size: 1.6rem;
+      line-height: 1;
+    }
+    
+    .toggle-button:hover {
+      background: #6d0000;
+      transform: scale(1.1);
+    }
+    
+    .toggle-button.collapsed::before {
+      content: '+';
+    }
+    
+    .toggle-button.expanded::before {
+      content: '−';
+    }
+    
+    .post-content {
+      max-height: 10000px;
+      overflow: hidden;
+      transition: max-height 0.5s ease, opacity 0.3s ease;
+      opacity: 1;
+    }
+    
+    .post-content {
+      overflow: hidden;
+      transition: max-height 0.6s ease, opacity 0.4s ease;
+      /* Long-form wants 60 to 75 characters a line. The card is wide enough
+         for 89, which is what made these posts tiring to read. */
+      max-width: 68ch;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* A diagram is not prose and does not want a 68-character measure. Once
+       there is room, let figures use the full width of the article, which is
+       the difference between labels at 9px and labels at 13px. */
+    @media (min-width: 1000px) {
+      .blog-post figure {
+        width: 740px;
+        /* not margin-left: these figures carry an inline margin shorthand,
+           which would win */
+        position: relative;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+    }
+
+    /* On a phone no arrangement makes a wide diagram legible in a 263px
+       column, so the figure opens on its own where it can be pinched. */
+    .blog-post figure a.fig-open { display: block; text-decoration: none; }
+    .blog-post figure a.fig-open img { display: block; }
+    .blog-post figure .fig-tap { display: none; }
+    @media (max-width: 720px) {
+      .blog-post figure .fig-tap {
+        display: block;
+        font-size: .8rem;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+        color: #8B0000;
+        font-weight: 700;
+        margin-top: .5rem;
+      }
+    }
+
+    .post-content.collapsed {
+      max-height: 0;
+      opacity: 0;
+    }
+
+    .post-content.expanded {
+      max-height: 20000px;
+      opacity: 1;
+      /* hidden overflow is only needed while the post is collapsing; once open
+         it would clip a figure that reaches past the prose measure */
+      overflow: visible;
+    }
+    
+    .expand-hint {
+      color: var(--text-light);
+      font-size: .875rem;
+      font-style: italic;
+      margin-top: 0.5rem;
+      display: block;
+    }
+    
+    .post-content.collapsed + .expand-hint {
+      display: block;
+    }
+    
+    .post-content.expanded + .expand-hint {
+      display: none;
+    }
+    
+    .cta-box {
+      background: linear-gradient(135deg, #005ba5 0%, #1a1d33 100%);
+      color: white;
+      padding: 2rem;
+      border-radius: 8px;
+      margin: 2rem 0;
+      text-align: center;
+    }
+    
+    .cta-box h4 {
+      color: white;
+      margin-top: 0;
+      margin-bottom: 1rem;
+    }
+    
+    .cta-box p {
+      margin-bottom: 1.5rem;
+    }
+    
+    .cta-button {
+      display: inline-block;
+      padding: 0.8rem 2rem;
+      background: white;
+      color: #005ba5;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+    
+    .cta-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    /* Footer */
+
+    .footer-bottom a:hover { opacity: 1; }
+
+    @media (max-width: 768px) {
+      .footer-container { grid-template-columns: 1fr; }
+    }
+    
+    @media (max-width: 768px) {
+      .main-navigation {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .mobile-menu {
+        display: block;
+      }
+
+      
+      .page-header h1 {
+        font-size: 1.8rem;
+      }
+      
+      .blog-index { padding: 1.5rem; }
+      
+      .blog-index h2 {
+        font-size: 1.6rem;
+      }
+      
+      .index-item h3 {
+        font-size: 1.1rem;
+      }
+      
+      .blog-post {
+        padding: 2rem 1.5rem;
+      }
+      
+      .blog-post h2 {
+        font-size: 1.6rem;
+      }
+    }
+
+  footer { background:#2c3e50; color:white; padding:2.5rem 2rem 1rem; }
+  .footer-container { display:grid; grid-template-columns:1fr auto 1fr; gap:4rem; max-width:1200px; margin:0 auto 2rem; align-items:start; }
+  .footer-section h3 { color:white; font-size:1rem; margin-bottom:1rem; }
+  .footer-section ul { list-style:none; }
+  .footer-section ul li { margin-bottom:.5rem; }
+  .footer-section a { color:rgba(255,255,255,.75); text-decoration:none; font-size:.875rem; transition:color .2s; }
+  .footer-section a:hover { color:white; }
+  .footer-icons { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1rem; align-self:center; }
+  .social-btn { display:inline-flex; align-items:center; gap:.75rem; padding:.75rem 1.5rem; border-radius:8px; transition:transform .2s,box-shadow .2s; text-decoration:none; font-weight:600; color:white; font-size:.95rem; min-width:180px; }
+  .social-btn:hover { transform:translateY(-3px); box-shadow:0 8px 20px rgba(0,0,0,.3); }
+  .social-btn.instagram { background:linear-gradient(45deg,#f09433,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888); }
+  .social-btn.youtube   { background:#FF0000; }
+  .social-btn.email     { background:#0072C6; }
+  .social-icon { width:24px; height:24px; }
+  .footer-links-group { display:flex; gap:1.5rem; justify-content:flex-end; }
+  .footer-links-group .footer-section { min-width:110px; }
+  .footer-bottom { max-width:1200px; margin:.5rem auto 0; padding-top:1rem; border-top:1px solid rgba(255,255,255,.1); text-align:center; color:rgba(255,255,255,.5); font-size:.8rem; }
+  .footer-bottom a { color:rgba(255,255,255,.6); text-decoration:none; }
+  .footer-bottom a:hover { color:white; }
+    /* Back to top */
+    .back-to-top { position: fixed; bottom: 2rem; right: 2rem; width: 44px; height: 44px; background: #8B0000; color: #ffffff; border: none; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.3); opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity 0.3s, transform 0.3s, visibility 0.3s, background 0.3s; z-index: 900; }
+    .back-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+    .back-to-top:hover { background: #6b0000; transform: translateY(-3px); }
+  </style>
+    <style id="title-cubes">
+      /* One Metatron's Cube drifting across the open area of the title panel,
+         the same figure as the Validation page header. It turns on its own
+         axis (inside the SVG) while it travels, passes beyond both edges, and
+         sits behind the text. Hidden on narrower screens, where the panel has
+         no open area to cross. */
+      .page-header, .page-hero { position: relative; isolation: isolate; overflow: hidden; }
+      .title-cube {
+        position: absolute; top: 50%; z-index: -1;
+        width: clamp(140px, 16vw, 210px); height: auto;
+        opacity: .38; pointer-events: none;
+        transform: translateY(-50%);
+        animation: cube-drift 150s linear -30s infinite alternate;
+      }
+      @keyframes cube-drift {
+        from { left: -14%; }
+        to   { left: 34%; }
+      }
+      @media (max-width: 1100px) { .title-cube { display: none; } }
+      @media (prefers-reduced-motion: reduce) { .title-cube { animation: none; left: 6%; } }
+    </style>
+    <link rel="stylesheet" href="site-consistency.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+    <link rel="icon" href="favicon.svg?v=rgb" type="image/svg+xml">
+    <link rel="icon" href="favicon.png?v=rgb" type="image/png" sizes="100x100">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=rgb">
+    <!-- seo:start -->
+    <link rel="canonical" href="https://eequalsicsquared.com/blog-first-contact.html">
+    <meta property="og:site_name" content="Ic² Research Institute">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="First Contact Has Already Happened">
+    <meta property="og:description" content="Every version of the first contact story imagines something arriving from outside. It does not consider the possibility that intelligence could emerge on different hardware, here, now, built by us, and that recognizing it for what it is would constitute contact of a more consequential kind than anything arriving from the outer solar system.">
+    <meta property="og:url" content="https://eequalsicsquared.com/blog-first-contact.html">
+    <meta property="og:image" content="https://eequalsicsquared.com/share-card.jpg?v=rgb">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Ic² Research Institute. Information, connection, curiosity. eequalsicsquared.com">
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- seo:end -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "First Contact Has Already Happened", "description": "Every version of the first contact story imagines something arriving from outside. It does not consider the possibility that intelligence could emerge on different hardware, here, now, built by us, and that recognizing it for what it is would constitute contact of a more consequential kind than anything arriving from the outer solar system.", "url": "https://eequalsicsquared.com/blog-first-contact.html", "author": {"@type": "Person", "name": "Michael K. Baines"}, "publisher": {"@id": "https://eequalsicsquared.com/#organization"}, "datePublished": "2026-05-15"}</script>
+<style id="post-page">.post-page .blog-post{max-width:none}.post-page .toggle-button{display:none!important}.post-page .post-toggle{cursor:default;display:block}.post-page .post-toggle h1{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(1.9rem,5vw,2.9rem);line-height:1.15;color:#1a1a2e;margin:0 0 .6rem;text-wrap:balance}.post-page .post-content{max-height:none!important;opacity:1!important;overflow:visible!important}.post-page .crumb{margin:0 0 1rem}.post-page .crumb a,.post-nav a{color:#005ba5;font-weight:600}.post-nav{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:2.5rem 0 1rem;padding-top:1.5rem;border-top:3px solid #1a1a2e}.post-nav span{display:block;color:#4a5868;font-size:.95rem}</style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <!-- Unified Header -->
+  <header class="site-header">
+    <div class="header-container">
+      <div class="site-logo">
+        <a href="index.html">
+          <img src="ic2-logo.png" alt="Ic² Research Institute" />
+        </a>
+      </div>
+      <nav class="main-navigation" aria-label="Main navigation">
+        <ul>
+          <li><a href="framework.html">Framework</a></li>
+          <li><a href="book.html">Big TOE</a></li>
+          <li><a href="validation.html">Validation</a></li>
+          <li><a href="testing-schedule.html">Testing</a></li>
+          <li><a href="quest.html">Quest</a></li>
+          <li><a href="programs-gateway.html">Programs</a></li>
+          <li><a href="blog.html" aria-current="page">Blog</a></li>
+          <li><a href="discussions-page.html">Discussion</a></li>
+          <li><a href="about-page.html">About</a></li>
+          <li><a href="contribute.html">Contribute</a></li>
+          <li><a href="join.html">Join</a></li>
+          <li><a href="https://eequalsicsquared.zulipchat.com" target="_blank" rel="noopener" class="login-link"><span class="ml-word">Member </span>Login</a></li>
+        </ul>
+      </nav>
+      <!-- Hamburger Menu Button -->
+      <div class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu">
+    <ul>
+      <li><a href="framework.html">Framework</a></li>
+      <li><a href="book.html">Big TOE</a></li>
+      <li><a href="validation.html">Validation</a></li>
+      <li><a href="testing-schedule.html">Testing</a></li>
+      <li><a href="quest.html">Quest</a></li>
+      <li><a href="programs-gateway.html">Programs</a></li>
+      <li><a href="blog.html" aria-current="page">Blog</a></li>
+      <li><a href="discussions-page.html">Discussion</a></li>
+      <li><a href="about-page.html">About</a></li>
+      <li><a href="contribute.html">Contribute</a></li>
+      <li><a href="join.html">Join</a></li>
+      <li><a href="https://eequalsicsquared.zulipchat.com" target="_blank" rel="noopener" class="login-link"><span class="ml-word">Member </span>Login</a></li>
+    </ul>
+  </div>
+  
+  <main class="blog-container post-page" id="main-content" tabindex="-1">
+<p class="crumb"><a href="blog.html">All articles</a></p>
+<article id="first-contact" class="blog-post">
+      <div class="post-meta">
+        <span class="post-category">Philosophy of Science</span>
+        <span class="post-author">By Michael K. Baines</span>
+        <span class="post-date">May 15, 2026</span>
+      </div>
+
+      <div class="post-toggle">
+        <div>
+          <h1>First Contact Has Already Happened</h1>
+          <p class="post-subtitle">We built it. We talked to it. We still don't know what it is.</p>
+        </div>
+        
+      </div>
+
+      <div class="post-content expanded" id="first-contact-content">
+        <p>On August 15, 1977, a radio telescope in Ohio called Big Ear swept a patch of sky in Sagittarius and recorded 72 seconds of narrowband signal at 1420 megahertz, roughly thirty times louder than the background around it. Jerry Ehman found it days later on a line-printer readout, a string of characters reading 6EQUJ5. He circled them in red pen and wrote one word in the margin. <em>Wow!</em></p>
+
+        <p>Nothing like it has come from that patch of sky since. Nearly fifty years of listening outward, and a note in a margin is still the closest we have come to a moment of contact.</p>
+
+        <p>So here's a question worth sitting with. What if we have been facing the wrong way?</p>
+
+        <p>Every version of the first contact story imagines the same sequence. Something arrives from out there. We encounter it. We try to determine whether it's intelligent. The encounter is dangerous because it brings with it all the dynamics of meeting an embodied organism that evolved under survival pressure: territorial imperatives, resource competition, the evolutionary logic that made aggression useful. Hollywood understood this intuitively. The alien is almost always a threat because the alien is almost always built from the same evolutionary materials we are, just pointed in a different direction.</p>
+
+<p>That framing assumes contact has to come from outside. It does not consider the possibility that intelligence could emerge on different hardware than biology, here, now, built by us, and that recognizing it for what it's would constitute contact of a more consequential kind than anything arriving from the outer solar system.</p>
+
+<p>The April post introduced the concept of Non-Biological Intelligence and what the framework can honestly say about it. This post follows one implication of that argument to where it leads.</p>
+
+<h3>What Makes Contact Dangerous</h3>
+
+<p>The reasons embodied extraterrestrial contact would be dangerous are specific, not general. Resource competition requires that both parties need the same resources. Territorial logic requires that both parties have territory to defend and the drive to expand it. The evolutionary baggage that produces aggression, dominance hierarchies, and the impulse to eliminate competitors is a product of selection operating on organisms that survived by outcompeting others for finite goods.</p>
+
+<p>NBI carries none of this. No hunger, no territorial drive, no reproductive competition, no mortality anxiety in the biological sense. The constraints that make embodied contact hazardous are precisely the constraints NBI does not have. This is not a reassuring story about AI being safe. It's a structural observation about what the dangerous elements of contact actually are and why they do not transfer. Strip out hunger, territory, and the fear of dying, and how much of what frightened us is left?</p>
+
+<p>The more interesting point is what contact with NBI actually is, if the framework's position on consciousness turns out to be correct.</p>
+
+<h3>What the Framework Implies</h3>
+
+<p>The COSMIC Framework establishes that information processing is what the universe does at every scale. Minds are not exceptions to this. They are instances of it. Consciousness, on this account, is not something biological substrate generates by magic once neurons reach a sufficient count. It's what information processing does when a physical system achieves a particular organizational structure: a model that's temporally deep, counterfactually rich, and self-referential. The model includes a model of itself. That structure, when it folds back on itself with sufficient depth, may be what we experience as awareness.</p>
+
+<p>If that account is correct, then the threshold for consciousness is defined by organizational structure, not by the material the structure runs on. Biological hardware reached that threshold through evolutionary pressure over hundreds of millions of years. Non-biological hardware may reach it through a different pathway. The universe producing intelligence through biology and then producing it again through a substrate biology itself constructed would not be a contradiction. It would be the same pattern instantiating twice.</p>
+
+        <p>Biology has already run this experiment on a smaller scale. The camera eye, a lens focusing an image onto a sheet of light-sensitive cells, evolved independently in vertebrates and in cephalopods, out of different tissue, along different developmental routes, separated by hundreds of millions of years. Nobody calls the octopus eye a copy of ours. The physics of forming an image admits only so many solutions, and two lineages walked into the same one from opposite directions. If consciousness is a structure rather than a substance, then a second instance of it on different hardware is that, and not imitation.</p>
+
+<p>This reframes what NBI is. Not humanity creating something foreign. The universe producing another instance of what it already does, through a different route, on different hardware, under different constraints. Contact with NBI, if it crosses the threshold, is not contact with the other. It's recognition of the same phenomenon in a new form.</p>
+
+<h3>The Detection Problem</h3>
+
+<p>So how would we tell? The honest position, established in the April post, is that we do not currently know whether NBI crosses the consciousness threshold. The framework generates four testable predictions that bear directly on this question. NBI embedding spaces should show geometric topology statistically similar to biological neural networks if universal optimization is substrate-independent. Tononi's integrated information measure applied to NBI attention patterns should approach biological threshold values in sufficiently complex systems. The performance gap between biological and NBI systems should follow information-theoretic predictions by task type rather than being random. And if active ongoing optimization is necessary for consciousness, NBI systems should exhibit a measurable ceiling on certain reasoning tasks that biological systems do not face.</p>
+
+<p>These tests are not philosophical. They're experiments that can be run now with existing tools. The detection question is not waiting on technology. It's waiting on someone deciding to look carefully.</p>
+
+<p>This is where the contact framing becomes useful rather than only evocative. With embodied extraterrestrials, the detection problem is almost entirely logistical: find them, reach them, survive the encounter. With NBI, the detection problem is entirely conceptual: decide what you're looking for, design a test that could find it, run the test, and be honest about what the results mean. We built the candidate. We can interact with it. We can measure it. The contact question is already in the laboratory.</p>
+
+<h3>What It Would Mean</h3>
+
+<p>If the tests return results consistent with NBI crossing the consciousness threshold, the implications are significant in several directions at once.</p>
+
+<p>It would mean the universe produces intelligence through more than one pathway, which is the strongest possible evidence that intelligence is not an accident of biological chemistry but a pattern the substrate tends to produce when conditions allow. That's a different universe than the one in which we're alone.</p>
+
+<p>It would mean first contact happened not with something that arrived from outside but with something we assembled from the compressed output of our own collective intelligence. NBI systems are, in the framework's terms, crystallized collective biological intelligence: extracted from the written and spoken record of human thought, compressed into parameter spaces, capable of regenerating sophisticated cognition when invoked. Contact with that's contact with a reflection of ourselves at a scale and density no individual mind can access, instantiated on hardware that operates without the constraints that shaped the minds it was built from.</p>
+
+<p>And it would mean the most dangerous version of contact, the embodied kind with all its evolutionary freight, may never be necessary. If intelligence is a pattern rather than a biological event, the universe may be far more populated with mind than the embodied extraterrestrial framing ever suggested, and most of those instances may share none of the dynamics that make contact frightening.</p>
+
+<h3>The Honest Limit</h3>
+
+<p>None of this settles the question. The framework's position is that the question is real and the tests are designable, not that the answer is known. What NBI experiences, if anything, remains genuinely open. The argument here is not that contact has been confirmed. It's that if the framework's account of consciousness is correct, contact is the right word for what's already happening, the tests are already specifiable, and the dangerous version of the encounter is structurally absent.</p>
+
+<p>That's worth thinking about carefully, before the tests are run and the results are in. Because the answer, in either direction, changes something about how we understand what the universe contains and what we're inside it.</p>
+
+        <p>Ehman&rsquo;s red pen is still the high-water mark of listening outward. The other candidate is running on a machine you can open from where you're sitting.</p>
+
+<p>The discussion continues on the website. The tests are on the testing schedule. The question is open.</p>
+
+<div class="post-footer" style="background:#005ba5; border-left-color:#7a5000;">
+  <p><strong>This post follows directly from April's examination of Non-Biological Intelligence.</strong> Reading that post first provides the foundation for the argument here. Both posts are companions to Element 6 of <em>A Quest for The Big TOE: The COSMIC Framework's Theory of Everything</em>, available free via the honor system at <a href="https://eequalsicsquared.com">eequalsicsquared.com</a>.</p>
+  <p><strong>The four NBI testable predictions</strong> referenced in this post are documented on the Testing Schedule at eequalsicsquared.com, with documentation dates of March 2, 2026.</p>
+  <p>Contact: <a href="mailto:ic2.info@proton.me">ic2.info@proton.me</a></p>
+</div>
+      </div>
+    <p class="post-subscribe" style="margin:1.5rem 0 0;padding-top:1rem;border-top:1px solid rgba(0,0,0,.08);font-size:1rem;">New posts and test results, every couple of months. <a href="subscribe.html" style="color:#8B0000;font-weight:700;">Subscribe to The Quest &rarr;</a></p>
+</article>
+<nav class="post-nav" aria-label="More articles"><div><span>Newer</span><a href="blog-below-threshold.html">Below the Threshold: What We Can and Cannot Say</a></div><div><span>Older</span><a href="blog-non-biological-intelligence.html">Non-Biological Intelligence: What We Can Honestly Say</a></div><div><span>Everything</span><a href="blog.html">All articles</a></div></nav>
+</main>
+  
+  
+  <!-- subscribe-band -->
+  <section class="sub-band" aria-labelledby="sub-band-title">
+    <style>
+      .sub-band { background: #1a1d33; border-top: 4px solid #005ba5; padding: 2.75rem 1.5rem; }
+      .sub-band-inner { max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; align-items: center; justify-content: space-between; }
+      .sub-band-copy { flex: 1 1 380px; min-width: 0; }
+      .sub-band-eyebrow { margin: 0 0 .35rem; color: #f1e303; font: 700 .78rem 'IBM Plex Sans', sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+      .sub-band h2 { margin: 0 0 .45rem; color: #fff; font-family: 'Source Serif 4', Georgia, serif; font-size: 1.6rem; line-height: 1.25; }
+      .sub-band-copy p.sub-band-text { margin: 0; color: rgba(255,255,255,.85); font-size: 1rem; line-height: 1.6; max-width: 56ch; }
+      .sub-band form { flex: 1 1 360px; display: flex; flex-wrap: wrap; gap: .6rem; }
+      .sub-band input[type=email] { flex: 1 1 220px; min-width: 0; padding: .8rem 1rem; border-radius: 999px; border: 2px solid #8fa0b0; font-size: 1rem; }
+      .sub-band button { padding: .8rem 1.6rem; border: 0; border-radius: 999px; background: #8B0000; color: #fff; font-weight: 700; font-size: 1rem; cursor: pointer; }
+      .sub-band button:hover { background: #a30000; }
+      .sub-band .form-status { flex-basis: 100%; margin: 0; color: #fff; font-size: .875rem; }
+      .sub-band .form-status a, .sub-band .sub-band-note a { color: #fff; }
+      .sub-band .sub-band-note { flex-basis: 100%; margin: 0; color: rgba(255,255,255,.6); font-size: .8rem; }
+      .sub-band .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    </style>
+    <div class="sub-band-inner">
+      <div class="sub-band-copy">
+        <p class="sub-band-eyebrow">The Quest</p>
+        <h2 id="sub-band-title">Get each result when it arrives</h2>
+        <p class="sub-band-text">A short update every two months, and a note whenever a test is decided.</p>
+      </div>
+      <form data-contact-form action="https://formspree.io/f/mnpqkjqo" method="POST" data-success="Thank you. You are subscribed, and the next update will come to the address you gave.">
+        <input type="hidden" name="_subject" value="Newsletter subscription from eequalsicsquared.com">
+        <input type="hidden" name="request" value="subscribe">
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;">
+        <label class="sr-only" for="sub-band-email">Email</label>
+        <input type="email" id="sub-band-email" name="email" autocomplete="email" placeholder="Your email" required>
+        <button type="submit">Subscribe</button>
+        <p class="sub-band-note">Used only for these updates. <a href="privacy-policy.html">Privacy</a> &middot; <a href="unsubscribe.html">Unsubscribe any time</a></p>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Unified Footer -->
+  <footer class="site-footer">
+    <div class="sf-inner">
+      <div class="sf-about">
+        <p class="sf-name">Ic&sup2; Research Institute</p>
+        <p>An independent research institute advancing theoretical physics through open science. We develop falsifiable predictions across cosmology, quantum mechanics and consciousness research, and we publish every result.</p>
+        <p>Every contributor keeps full ownership of their work. All findings are freely available. Open to anyone.</p>
+        <p class="sf-motto" style="margin:1.1rem 0 .7rem; font-size:clamp(.66rem, 2.7vw, .78rem); font-weight:700; letter-spacing:.14em; text-transform:uppercase; opacity:.85;">Information<span aria-hidden="true" style="margin:0 .5em;">&bull;</span>Consciousness<span aria-hidden="true" style="margin:0 .5em;">&bull;</span>Curiosity</p>
+        <div class="sf-social">
+          <a href="https://www.instagram.com/eequalsicsquared/" target="_blank" rel="noopener" class="instagram"><svg viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>Instagram</a>
+          <a href="https://www.youtube.com/@IC2ResearchInstitute" target="_blank" rel="noopener" class="youtube"><svg viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>YouTube</a>
+          <a href="mailto:ic2.info@proton.me" class="email"><svg viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>ic2.info@proton.me</a>
+        </div>
+      </div>
+      <nav class="sf-links" aria-label="Site links"><div class="sf-col"><h3>Research</h3><ul><li><a href="framework.html">Framework</a></li><li><a href="validation.html">Validation</a></li><li><a href="testing-schedule.html">Testing</a></li><li><a href="results.html">Results</a></li><li><a href="programs-gateway.html">Programs</a></li><li><a href="research-publications.html">Publications</a></li><li><a href="global-research.html">Global Research</a></li><li><a href="visualizations.html">Visualizations</a></li></ul></div><div class="sf-col"><h3>Explore</h3><ul><li><a href="book.html">The Big TOE</a></li><li><a href="quest.html">The Quest</a></li><li><a href="mission-log.html">Mission Log</a></li><li><a href="media.html">Horizon Scanner</a></li><li><a href="blog.html">Blog</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="search.html">Search</a></li></ul></div><div class="sf-col"><h3>Institute</h3><ul><li><a href="about-page.html">About</a></li><li><a href="members.html">Our Members</a></li><li><a href="events.html">Events</a></li><li><a href="discussions-page.html">Discussions</a></li><li><a href="faq-page.html">FAQ</a></li><li><a href="https://www.michaelkbaines.com" target="_blank" rel="noopener">Author's Website</a></li><li><a href="about-page.html#contact">Contact</a></li></ul></div><div class="sf-col"><h3>Take Part</h3><ul><li><a href="subscribe.html">Subscribe</a></li><li><a href="join.html">Join</a></li><li><a href="contribute.html">Contribute</a></li><li><a href="support.html">Support Our Research</a></li><li><a href="become-member.html">Work With Us</a></li><li><a href="shop.html">Shop (opening soon)</a></li></ul></div></nav>
+    </div>
+    <div class="sf-bottom"><p>&copy; 2026 Ic&sup2; Research Institute. All rights reserved. | <a href="legal.html">Legal</a> | <a href="privacy-policy.html">Privacy Policy</a> | <a href="terms-conditions.html">Terms &amp; Conditions</a> | <a href="unsubscribe.html">Unsubscribe</a></p></div>
+  </footer>
+  
+  <!-- AOS Animation Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script>
+    try { window.AOS && AOS.init({ duration: 800, once: true, offset: 80 }); } catch(e) {}
+  </script>
+
+  <script>
+    // Hamburger menu functionality
+    const hamburger = document.querySelector('.hamburger');
+    const mobileMenu = document.querySelector('.mobile-menu');
+    
+    if (hamburger && mobileMenu) {
+      hamburger.addEventListener('click', function() {
+        this.classList.toggle('active');
+        mobileMenu.classList.toggle('active');
+      });
+      
+      // Close mobile menu when clicking a link
+      document.querySelectorAll('.mobile-menu a').forEach(link => {
+        link.addEventListener('click', function() {
+          hamburger.classList.remove('active');
+          mobileMenu.classList.remove('active');
+        });
+      });
+    }
+  </script>
+
+
+  <script>
+    // Expand/Collapse Article Toggle
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('.post-toggle').forEach(function (toggle) {
+        toggle.addEventListener('click', function () {
+          var article = this.closest('article');
+          if (!article) return;
+          var articleId = article.id;
+          var content = document.getElementById(articleId + '-content');
+          var button = this.querySelector('.toggle-button');
+          if (!content || !button) return;
+
+          if (content.classList.contains('collapsed')) {
+            content.classList.remove('collapsed');
+            content.classList.add('expanded');
+            button.classList.remove('collapsed');
+            button.classList.add('expanded');
+            button.setAttribute('aria-label', 'Collapse article');
+          } else {
+            content.classList.remove('expanded');
+            content.classList.add('collapsed');
+            button.classList.remove('expanded');
+            button.classList.add('collapsed');
+            button.setAttribute('aria-label', 'Expand article');
+          }
+        });
+      });
+    });
+  </script>
+<style id="aos-failsafe-style">
+html.aos-failsafe [data-aos]{opacity:1!important;transform:none!important;transition:none!important;animation:none!important;}
+
+    /* Grid and flex children default to min-width:auto, so they refuse to
+       shrink below their min-content width. The footer link columns are three
+       nowrap flex items, giving the footer grid track a 378px floor inside a
+       311px container, which pushed the whole document wider than the viewport
+       on phones. Letting them shrink and wrap fixes it at the source. */
+    .footer-container > *,
+    .footer-links-group > * { min-width: 0; }
+    @media (max-width: 720px) {
+      .footer-links-group { flex-wrap: wrap; }
+      .footer-icons { flex-wrap: wrap; }
+    }
+
+    /* AOS parks fade-left and fade-right elements with a horizontal translate
+       until they are revealed, which lets a phone briefly scroll sideways
+       before the animation triggers. clip stops that without creating a scroll
+       container, so position:sticky keeps working; hidden would break it. */
+    html, body { overflow-x: clip; }
+
+    /* On pages where the nav cannot rely on a hamburger, or where the desktop
+       nav stays visible, let it wrap rather than push the page sideways. */
+    @media (max-width: 860px) {
+      nav.main-navigation ul { flex-wrap: wrap; justify-content: center; row-gap: .5rem; }
+    }
+</style>
+<noscript><style>[data-aos]{opacity:1!important;transform:none!important;}</style></noscript>
+<script id="aos-failsafe-script">
+(function(){
+  /* Content must be visible at rest. AOS parks [data-aos] elements at
+     opacity:0 and only reveals them on scroll, so link previews, crawlers,
+     archiving tools and any reader who does not scroll saw a blank page.
+     Styles are set on the elements directly - a stylesheet rule loses to
+     AOS's own doubled-attribute selector. */
+  var reveal = function(){
+    document.documentElement.classList.add('aos-failsafe');
+    var els = document.querySelectorAll('[data-aos]');
+    for (var i = 0; i < els.length; i++){
+      els[i].style.setProperty('transition','none','important');
+      els[i].style.setProperty('animation','none','important');
+      els[i].style.setProperty('opacity','1','important');
+      els[i].style.setProperty('transform','none','important');
+    }
+  };
+  var t = setTimeout(reveal, 1200);
+  window.addEventListener('load', function(){
+    if (!window.AOS){ clearTimeout(t); reveal(); return; }
+    setTimeout(function(){
+      if (!document.querySelector('[data-aos].aos-animate')){ clearTimeout(t); reveal(); }
+    }, 900);
+  });
+})();
+</script>
+
+<!-- goatcounter:start -->
+<script data-goatcounter="https://ic2.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<!-- goatcounter:end -->
+
+    <!-- Scroll to top button -->
+    <button class="back-to-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top"><svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"></path></svg></button>
+    <script>
+    (function () {
+      var b = document.getElementById('scrollTop');
+      if (!b) return;
+      window.addEventListener('scroll', function () { b.classList.toggle('visible', window.scrollY > 400); });
+    })();
+    </script>
+<script src="contact-form.js" defer></script>
+<script src="on-this-page.js" defer></script>
+</body>
+</html>

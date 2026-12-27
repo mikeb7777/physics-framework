@@ -45,6 +45,23 @@
   copy.removeAttribute('id');
   menu.appendChild(copy);
 
+  // Book and Quest pages: on phones the two header rows fold into one white
+  // row like the rest of the site (logo left, button right), and the links of
+  // the upper row move into the menu. 28 Dec 2026.
+  var fam = header.querySelector('.family-bar ul');
+  if (fam) {
+    var q = header.classList.contains('quest-header'), brand = document.createElement('a');
+    brand.className = 'pm-brand'; brand.href = q ? 'quest.html' : 'book.html';
+    brand.innerHTML = '<img src="' + (q ? 'quest-logo-color.svg' : 'bigtoeindexlogo.png?v=rgb') + '" alt="' + (q ? 'The Quest' : 'A Quest for The Big TOE') + '">';
+    bar.insertBefore(brand, bar.firstChild);
+    var more = document.createElement('ul'); more.className = 'pm-more';
+    [].forEach.call(fam.querySelectorAll('li:not(.fam-lead) a'), function (a) {
+      var im = a.querySelector('img'), li = document.createElement('li'), n = document.createElement('a');
+      n.href = a.getAttribute('href'); n.textContent = im ? im.alt : a.textContent.trim(); li.appendChild(n); more.appendChild(li);
+    });
+    menu.appendChild(more);
+  }
+
   if (getComputedStyle(header).position === 'static') header.style.position = 'relative';
   bar.appendChild(btn);
   header.appendChild(menu);

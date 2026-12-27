@@ -1,747 +1,922 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Could the Universe Use Prime Numbers as Logic Gates? | Ic² Research Institute</title>
-    <meta name="description" content="An exploration of whether prime numbers might serve as fundamental computational structures in physics.">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
-            line-height: 1.8;
-            background: #0a0a0a;
-            color: #e0e0e0;
-            font-size: 17px;
-        }
-
-        /* Navigation */
-        .top-nav {
-            background: rgba(10, 10, 10, 0.95);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            position: fixed;
-            top: 0;
-            width: 100%;
-            z-index: 1000;
-            padding: 15px 0;
-        }
-        
-        .nav-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 40px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
-        .logo-text {
-            font-size: 1.5em;
-            font-weight: 700;
-            background: linear-gradient(135deg, #005ba5, #1a1d33);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            text-decoration: none;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 30px;
-            list-style: none;
-        }
-        
-        .nav-links a {
-            color: #e0e0e0;
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.3s;
-        }
-        
-        .nav-links a:hover {
-            color: #005ba5;
-        }
-
-        /* Article Container */
-        .article-container {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 120px 40px 80px;
-        }
-
-        /* Article Header */
-        .article-header {
-            margin-bottom: 50px;
-            padding-bottom: 30px;
-            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .article-category {
-            display: inline-block;
-            background: rgba(102, 126, 234, 0.2);
-            color: #005ba5;
-            padding: 8px 20px;
-            border-radius: 50px;
-            font-size: 0.9em;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 20px;
-        }
-
-        .article-title {
-            font-size: 3.5em;
-            font-weight: 800;
-            line-height: 1.2;
-            margin-bottom: 25px;
-            color: #fff;
-        }
-
-        .article-subtitle {
-            font-size: 1.5em;
-            color: #b0b0b0;
-            font-weight: 300;
-            margin-bottom: 30px;
-        }
-
-        .article-meta {
-            display: flex;
-            gap: 30px;
-            color: #8fa0b0;
-            font-size: 0.95em;
-        }
-
-        .meta-item {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        /* Article Content */
-        .article-content {
-            font-size: 1.1em;
-            line-height: 1.9;
-        }
-
-        .article-content h2 {
-            font-size: 2.2em;
-            margin: 60px 0 25px 0;
-            color: #005ba5;
-        }
-
-        .article-content h3 {
-            font-size: 1.6em;
-            margin: 40px 0 20px 0;
-            color: #1a1d33;
-        }
-
-        .article-content h4 {
-            font-size: 1.3em;
-            margin: 30px 0 15px 0;
-            color: #8fa0b0;
-        }
-
-        .article-content p {
-            margin: 20px 0;
-            color: #d0d0d0;
-        }
-
-        .article-content ul, .article-content ol {
-            margin: 20px 0;
-            padding-left: 30px;
-        }
-
-        .article-content li {
-            margin: 12px 0;
-            color: #d0d0d0;
-        }
-
-        .article-content strong {
-            color: #fff;
-            font-weight: 600;
-        }
-
-        .article-content em {
-            color: #005ba5;
-            font-style: italic;
-        }
-
-        /* Highlight Boxes */
-        .highlight-box {
-            background: rgba(102, 126, 234, 0.1);
-            border-left: 4px solid #005ba5;
-            padding: 25px;
-            margin: 30px 0;
-            border-radius: 8px;
-        }
-
-        .warning-box {
-            background: rgba(243, 156, 18, 0.1);
-            border-left: 4px solid #7a5000;
-            padding: 25px;
-            margin: 30px 0;
-            border-radius: 8px;
-        }
-
-        .success-box {
-            background: rgba(46, 204, 113, 0.1);
-            border-left: 4px solid #2e7d32;
-            padding: 25px;
-            margin: 30px 0;
-            border-radius: 8px;
-        }
-
-        /* Code/Formula Blocks */
-        .formula-block {
-            background: rgba(0, 0, 0, 0.3);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 20px;
-            border-radius: 8px;
-            font-family: 'Courier New', monospace;
-            margin: 20px 0;
-            overflow-x: auto;
-        }
-
-        /* CTA Section */
-        .article-cta {
-            margin: 60px 0;
-            padding: 40px;
-            background: rgba(102, 126, 234, 0.1);
-            border: 2px solid #005ba5;
-            border-radius: 15px;
-            text-align: center;
-        }
-
-        .article-cta h3 {
-            color: #005ba5;
-            margin-bottom: 15px;
-        }
-
-        .article-cta p {
-            margin-bottom: 25px;
-        }
-
-        .cta-btn {
-            display: inline-block;
-            padding: 15px 40px;
-            background: linear-gradient(135deg, #005ba5, #1a1d33);
-            color: white;
-            text-decoration: none;
-            border-radius: 50px;
-            font-weight: 600;
-            transition: all 0.3s;
-            margin: 0 10px;
-        }
-
-        .cta-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
-        }
-
-        /* Footer */
-        .article-footer {
-            margin-top: 80px;
-            padding-top: 40px;
-            border-top: 2px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .author-bio {
-            background: rgba(255, 255, 255, 0.03);
-            padding: 30px;
-            border-radius: 15px;
-            margin-bottom: 40px;
-        }
-
-        .author-bio h4 {
-            color: #005ba5;
-            margin-bottom: 15px;
-        }
-
-        .back-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            color: #005ba5;
-            text-decoration: none;
-            font-weight: 600;
-            transition: gap 0.3s;
-        }
-
-        .back-link:hover {
-            gap: 15px;
-        }
-
-        @media (max-width: 768px) {
-            .article-title {
-                font-size: 2.2em;
-            }
-
-            .article-content h2 {
-                font-size: 1.8em;
-            }
-
-            .nav-links {
-                display: none;
-            }
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Could the Universe Use Prime Numbers as Logic Gates? | Ic² Research Institute</title>
+  <meta name="description" content="Exploring whether prime numbers might implement fundamental computational operations at the deepest level of reality. An investigation into the mathematical elegance of primes and their potential role in quantum information processing." />
+  
+  <!-- AOS Animation Library -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" />
+  
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
     
-    /* AOS parks fade-left and fade-right elements with a horizontal translate
-       until they are revealed, which lets a phone briefly scroll sideways
-       before the animation triggers. clip stops that without creating a scroll
-       container, so position:sticky keeps working; hidden would break it. */
-    html, body { overflow-x: clip; }
-</style>
+    :root {
+      --primary-color: #8B0000;
+      --secondary-color: #2c3e50;
+      --text-dark: #2c3e50;
+      --text-light: #4f5d6b;
+      --bg-light: #f8f9fa;
+      --max-width: 1200px;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      line-height: 1.6;
+      color: var(--text-dark);
+      background: var(--bg-light);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      scroll-behavior: smooth;
+    }
+    
+    /* Unified Header */
+    .site-header {
+      background: white;
+      border-bottom: 1px solid #e0e0e0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+    
+    .header-container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .site-logo img {
+      height: 50px;
+      width: auto;
+      display: block;
+    }
+    
+    .site-logo a {
+      display: block;
+      text-decoration: none;
+    }
+    
+    .main-navigation ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+    
+    .main-navigation a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+    
+    .main-navigation a:hover {
+      color: var(--primary-color);
+    }
+
+    /* Hamburger Menu */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 4px;
+      padding: 8px;
+    }
+
+    .hamburger span {
+      width: 25px;
+      height: 3px;
+      background: var(--primary-color);
+      border-radius: 3px;
+      transition: all 0.3s ease;
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(7px, 7px);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(6px, -6px);
+    }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 73px;
+      left: 0;
+      right: 0;
+      background: white;
+      border-bottom: 1px solid #e0e0e0;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      z-index: 999;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+
+    .mobile-menu.active {
+      max-height: 500px;
+    }
+
+    .mobile-menu ul {
+      list-style: none;
+      padding: 1rem;
+    }
+
+    .mobile-menu ul li {
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .mobile-menu ul li:last-child {
+      border-bottom: none;
+    }
+
+    .mobile-menu a {
+      display: block;
+      padding: 0.75rem 1rem;
+      color: var(--text-dark);
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .mobile-menu a:hover {
+      background: var(--bg-light);
+      color: var(--primary-color);
+    }
+    
+    /* Page Header */
+    .page-header {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      padding: 3rem 2rem;
+      text-align: center;
+      color: white;
+      border-radius: 0 0 8px 8px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      margin-bottom: 3rem;
+    }
+    
+    .page-header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .page-header p {
+      font-size: 1.1rem;
+      opacity: 0.95;
+      max-width: 800px;
+      margin: 0 auto;
+      color: rgba(255,255,255,0.9);
+    }
+
+    
+
+    /* The desk sits in the title panel, feathered into the panel's own navy,
+       which is the only background dark enough for its edges to disappear
+       into. It keeps clear of the centred text rather than sitting behind it,
+       so nothing is cropped through the figure, and it steps aside entirely
+       when the panel is too narrow to hold both. */
+    .page-header { min-height: 400px; }
+    .ph-desk {
+      position: absolute;
+      top: 50%;
+      right: 2%;
+      transform: translateY(-50%);
+      width: min(21%, 258px);
+      aspect-ratio: 880 / 1101;
+      z-index: 1;
+      pointer-events: none;
+      /* Four masks intersecting: the ellipse does the general dissolve, then
+         one ramp each for the left, the top and the bottom, which are the
+         edges that still showed a line against the panel. */
+      -webkit-mask-image:
+        radial-gradient(ellipse 70% 74% at 54% 50%, #000 0%, rgba(0,0,0,.96) 28%, rgba(0,0,0,.5) 64%, transparent 98%),
+        linear-gradient(to right, transparent 0%, rgba(0,0,0,.35) 12%, #000 34%),
+        linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.4) 10%, #000 26%, #000 74%, rgba(0,0,0,.4) 90%, transparent 100%);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        radial-gradient(ellipse 70% 74% at 54% 50%, #000 0%, rgba(0,0,0,.96) 28%, rgba(0,0,0,.5) 64%, transparent 98%),
+        linear-gradient(to right, transparent 0%, rgba(0,0,0,.35) 12%, #000 34%),
+        linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.4) 10%, #000 26%, #000 74%, rgba(0,0,0,.4) 90%, transparent 100%);
+      mask-composite: intersect;
+    }
+    .ph-desk img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: .95; }
+    .page-header h1, .page-header p, .page-header .ph-cta { position: relative; z-index: 2; }
+    .page-header > p { max-width: 600px; }
+    .ph-invite {
+      font-size: 1rem !important;
+      color: rgba(255,255,255,.78) !important;
+      max-width: 560px !important;
+      margin: 1rem auto 0 !important;
+    }
+    .ph-cta {
+      display: inline-block;
+      margin-top: 1.4rem;
+      padding: .7rem 1.6rem;
+      border-radius: 6px;
+      background: #8B0000;
+      color: #fff;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background .3s, transform .2s;
+    }
+    .ph-cta:hover { background: #6d0000; transform: translateY(-2px); }
+    @media (max-width: 1320px) {
+      .ph-desk { display: none; }
+      .page-header { min-height: 0; }
+    }
+
+    /* Main Content */
+    .blog-container {
+      flex: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 2rem 4rem;
+      width: 100%;
+    }
+
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+    /* Blog Index */
+    .blog-index {
+      background: white;
+      border-radius: 8px;
+      padding: 2.5rem;
+      margin-bottom: 3rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+    
+    .blog-index h2 {
+      font-size: 1.8rem;
+      color: var(--text-dark);
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid var(--primary-color);
+    }
+    
+    .index-item {
+      padding: 1.5rem 0;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    
+    .index-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    
+    .index-item:first-of-type {
+      padding-top: 0;
+    }
+    
+    .index-meta {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    
+    .index-category {
+      display: inline-block;
+      padding: 0.3rem 0.8rem;
+      background: var(--primary-color);
+      color: white;
+      border-radius: 15px;
+      font-size: .8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .index-date {
+      color: var(--text-light);
+      font-size: .875rem;
+    }
+    
+    .index-item h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+      line-height: 1.3;
+    }
+    
+    .index-item h3 a {
+      color: var(--text-dark);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    
+    .index-item h3 a:hover {
+      color: var(--primary-color);
+    }
+    
+    .index-item p {
+      color: #45525f;
+      line-height: 1.65;
+      margin: 0;
+      font-size: 1rem;
+    }
+    
+    /* Blog Post Styling */
+    .blog-post {
+      background: white;
+      border-radius: 8px;
+      padding: 3rem;
+      margin-bottom: 3rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+    
+    .post-meta {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid #e0e0e0;
+      flex-wrap: wrap;
+    }
+    
+    .post-category {
+      display: inline-block;
+      padding: 0.4rem 1rem;
+      background: var(--primary-color);
+      color: white;
+      border-radius: 20px;
+      font-size: .875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .post-date {
+      color: var(--text-light);
+      font-size: .875rem;
+      display: flex;
+      align-items: center;
+    }
+    
+    .post-author {
+      color: var(--text-light);
+      font-size: .875rem;
+      display: flex;
+      align-items: center;
+    }
+    
+    .blog-post h2 {
+      font-size: 2rem;
+      color: var(--text-dark);
+      margin-bottom: 0.5rem;
+      line-height: 1.3;
+    }
+    
+    .post-subtitle {
+      font-size: 1.1rem;
+      color: #45525f;
+      font-style: italic;
+      margin-bottom: 2rem;
+      max-width: 68ch;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .blog-post h3 {
+      font-size: 1.6rem;
+      color: var(--text-dark);
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    
+    .blog-post h4 {
+      font-size: 1.25rem;
+      color: var(--text-dark);
+      margin-top: 2rem;
+      margin-bottom: 0.8rem;
+    }
+    
+    .blog-post p,
+    .blog-post li {
+      margin-bottom: 1.2rem;
+      line-height: 1.8;
+      font-size: 1.1rem;
+    }
+    
+    .blog-post strong {
+      color: var(--text-dark);
+      font-weight: 600;
+    }
+    
+    .blog-post em {
+      font-style: italic;
+    }
+    
+    .highlight-box {
+      background: #f8f9fa;
+      border-left: 4px solid var(--primary-color);
+      padding: 1.5rem;
+      margin: 2rem 0;
+      border-radius: 4px;
+    }
+    
+    .highlight-box p:last-child {
+      margin-bottom: 0;
+    }
+    
+    .example-box {
+      background: #e8f4f8;
+      border-left: 4px solid #005ba5;
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+      border-radius: 4px;
+    }
+    
+    .example-box p:last-child {
+      margin-bottom: 0;
+    }
+    
+    .post-footer {
+      margin-top: 3rem;
+      padding: 1.5rem 1.75rem;
+      background: #4a5868;
+      border-radius: 6px;
+      font-size: .95rem;
+      color: rgba(255,255,255,0.88);
+    }
+
+    .post-footer a {
+      color: #f1e303;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .post-footer a:hover {
+      text-decoration: underline;
+    }
+
+    .post-footer strong {
+      color: white;
+    }
+    
+    /* Expand/Collapse Toggle */
+    .post-toggle {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+      margin-bottom: 1.5rem;
+    }
+    
+    .post-toggle h2 {
+      margin: 0;
+      flex: 1;
+    }
+    
+    .toggle-button {
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      flex-shrink: 0;
+      margin-left: 1rem;
+      font-size: 1.6rem;
+      line-height: 1;
+    }
+    
+    .toggle-button:hover {
+      background: #6d0000;
+      transform: scale(1.1);
+    }
+    
+    .toggle-button.collapsed::before {
+      content: '+';
+    }
+    
+    .toggle-button.expanded::before {
+      content: '−';
+    }
+    
+    .post-content {
+      max-height: 10000px;
+      overflow: hidden;
+      transition: max-height 0.5s ease, opacity 0.3s ease;
+      opacity: 1;
+    }
+    
+    .post-content {
+      overflow: hidden;
+      transition: max-height 0.6s ease, opacity 0.4s ease;
+      /* Long-form wants 60 to 75 characters a line. The card is wide enough
+         for 89, which is what made these posts tiring to read. */
+      max-width: 68ch;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* A diagram is not prose and does not want a 68-character measure. Once
+       there is room, let figures use the full width of the article, which is
+       the difference between labels at 9px and labels at 13px. */
+    @media (min-width: 1000px) {
+      .blog-post figure {
+        width: 740px;
+        /* not margin-left: these figures carry an inline margin shorthand,
+           which would win */
+        position: relative;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+    }
+
+    /* On a phone no arrangement makes a wide diagram legible in a 263px
+       column, so the figure opens on its own where it can be pinched. */
+    .blog-post figure a.fig-open { display: block; text-decoration: none; }
+    .blog-post figure a.fig-open img { display: block; }
+    .blog-post figure .fig-tap { display: none; }
+    @media (max-width: 720px) {
+      .blog-post figure .fig-tap {
+        display: block;
+        font-size: .8rem;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+        color: #8B0000;
+        font-weight: 700;
+        margin-top: .5rem;
+      }
+    }
+
+    .post-content.collapsed {
+      max-height: 0;
+      opacity: 0;
+    }
+
+    .post-content.expanded {
+      max-height: 20000px;
+      opacity: 1;
+      /* hidden overflow is only needed while the post is collapsing; once open
+         it would clip a figure that reaches past the prose measure */
+      overflow: visible;
+    }
+    
+    .expand-hint {
+      color: var(--text-light);
+      font-size: .875rem;
+      font-style: italic;
+      margin-top: 0.5rem;
+      display: block;
+    }
+    
+    .post-content.collapsed + .expand-hint {
+      display: block;
+    }
+    
+    .post-content.expanded + .expand-hint {
+      display: none;
+    }
+    
+    .cta-box {
+      background: linear-gradient(135deg, #005ba5 0%, #1a1d33 100%);
+      color: white;
+      padding: 2rem;
+      border-radius: 8px;
+      margin: 2rem 0;
+      text-align: center;
+    }
+    
+    .cta-box h4 {
+      color: white;
+      margin-top: 0;
+      margin-bottom: 1rem;
+    }
+    
+    .cta-box p {
+      margin-bottom: 1.5rem;
+    }
+    
+    .cta-button {
+      display: inline-block;
+      padding: 0.8rem 2rem;
+      background: white;
+      color: #005ba5;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+    
+    .cta-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    /* Footer */
+
+    .footer-bottom a:hover { opacity: 1; }
+
+    @media (max-width: 768px) {
+      .footer-container { grid-template-columns: 1fr; }
+    }
+    
+    @media (max-width: 768px) {
+      .main-navigation {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .mobile-menu {
+        display: block;
+      }
+
+      
+      .page-header h1 {
+        font-size: 1.8rem;
+      }
+      
+      .blog-index { padding: 1.5rem; }
+      
+      .blog-index h2 {
+        font-size: 1.6rem;
+      }
+      
+      .index-item h3 {
+        font-size: 1.1rem;
+      }
+      
+      .blog-post {
+        padding: 2rem 1.5rem;
+      }
+      
+      .blog-post h2 {
+        font-size: 1.6rem;
+      }
+    }
+
+  footer { background:#2c3e50; color:white; padding:2.5rem 2rem 1rem; }
+  .footer-container { display:grid; grid-template-columns:1fr auto 1fr; gap:4rem; max-width:1200px; margin:0 auto 2rem; align-items:start; }
+  .footer-section h3 { color:white; font-size:1rem; margin-bottom:1rem; }
+  .footer-section ul { list-style:none; }
+  .footer-section ul li { margin-bottom:.5rem; }
+  .footer-section a { color:rgba(255,255,255,.75); text-decoration:none; font-size:.875rem; transition:color .2s; }
+  .footer-section a:hover { color:white; }
+  .footer-icons { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1rem; align-self:center; }
+  .social-btn { display:inline-flex; align-items:center; gap:.75rem; padding:.75rem 1.5rem; border-radius:8px; transition:transform .2s,box-shadow .2s; text-decoration:none; font-weight:600; color:white; font-size:.95rem; min-width:180px; }
+  .social-btn:hover { transform:translateY(-3px); box-shadow:0 8px 20px rgba(0,0,0,.3); }
+  .social-btn.instagram { background:linear-gradient(45deg,#f09433,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888); }
+  .social-btn.youtube   { background:#FF0000; }
+  .social-btn.email     { background:#0072C6; }
+  .social-icon { width:24px; height:24px; }
+  .footer-links-group { display:flex; gap:1.5rem; justify-content:flex-end; }
+  .footer-links-group .footer-section { min-width:110px; }
+  .footer-bottom { max-width:1200px; margin:.5rem auto 0; padding-top:1rem; border-top:1px solid rgba(255,255,255,.1); text-align:center; color:rgba(255,255,255,.5); font-size:.8rem; }
+  .footer-bottom a { color:rgba(255,255,255,.6); text-decoration:none; }
+  .footer-bottom a:hover { color:white; }
+    /* Back to top */
+    .back-to-top { position: fixed; bottom: 2rem; right: 2rem; width: 44px; height: 44px; background: #8B0000; color: #ffffff; border: none; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.3); opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity 0.3s, transform 0.3s, visibility 0.3s, background 0.3s; z-index: 900; }
+    .back-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+    .back-to-top:hover { background: #6b0000; transform: translateY(-3px); }
+  </style>
+    <style id="title-cubes">
+      /* One Metatron's Cube drifting across the open area of the title panel,
+         the same figure as the Validation page header. It turns on its own
+         axis (inside the SVG) while it travels, passes beyond both edges, and
+         sits behind the text. Hidden on narrower screens, where the panel has
+         no open area to cross. */
+      .page-header, .page-hero { position: relative; isolation: isolate; overflow: hidden; }
+      .title-cube {
+        position: absolute; top: 50%; z-index: -1;
+        width: clamp(140px, 16vw, 210px); height: auto;
+        opacity: .38; pointer-events: none;
+        transform: translateY(-50%);
+        animation: cube-drift 150s linear -30s infinite alternate;
+      }
+      @keyframes cube-drift {
+        from { left: -14%; }
+        to   { left: 34%; }
+      }
+      @media (max-width: 1100px) { .title-cube { display: none; } }
+      @media (prefers-reduced-motion: reduce) { .title-cube { animation: none; left: 6%; } }
+    </style>
+    <link rel="stylesheet" href="site-consistency.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
-    <style id="section-rhythm">
-      /* The same section rhythm as the shared stylesheet, which this page does
-         not load: 4rem each side of a section line, 3rem on phones. */
-      :root { --band: 4rem; }
-      @media (max-width: 768px) { :root { --band: 3rem; } }
-      body > section, body > main, body > article, body > footer, body > header:not(.site-header) {
-        padding-top: var(--band); padding-bottom: var(--band);
-      }
-      body > section > :first-child, body > main > :first-child, body > article > :first-child { margin-top: 0; }
-      body > section > :last-child, body > main > :last-child, body > article > :last-child { margin-bottom: 0; }
-    </style>
     <link rel="icon" href="favicon.svg?v=rgb" type="image/svg+xml">
     <link rel="icon" href="favicon.png?v=rgb" type="image/png" sizes="100x100">
     <link rel="apple-touch-icon" href="apple-touch-icon.png?v=rgb">
     <!-- seo:start -->
-    <link rel="canonical" href="https://eequalsicsquared.com/blog.html">
+    <link rel="canonical" href="https://eequalsicsquared.com/blog-prime-numbers.html">
     <meta property="og:site_name" content="Ic² Research Institute">
     <meta property="og:type" content="article">
-    <meta property="og:title" content="Could the Universe Use Prime Numbers as Logic Gates? | Ic² Research">
-    <meta property="og:description" content="An exploration of whether prime numbers might serve as fundamental computational structures in physics.">
+    <meta property="og:title" content="Could the Universe Use Prime Numbers as Logic Gates?">
+    <meta property="og:description" content="Exploring whether prime numbers might implement fundamental computational operations at the deepest level of reality. An investigation into the mathematical elegance of primes and their potential role in quantum information processing.">
     <meta property="og:url" content="https://eequalsicsquared.com/blog-prime-numbers.html">
     <meta property="og:image" content="https://eequalsicsquared.com/share-card.jpg?v=rgb">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Ic² Research Institute. Information, connection, curiosity. eequalsicsquared.com">
     <meta name="twitter:card" content="summary_large_image">
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "BlogPosting",
-      "headline": "Could the Universe Use Prime Numbers as Logic Gates?",
-      "description": "An exploration of whether prime numbers might serve as fundamental computational structures in physics.",
-      "datePublished": "2025-01-15",
-      "url": "https://eequalsicsquared.com/blog-prime-numbers.html",
-      "image": "https://eequalsicsquared.com/share-card.jpg?v=rgb",
-      "author": {
-        "@type": "Organization",
-        "name": "Ic² Research Institute",
-        "url": "https://eequalsicsquared.com/"
-      },
-      "publisher": {
-        "@id": "https://eequalsicsquared.com/#organization"
-      }
-    }
-    </script>
     <!-- seo:end -->
-<style>
-/* == a11y:start == */
-/* -- Keyboard access -------------------------------------------------------
-   A skip link that stays out of sight until a keyboard user reaches it, and a
-   visible ring on whatever has keyboard focus. Mouse and touch users see no
-   change, because :focus-visible only matches keyboard focus. */
-.skip-link {
-  position: absolute; left: 1rem; top: -100px; z-index: 10000;
-  background: #1a1a2e; color: #ffffff; padding: .75rem 1.25rem; border-radius: 6px;
-  font: 600 1rem/1.2 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  text-decoration: none; box-shadow: 0 4px 14px rgba(0, 0, 0, .3);
-}
-.skip-link:focus { top: 1rem; }
-:focus-visible { outline: 3px solid #f1e303; outline-offset: 3px; box-shadow: 0 0 0 5px #1a1a2e; }
-[tabindex="-1"]:focus { outline: none; box-shadow: none; }
-/* == a11y:end == */
-</style>
-
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@500;600&display=swap">
-<style id="ic2-chrome">
-/* The site's standard header and footer, as on the home page. Scoped to
-   .ic2-header and .ic2-footer so this post's own styles stay untouched. */
-.ic2-header { background: #ffffff; border-bottom: 1px solid #e0e0e0; position: sticky; top: 0; z-index: 1000;
-  box-shadow: 0 2px 5px rgba(0,0,0,.05); backdrop-filter: none; margin: 0; padding: 0; }
-.ic2-header .header-container { max-width: 1200px; margin: 0 auto; padding: .5rem 2rem; display: flex;
-  justify-content: space-between; align-items: center; gap: 1.5rem; }
-.ic2-header .site-logo { display: block; flex: none; }
-.ic2-header .site-logo img { height: 40px; width: auto; display: block; }
-.ic2-header .main-navigation { display: block; max-width: none; margin: 0; padding: 0; height: auto; background: none; }
-.ic2-header .main-navigation ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: flex-end;
-  align-items: center; gap: .5rem 1.75rem; margin: 0; padding: 0; }
-.ic2-header .main-navigation li { margin: 0; }
-.ic2-header .main-navigation a { font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  font-size: 1rem; font-weight: 500; line-height: 1.2; color: #2c3e50; text-decoration: none; margin: 0; padding: 0;
-  display: inline-block; white-space: nowrap; transition: color .3s ease; }
-.ic2-header .main-navigation a:hover { color: #8B0000; }
-.ic2-header .main-navigation a.login-link { background: linear-gradient(135deg, #8B0000 0%, #a00000 100%); color: #f1e303;
-  padding: .5rem 1.25rem; border-radius: 25px; font-weight: 600; line-height: 1.5; box-shadow: 0 2px 8px rgba(139,0,0,.3); }
-.ic2-header .main-navigation a.login-link:hover { background: linear-gradient(135deg, #a00000 0%, #8B0000 100%); color: #f1e303; }
-/* on a phone the wrapped menu is tall, so it scrolls away rather than
-   staying pinned over the text */
-@media (max-width: 900px) { .ic2-header { position: relative; } }
-@media (max-width: 1100px) {
-  .ic2-header .header-container { flex-direction: column; gap: .6rem; padding: .75rem 1rem; }
-  .ic2-header .main-navigation ul { justify-content: center; gap: .55rem 1.1rem; }
-}
-.ic2-footer { background: #2c3e50; color: #ffffff; padding: 2.5rem 2rem 1rem; margin: 0; border: 0; text-align: left;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; line-height: 1.6; }
-.ic2-footer .footer-container { display: grid; grid-template-columns: 1fr auto 1fr; gap: 4rem; max-width: 1200px; margin: 0 auto 2rem; align-items: start; }
-.ic2-footer .footer-section h3 { color: #ffffff; font-size: 1rem; margin: 0 0 1rem; font-family: inherit; }
-.ic2-footer .footer-section ul { list-style: none; margin: 0; padding: 0; }
-.ic2-footer .footer-section ul li { margin: 0 0 .5rem; }
-.ic2-footer .footer-section a { color: rgba(255,255,255,.75); text-decoration: none; font-size: .9rem; }
-.ic2-footer .footer-section a:hover { color: #ffffff; }
-.ic2-footer .footer-icons { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; align-self: center; }
-.ic2-footer .social-btn { display: inline-flex; align-items: center; gap: .75rem; padding: .75rem 1.5rem; border-radius: 8px;
-  text-decoration: none; font-weight: 600; color: #ffffff; font-size: .95rem; min-width: 180px; }
-.ic2-footer .social-btn.instagram { background: linear-gradient(45deg,#f09433,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888); }
-.ic2-footer .social-btn.youtube { background: #FF0000; }
-.ic2-footer .social-btn.email { background: #0072C6; }
-.ic2-footer .social-icon { width: 24px; height: 24px; }
-.ic2-footer .footer-links-group { display: flex; gap: 1.5rem; justify-content: flex-end; flex-wrap: wrap; }
-.ic2-footer .footer-links-group .footer-section { min-width: 110px; }
-.ic2-footer .footer-bottom { max-width: 1200px; margin: .5rem auto 0; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,.1);
-  text-align: center; color: rgba(255,255,255,.5); font-size: .8rem; }
-.ic2-footer .footer-bottom a { color: rgba(255,255,255,.6); text-decoration: none; }
-@media (max-width: 900px) {
-  .ic2-footer .footer-container { grid-template-columns: 1fr; gap: 2rem; }
-  .ic2-footer .footer-links-group { justify-content: flex-start; }
-}
-.newer-version { background: #4a5868; color: #ffffff; text-align: center; padding: .85rem 1rem; margin: 0;
-  font: 500 .95rem/1.5 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-.newer-version a { color: #f1e303; font-weight: 600; }
-</style>
-  <link rel="stylesheet" href="site-consistency.css">
-
-
-
-
-
-
-
-<style id="contrast-fixes">
-  /* readable text (WCAG AA), from the 2 Oct 2026 contrast audit: tools/contrast_fixes_2026_10_02.py */
-  div#main-content.article-content em { color: #ffffff !important; }
-  div#main-content.article-content h2 { color: #ffffff !important; }
-  div#main-content.article-content h3 { color: #ffffff !important; }
-  div.article-cta h3 { color: #ffffff !important; }
-  div.author-bio a { color: #ffffff !important; }
-  div.author-bio h4 { color: #ffffff !important; }
-  div.warning-box em { color: #ffffff !important; }
-  footer.article-footer a { color: #ffffff !important; }
-  footer.article-footer a.back-link { color: #ffffff !important; }
-  header.article-header div.article-category { color: #ffffff !important; }
-</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Could the Universe Use Prime Numbers as Logic Gates?", "description": "Exploring whether prime numbers might implement fundamental computational operations at the deepest level of reality. An investigation into the mathematical elegance of primes and their potential role in quantum information processing.", "url": "https://eequalsicsquared.com/blog-prime-numbers.html", "author": {"@type": "Person", "name": "Michael K. Baines"}, "publisher": {"@id": "https://eequalsicsquared.com/#organization"}, "datePublished": "2025-10-20"}</script>
+<style id="post-page">.post-page .blog-post{max-width:none}.post-page .toggle-button{display:none!important}.post-page .post-toggle{cursor:default;display:block}.post-page .post-toggle h1{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(1.9rem,5vw,2.9rem);line-height:1.15;color:#1a1a2e;margin:0 0 .6rem;text-wrap:balance}.post-page .post-content{max-height:none!important;opacity:1!important;overflow:visible!important}.post-page .crumb{margin:0 0 1rem}.post-page .crumb a,.post-nav a{color:#005ba5;font-weight:600}.post-nav{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:2.5rem 0 1rem;padding-top:1.5rem;border-top:3px solid #1a1a2e}.post-nav span{display:block;color:#4a5868;font-size:.95rem}</style>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
-    <!-- Navigation -->
-    <header class="site-header ic2-header" data-phone-menu>
-        <div class="header-container">
-            <a href="index.html" class="site-logo"><img src="ic2-logo.png" alt="Ic² Research Institute"></a>
-            <nav class="main-navigation" aria-label="Main navigation">
-                <ul>
-                    <li><a href="framework.html">Framework</a></li>
-                    <li><a href="book.html">Big TOE</a></li>
-                    <li><a href="validation.html">Validation</a></li>
-                    <li><a href="testing-schedule.html">Testing</a></li>
-                    <li><a href="quest-map.html">Quest</a></li>
-                    <li><a href="programs-gateway.html">Programs</a></li>
-                    <li><a href="blog.html" aria-current="page">Blog</a></li>
-                    <li><a href="discussions-page.html">Discussion</a></li>
-                    <li><a href="about-page.html">About</a></li>
-                    <li><a href="contribute.html">Contribute</a></li>
-                    <li><a href="join.html">Join</a></li>
-                    <li><a href="https://eequalsicsquared.zulipchat.com" target="_blank" rel="noopener" class="login-link"><span class="ml-word">Member </span>Login</a></li>
-                  </ul>
-            </nav>
+  <!-- Unified Header -->
+  <header class="site-header">
+    <div class="header-container">
+      <div class="site-logo">
+        <a href="index.html">
+          <img src="ic2-logo.png" alt="Ic² Research Institute" />
+        </a>
+      </div>
+      <nav class="main-navigation" aria-label="Main navigation">
+        <ul>
+          <li><a href="framework.html">Framework</a></li>
+          <li><a href="book.html">Big TOE</a></li>
+          <li><a href="validation.html">Validation</a></li>
+          <li><a href="testing-schedule.html">Testing</a></li>
+          <li><a href="quest.html">Quest</a></li>
+          <li><a href="programs-gateway.html">Programs</a></li>
+          <li><a href="blog.html" aria-current="page">Blog</a></li>
+          <li><a href="discussions-page.html">Discussion</a></li>
+          <li><a href="about-page.html">About</a></li>
+          <li><a href="contribute.html">Contribute</a></li>
+          <li><a href="join.html">Join</a></li>
+          <li><a href="https://eequalsicsquared.zulipchat.com" target="_blank" rel="noopener" class="login-link"><span class="ml-word">Member </span>Login</a></li>
+        </ul>
+      </nav>
+      <!-- Hamburger Menu Button -->
+      <div class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu">
+    <ul>
+      <li><a href="framework.html">Framework</a></li>
+      <li><a href="book.html">Big TOE</a></li>
+      <li><a href="validation.html">Validation</a></li>
+      <li><a href="testing-schedule.html">Testing</a></li>
+      <li><a href="quest.html">Quest</a></li>
+      <li><a href="programs-gateway.html">Programs</a></li>
+      <li><a href="blog.html" aria-current="page">Blog</a></li>
+      <li><a href="discussions-page.html">Discussion</a></li>
+      <li><a href="about-page.html">About</a></li>
+      <li><a href="contribute.html">Contribute</a></li>
+      <li><a href="join.html">Join</a></li>
+      <li><a href="https://eequalsicsquared.zulipchat.com" target="_blank" rel="noopener" class="login-link"><span class="ml-word">Member </span>Login</a></li>
+    </ul>
+  </div>
+  
+  <main class="blog-container post-page" id="main-content" tabindex="-1">
+<p class="crumb"><a href="blog.html">All articles</a></p>
+<article id="prime-numbers" class="blog-post">
+      <div class="post-meta">
+        <span class="post-category">Theoretical Speculation</span>
+        <span class="post-author">By Michael K. Baines</span>
+        <span class="post-date">October 20, 2025</span>
+      </div>
+      
+      <div class="post-toggle">
+        <div>
+          <h1>Could the Universe Use Prime Numbers as Logic Gates?</h1>
+          <p class="post-subtitle">An exploration beyond the COSMIC Framework</p>
         </div>
-    </header>
-    <p class="newer-version">This is an earlier version of this post. <a href="blog.html#prime-numbers">Read the current version on the blog</a>.</p>
-
-    <!-- Article -->
-    <article class="article-container">
-        <!-- Header -->
-        <header class="article-header">
-            <div class="article-category">Theoretical Speculation</div>
-            <h1 class="article-title">Could the Universe Use Prime Numbers as Logic Gates?</h1>
-            <p class="article-subtitle">An Exploration Beyond the COSMIC Framework</p>
-            <div class="article-meta">
-                <span class="meta-item">
-                    ✍️ Michael K. Baines
-                </span>
-                <span class="meta-item">
-                    📅 January 15, 2025
-                </span>
-                <span class="meta-item">
-                    ⏱️ 15 min read
-                </span>
-            </div>
-        </header>
-
-        <!-- Content -->
-        <div id="main-content" tabindex="-1" class="article-content">
-            <div class="warning-box">
-                <p><strong>Status: Not included in the book; open for community exploration</strong></p>
-                <p>This idea didn't make it into <em>The Big TOE</em> because it remains highly speculative, with no clear experimental pathway yet. But it's too intriguing to abandon. The mathematics is too elegant. The connections run too deep. So I'm sharing it here for discussion, critique, and collaborative exploration.</p>
-            </div>
-
-            <h2>THE QUESTION</h2>
-            <p>While developing the COSMIC Framework, a persistent question kept surfacing: If the universe fundamentally processes information (as Elements 2-3 argue), what mathematical structures might it use for computation at the deepest level?</p>
-            <p>One possibility haunted me: <strong>prime numbers as logic gates</strong>.</p>
-
-            <h2>WHY PRIME NUMBERS?</h2>
-            <p>Prime numbers possess unique properties that make them natural candidates for fundamental computational operations:</p>
-
-            <h3>1. Absolute Uniqueness</h3>
-            <p>Every integer greater than 1 can be expressed as a product of primes in exactly one way (the <strong>Fundamental Theorem of Arithmetic</strong>). No other number system has this property.</p>
-            
-            <div class="formula-block">
-Example: 60 = 2² × 3 × 5
-
-This factorization is unique. No other combination 
-of primes produces 60.
-            </div>
-
-            <p><strong>Computational Implication:</strong> Primes provide an unambiguous encoding system. Each composite number carries a unique "signature" written in the language of primes.</p>
-
-            <h3>2. Information Compression</h3>
-            <p>Prime factorization is a form of lossless compression:</p>
-            
-            <div class="formula-block">
-1,000,000 = 2⁶ × 5⁶
-            </div>
-
-            <p>You've compressed "one million" into six 2s and six 5s. More remarkably, you can perfectly reconstruct the original from this compressed form.</p>
-            
-            <p><strong>Framework Connection:</strong> If information optimization operates fundamentally (Element 16), might the universe use prime-based compression for efficient information storage?</p>
-
-            <h3>3. One-Way Function Properties</h3>
-            <p>Prime multiplication is easy; prime factorization is exponentially hard. This asymmetry powers modern cryptography (RSA encryption).</p>
-
-            <div class="formula-block">
-Easy direction:   61 × 53 = 3,233 (instant)
-Hard direction:   Factor 3,233 → ? (requires search)
-            </div>
-
-            <p><strong>Quantum Connection:</strong> Shor's algorithm shows quantum computers can factor primes efficiently, suggesting deep links between quantum mechanics and prime number structure.</p>
-
-            <h3>4. Distribution Pattern Mystery</h3>
-            <p>The <strong>Prime Number Theorem</strong> describes prime distribution, but individual prime locations remain unpredictable. There's no formula that generates only primes. They appear scattered through the integers in patterns that seem random yet follow deep mathematical regularities.</p>
-
-            <p><strong>Intriguing Parallel:</strong> Quantum mechanics shows similar behavior: individual events appear random while obeying precise statistical laws.</p>
-
-            <h2>PRIMES AS LOGIC GATES: THE SPECULATION</h2>
-            <p>Traditional logic gates operate on binary states (0 and 1) using operations like AND, OR, NOT, XOR. Could prime numbers implement analogous operations at a more fundamental level?</p>
-
-            <h3>Conceptual Framework</h3>
-            <p><strong>Hypothesis:</strong> The universe encodes information in prime factorizations and performs operations through prime arithmetic.</p>
-
-            <h4>Basic Operations:</h4>
-
-            <p><strong>Multiplication (Information Combination):</strong></p>
-            <ul>
-                <li>Input: 2, 3</li>
-                <li>Output: 6</li>
-                <li>Interpretation: Combining information sources A and B produces composite state AB</li>
-            </ul>
-
-            <p><strong>Factorization (Information Extraction):</strong></p>
-            <ul>
-                <li>Input: 6</li>
-                <li>Output: 2, 3</li>
-                <li>Interpretation: Decomposing composite state into constituent information sources</li>
-            </ul>
-
-            <p><strong>Prime Testing (State Classification):</strong></p>
-            <ul>
-                <li>Input: n</li>
-                <li>Output: prime/composite</li>
-                <li>Interpretation: Distinguishing fundamental states from composite configurations</li>
-            </ul>
-
-            <h3>Why This Might Matter</h3>
-            <p>If physical processes at Planck-scale or below use prime-based computation:</p>
-
-            <ol>
-                <li><strong>Discrete Information States:</strong> Primes are inherently discrete (you can't have 2.5 as a prime). This aligns with quantum mechanics' discrete nature.</li>
-                
-                <li><strong>Conservation Through Uniqueness:</strong> The unique factorization property ensures information conservation: every composite number encodes its prime factors unambiguously.</li>
-                
-                <li><strong>Hierarchical Structure:</strong> Prime powers (2, 4, 8, 16...) create natural hierarchies, possibly related to particle generations or force scales.</li>
-                
-                <li><strong>Irreversibility:</strong> Easy multiplication but hard factorization creates a natural arrow of time or computational irreversibility (connecting to Landauer's principle).</li>
-            </ol>
-
-            <h2>POTENTIAL PHYSICAL MANIFESTATIONS</h2>
-            <p>Where might we look for evidence of prime-based computation in physics?</p>
-
-            <h3>Quantum Number Patterns</h3>
-            <p>Elementary particles are characterized by quantum numbers (spin, charge, color, etc.). Could these numbers encode prime-based information?</p>
-            
-            <div class="highlight-box">
-                <p><strong>Observation:</strong> Quarks have fractional charges (±⅓, ±⅔), which relates to the prime 3. Color charge in quantum chromodynamics involves 3 colors. Coincidence or computational necessity?</p>
-            </div>
-
-            <h3>Coupling Constant Relationships</h3>
-            <p>The fine structure constant α ≈ 1/137, where 137 is prime. Several other physical constants involve or approximate prime numbers.</p>
-            
-            <p><strong>Question:</strong> Do fundamental constants cluster near prime-related values because primes represent stable computational states?</p>
-
-            <h3>Planck Units and Prime Factorization</h3>
-            <p>The Planck length involves fundamental constants in specific combinations. Could these relationships encode prime-based information at the smallest scales?</p>
-            
-            <p><strong>Speculation:</strong> What if Planck-scale physics operates through prime arithmetic, with our continuous spacetime emerging as a large-scale approximation?</p>
-
-            <h3>Quantum Entanglement and Prime Signatures</h3>
-            <p>Entangled states might carry information encoded in prime factorizations of their combined quantum numbers.</p>
-            
-            <p><strong>Testable Idea:</strong> Do entanglement correlations show enhancement at prime-related measurement angles or energies?</p>
-
-            <h2>CONNECTIONS TO THE COSMIC FRAMEWORK</h2>
-            <p>This prime number speculation connects to several framework elements:</p>
-
-            <ul>
-                <li><strong>Element 2 (Landauer's Principle):</strong> If information is physical and erasure costs energy, prime-based encoding might minimize this cost through optimal compression.</li>
-                
-                <li><strong>Element 9 (Quantization):</strong> Discrete quantum states might reflect prime-based computational architecture at fundamental scales.</li>
-                
-                <li><strong>Element 14 (Mathematical Constants):</strong> Physical constants might represent prime-optimized values for information processing efficiency.</li>
-                
-                <li><strong>Element 15 (Information and Spacetime):</strong> If spacetime emerges from information processing, prime arithmetic might be the computational substrate.</li>
-                
-                <li><strong>Element 20 (Quantum Scrambling):</strong> Information scrambling might involve prime factorization: easy to scramble (multiply), hard to unscramble (factor).</li>
-            </ul>
-
-            <h2>THE HARD QUESTIONS</h2>
-            <p>I'm not claiming this is correct. I'm asking whether it's worth investigating. Here are the challenges:</p>
-
-            <h3>1. Mechanism Problem</h3>
-            <p><em>How exactly would primes function as logic gates?</em> We have a metaphor but not a mechanism. What physical process implements prime multiplication or factorization at fundamental scales?</p>
-
-            <h3>2. Testability Problem</h3>
-            <p><em>What experiment could detect prime-based computation?</em> If it operates at Planck scale or in quantum gravity regimes, we may lack the tools to test it directly.</p>
-
-            <h3>3. Uniqueness Problem</h3>
-            <p><em>Why primes specifically?</em> Other mathematical structures (topology, group theory, category theory) also offer unique properties. What makes primes special beyond elegance?</p>
-
-            <h3>4. Scale Problem</h3>
-            <p><em>How does prime-based quantum computation relate to emergent classical physics?</em> We need a bridge from prime arithmetic to the continuous physics we observe.</p>
-
-            <h3>5. Redundancy Problem</h3>
-            <p><em>Doesn't quantum field theory already explain everything without needing primes?</em> True: so this would need to either (a) provide deeper explanation for why QFT has its particular form, or (b) make predictions QFT cannot.</p>
-
-            <h2>POTENTIAL RESEARCH DIRECTIONS</h2>
-            <p>If this idea has merit, where should investigation focus?</p>
-
-            <h3>1. Mathematical Exploration</h3>
-            <ul>
-                <li>Study relationships between prime number theory and quantum mechanics formalism</li>
-                <li>Investigate whether quantum amplitudes show prime-related patterns</li>
-                <li>Analyze whether particle properties encode prime factorizations</li>
-            </ul>
-
-            <h3>2. Computational Modeling</h3>
-            <ul>
-                <li>Simulate simple physical systems using prime-based logic gates</li>
-                <li>Compare efficiency to standard quantum computing models</li>
-                <li>Look for emergent behaviors matching known physics</li>
-            </ul>
-
-            <h3>3. Experimental Searches</h3>
-            <ul>
-                <li>Search for prime-related periodicities in particle physics data</li>
-                <li>Test whether quantum interference shows enhancement at prime-related parameters</li>
-                <li>Look for prime signatures in high-precision measurements of fundamental constants</li>
-            </ul>
-
-            <h3>4. Theoretical Integration</h3>
-            <ul>
-                <li>Develop formal framework connecting number theory to quantum information</li>
-                <li>Investigate whether loop quantum gravity or other approaches naturally accommodate prime-based structures</li>
-                <li>Explore whether string theory compactifications prefer prime-related dimensions</li>
-            </ul>
-
-            <h2>WHY I'M SHARING THIS INCOMPLETE IDEA</h2>
-            <p>Science advances through bold speculation tested by rigorous experiment. This speculation about primes as logic gates is:</p>
-
-            <ul>
-                <li><strong>Incomplete:</strong> No formal theoretical framework yet exists</li>
-                <li><strong>Untested:</strong> No experimental evidence currently supports it</li>
-                <li><strong>Uncertain:</strong> May be completely wrong</li>
-            </ul>
-
-            <p>But it's also:</p>
-
-            <ul>
-                <li><strong>Fascinating:</strong> The mathematics is too beautiful to ignore</li>
-                <li><strong>Potentially testable:</strong> With creativity, experiments might be designed</li>
-                <li><strong>Connected:</strong> Links to established physics in intriguing ways</li>
-            </ul>
-
-            <p>I'm sharing it here because the COSMIC Framework is collaborative science. Someone reading this might:</p>
-
-            <ul>
-                <li>Point out fatal flaws I've missed (saving wasted effort)</li>
-                <li>Suggest experimental tests I haven't considered</li>
-                <li>Have mathematical expertise to develop the idea formally</li>
-                <li>Connect it to other areas of research</li>
-                <li>Find this utterly wrongheaded but be inspired to explore related ideas</li>
-            </ul>
-
-            <h2>INVITATION TO EXPLORE</h2>
-            <p>If you're a mathematician, physicist, computer scientist, or just someone fascinated by this question, I invite you to explore it:</p>
-
-            <p><strong>For Mathematicians:</strong> Can you formalize a computational model using prime-based logic gates? Does it have interesting properties?</p>
-
-            <p><strong>For Physicists:</strong> Do you see connections between prime number theory and any area of physics I haven't mentioned? Are there existing experiments whose data might show prime-related signatures?</p>
-
-            <p><strong>For Computer Scientists:</strong> Could prime-based logic gates offer advantages over binary gates in certain computational tasks? Could quantum computers implement prime-based algorithms efficiently?</p>
-
-            <p><strong>For Philosophers of Science:</strong> What would it mean if the universe "computes" using primes? How would this change our understanding of physical law?</p>
-
-            <p><strong>For Everyone:</strong> What am I missing? What's wrong with this idea? What's right about it?</p>
-
-            <h2>THE BOTTOM LINE</h2>
-            <p>Could the universe use prime numbers as logic gates? I don't know. But the question is too intriguing to ignore, and the connections run too deep to dismiss without investigation.</p>
-
-            <p>Prime numbers sit at the intersection of discrete mathematics, quantum mechanics, information theory, and computational complexity. If information processing is fundamental to physical reality (as the COSMIC Framework argues), then the unique properties of primes make them natural candidates for nature's computational architecture.</p>
-
-            <p>This speculation didn't make it into <em>The Big TOE</em> because it's not yet ready. But perhaps, through collaborative exploration, we can determine whether there's something here worth pursuing, or whether this beautiful idea is ultimately a mathematical dead end.</p>
-
-            <p>Either way, we'll learn something profound about the relationship between mathematics, computation, and physical reality.</p>
-
-            <!-- CTA Section -->
-            <div class="article-cta">
-                <h3>JOIN THE DISCUSSION</h3>
-                <p>What do you think? Is this worth exploring or completely off-base? Share your thoughts, critiques, and ideas.</p>
-                <a href="discussions-page.html" class="cta-btn">Join Discussion</a>
-                <a href="validation.html" class="cta-btn">View All Predictions</a>
-            </div>
-
-            <!-- Related Resources -->
-            <div class="success-box">
-                <h4>Related Framework Elements:</h4>
-                <ul>
-                    <li><a href="framework.html" style="color: #ffffff;">Element 2: Landauer's Principle</a></li>
-                    <li><a href="framework.html" style="color: #ffffff;">Element 9: Quantization from Information Optimization</a></li>
-                    <li><a href="framework.html" style="color: #ffffff;">Element 14: Mathematical Constants in Physics</a></li>
-                    <li><a href="framework.html" style="color: #ffffff;">Element 15: Information and Spacetime</a></li>
-                </ul>
-            </div>
-        </div>
-
-        <!-- Footer -->
         
+      </div>
+      
+      <div class="post-content expanded" id="prime-numbers-content">
+      
+      <p><em>Status: Not included in the book; open for community exploration</em></p>
+      
+      <h3>The Question</h3>
+      
+      <p>While developing the COSMIC Framework, a persistent question kept surfacing: If the universe fundamentally processes information (as Elements 2-3 argue), what mathematical structures might it use for computation at the deepest level?</p>
+      
+      <p>One possibility haunted me: prime numbers as logic gates.</p>
+      
+      <p>This idea didn't make it into The Big TOE because it remains highly speculative, with no clear experimental pathway yet. But it's too intriguing to abandon. The mathematics is too elegant. The connections run too deep. So I'm sharing it here for discussion, critique, and collaborative exploration.</p>
+      
+      <h3>Why Prime Numbers?</h3>
+      
+      <p>Prime numbers possess unique properties that make them natural candidates for fundamental computational operations. Consider their <strong>absolute uniqueness</strong>: every integer greater than 1 can be expressed as a product of primes in exactly one way, a principle known as the Fundamental Theorem of Arithmetic. No other number system has this property.</p>
+      
+      <div class="example-box">
+        <p><strong>Example:</strong> The number 60 can be expressed as 2² × 3 × 5. This factorization is unique: no other combination of primes produces 60. This provides an unambiguous encoding system where each composite number carries a unique "signature" written in the language of primes.</p>
+      </div>
+      
+      <p>Beyond uniqueness, primes offer <strong>information compression</strong>. Prime factorization is a form of lossless compression: the number 1,000,000 becomes 2⁶ × 5⁶: you've compressed "one million" into six 2s and six 5s, and you can perfectly reconstruct the original from this compressed form. If information optimization operates fundamentally (Element 16 of the COSMIC Framework), might the universe use prime-based compression for efficient information storage?</p>
+      
+      <p>Then there are the <strong>one-way function properties</strong>. Prime multiplication is easy; prime factorization is exponentially hard. This asymmetry powers modern cryptography (RSA encryption). Multiplying 61 × 53 to get 3,233 is instant, but factoring 3,233 back into primes requires systematic search. Interestingly, Shor's algorithm shows quantum computers can factor primes efficiently, suggesting deep links between quantum mechanics and prime number structure.</p>
+      
+      <p>Finally, consider the <strong>distribution pattern mystery</strong>. The Prime Number Theorem describes prime distribution, but individual prime locations remain unpredictable. There's no formula that generates only primes. They appear scattered through the integers in patterns that seem random yet follow deep mathematical regularities: behavior remarkably similar to quantum mechanics, where individual events appear random while obeying precise statistical laws.</p>
+      
+      <h3>Primes as Logic Gates: The Speculation</h3>
+      
+      <p>Traditional logic gates operate on binary states (0 and 1) using operations like AND, OR, NOT, XOR. Could prime numbers implement analogous operations at a more fundamental level?</p>
+      
+      <p>Here's the conceptual framework: the universe encodes information in prime factorizations and performs operations through prime arithmetic. Consider multiplication as information combination: inputs 2 and 3 produce output 6, combining information sources A and B into composite state AB. Factorization works as information extraction: input 6 decomposes into outputs 2 and 3, extracting constituent information sources from a composite state. Prime testing serves as state classification: determining whether n is prime or composite distinguishes fundamental states from composite configurations.</p>
+      
+      <div class="highlight-box">
+        <p><strong>Why This Might Matter:</strong> If physical processes at Planck-scale or below use prime-based computation, several implications emerge. Primes are inherently discrete (you can't have 2.5 as a prime), aligning with quantum mechanics' discrete nature. The unique factorization property ensures information conservation: every composite number encodes its prime factors unambiguously. Prime powers create natural hierarchies, possibly related to particle generations or force scales. The easy multiplication but hard factorization creates a natural arrow of time or computational irreversibility, connecting to Landauer's principle.</p>
+      </div>
+      
+      <h3>Potential Physical Manifestations</h3>
+      
+      <p>Where might we look for evidence of prime-based computation in physics? Elementary particles are characterized by quantum numbers: spin, charge, color. Could these numbers encode prime-based information? Quarks have fractional charges (±⅓, ±⅔), relating to the prime 3. Color charge in quantum chromodynamics involves 3 colors. Coincidence or computational necessity?</p>
+      
+      <p>The fine structure constant α approximates 1/137, where 137 is prime. Several other physical constants involve or approximate prime numbers. Do fundamental constants cluster near prime-related values because primes represent stable computational states? The Planck length involves fundamental constants in specific combinations: could these relationships encode prime-based information at the smallest scales? What if Planck-scale physics operates through prime arithmetic, with our continuous spacetime emerging as a large-scale approximation?</p>
+      
+      <p>Entangled states might carry information encoded in prime factorizations of their combined quantum numbers. Do entanglement correlations show enhancement at prime-related measurement angles or energies? This could be testable.</p>
+      
+      <h3>Connections to the COSMIC Framework</h3>
+      
+      <p>This prime number speculation connects to several framework elements. Element 2 (Landauer's Principle) suggests if information is physical and erasure costs energy, prime-based encoding might minimize this cost through optimal compression. Element 9 (Quantization) proposes that discrete quantum states might reflect prime-based computational architecture at fundamental scales. Element 14 examines how physical constants might represent prime-optimized values for information processing efficiency. Element 15 explores whether spacetime emerges from information processing, with prime arithmetic as the computational substrate. Element 20 (Quantum Scrambling) considers whether information scrambling involves prime factorization: easy to scramble through multiplication, hard to unscramble through factorization.</p>
+      
+      <h3>The Hard Questions</h3>
+      
+      <p>I'm not claiming this is correct. I'm asking whether it's worth investigating. The challenges are significant. First, the mechanism problem: how exactly would primes function as logic gates? We have a metaphor but not a mechanism. What physical process implements prime multiplication or factorization at fundamental scales?</p>
+      
+      <p>Then there's testability. What experiment could detect prime-based computation? If it operates at Planck scale or in quantum gravity regimes, we may lack the tools to test it directly. The uniqueness problem asks why primes specifically: other mathematical structures like topology, group theory, and category theory also offer unique properties. What makes primes special beyond elegance?</p>
+      
+      <p>The scale problem questions how prime-based quantum computation relates to emergent classical physics. We need a bridge from prime arithmetic to the continuous physics we observe. Finally, the redundancy problem: doesn't quantum field theory already explain everything without needing primes? If so, this would need to either provide deeper explanation for why QFT has its particular form, or make predictions QFT cannot.</p>
+      
+      <h3>Potential Research Directions</h3>
+      
+      <p>If this idea has merit, mathematical exploration should study relationships between prime number theory and quantum mechanics formalism, investigate whether quantum amplitudes show prime-related patterns, and analyze whether particle properties encode prime factorizations.</p>
+      
+      <p>Computational modeling could simulate simple physical systems using prime-based logic gates, compare efficiency to standard quantum computing models, and look for emergent behaviors matching known physics.</p>
+      
+      <p>Experimental searches might look for prime-related periodicities in particle physics data, test whether quantum interference shows enhancement at prime-related parameters, and search for prime signatures in high-precision measurements of fundamental constants.</p>
+      
+      <p>Theoretical integration should develop formal frameworks connecting number theory to quantum information, investigate whether loop quantum gravity or other approaches naturally accommodate prime-based structures, and explore whether string theory compactifications prefer prime-related dimensions.</p>
+      
+      <h3>Why I'm Sharing This Incomplete Idea</h3>
+      
+      <p>Science advances through bold speculation tested by rigorous experiment. This speculation about primes as logic gates is incomplete: no formal theoretical framework yet exists. It's untested: no experimental evidence currently supports it. It's uncertain: it may be completely wrong.</p>
+      
+      <p>But it's also fascinating. The mathematics is too beautiful to ignore. It's potentially testable: with creativity, experiments might be designed. It's connected: it links to established physics in intriguing ways.</p>
+      
+      <p>I'm sharing it here because the COSMIC Framework embraces collaborative science. Someone reading this might point out fatal flaws I've missed, saving wasted effort. They might suggest experimental tests I haven't considered, or have mathematical expertise to develop the idea formally. They might connect it to other areas of research, or find this utterly wrongheaded but be inspired to explore related ideas.</p>
+      
+      <div class="cta-box">
+        <h4>Invitation to Explore</h4>
+        <p>If you're a mathematician, physicist, computer scientist, or just someone fascinated by this question, I invite you to explore it. For mathematicians: Can you formalize a computational model using prime-based logic gates? For physicists: Do you see connections between prime number theory and any area of physics I haven't mentioned? For computer scientists: Could prime-based logic gates offer advantages over binary gates? For philosophers of science: What would it mean if the universe "computes" using primes?</p>
+        <a href="discussions-page.html" class="cta-button">Join the Discussion</a>
+      </div>
+      
+      <h3>The Bottom Line</h3>
+      
+      <p>Could the universe use prime numbers as logic gates? I don't know. But the question is too intriguing to ignore, and the connections run too deep to dismiss without investigation.</p>
+      
+      <p>Prime numbers sit at the intersection of discrete mathematics, quantum mechanics, information theory, and computational complexity. If information processing is fundamental to physical reality (as the COSMIC Framework argues), then the unique properties of primes make them natural candidates for nature's computational architecture.</p>
+      
+      <p>This speculation didn't make it into The Big TOE because it's not yet ready. But perhaps, through collaborative exploration, we can determine whether there's something here worth pursuing, or whether this beautiful idea is ultimately a mathematical dead end. Either way, we'll learn something profound about the relationship between mathematics, computation, and physical reality.</p>
+      
+      </div>
+
+      
+      <div class="post-footer" style="background:#8e0c45; border-left-color:#005f6e;">
+        <p><strong>About the Author:</strong> Michael K. Baines is an independent researcher and developer of the COSMIC Framework presented in <em>The Big TOE: The COSMIC Framework's Theory of Everything</em>. This post represents speculative exploration beyond the book's scope, shared for community discussion and collaborative investigation. Contact: <a href="mailto:ic2.info@proton.me">ic2.info@proton.me</a> | <a href="https://eequalsicsquared.com">eequalsicsquared.com</a></p>
+        <p><strong>Support This Research:</strong> If you find this kind of open scientific exploration valuable, consider <a href="contribute.html">supporting continued research</a>.</p>
+      </div>
+    <p class="post-subscribe" style="margin:1.5rem 0 0;padding-top:1rem;border-top:1px solid rgba(0,0,0,.08);font-size:1rem;">Speculation like this, and the tests that keep it honest, by email. <a href="subscribe.html" style="color:#8B0000;font-weight:700;">Subscribe to The Quest &rarr;</a></p>
+</article>
+<nav class="post-nav" aria-label="More articles"><div><span>Newer</span><a href="blog-information-velocity.html">The Speed of Novelty: Why Peak Performance Happens Young</a></div><div><span>Older</span><a href="blog-isolation.html">Isolation May Be Required</a></div><div><span>Everything</span><a href="blog.html">All articles</a></div></nav>
+</main>
+  
+  
   <!-- subscribe-band -->
   <section class="sub-band" aria-labelledby="sub-band-title">
     <style>
@@ -755,7 +930,7 @@ Hard direction:   Factor 3,233 → ? (requires search)
       .sub-band input[type=email] { flex: 1 1 220px; min-width: 0; padding: .8rem 1rem; border-radius: 999px; border: 2px solid #8fa0b0; font-size: 1rem; }
       .sub-band button { padding: .8rem 1.6rem; border: 0; border-radius: 999px; background: #8B0000; color: #fff; font-weight: 700; font-size: 1rem; cursor: pointer; }
       .sub-band button:hover { background: #a30000; }
-      .sub-band .form-status { flex-basis: 100%; margin: 0; color: #fff; font-size: .9rem; }
+      .sub-band .form-status { flex-basis: 100%; margin: 0; color: #fff; font-size: .875rem; }
       .sub-band .form-status a, .sub-band .sub-band-note a { color: #fff; }
       .sub-band .sub-band-note { flex-basis: 100%; margin: 0; color: rgba(255,255,255,.6); font-size: .8rem; }
       .sub-band .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -779,18 +954,8 @@ Hard direction:   Factor 3,233 → ? (requires search)
     </div>
   </section>
 
-  <footer class="article-footer">
-            <div class="author-bio">
-                <h4>About the Author</h4>
-                <p>Michael K. Baines is the developer of the COSMIC Framework presented in <em>A Quest for The Big TOE: The COSMIC Framework's Theory of Everything</em>. This blog post represents speculative exploration beyond the book's scope, shared for community discussion and collaborative investigation.</p>
-                <p style="margin-top: 15px;"><strong>Support This Research:</strong> If you find this kind of open scientific exploration valuable, consider supporting continued research through the honor system at <a href="index.html" style="color: #005ba5;">www.eequalsicsquared.com</a></p>
-            </div>
-
-            <a href="blog.html" class="back-link">← Back to Blog</a>
-<a href="events.html">Events</a>
-        </footer>
-    </article>
-<footer class="site-footer">
+  <!-- Unified Footer -->
+  <footer class="site-footer">
     <div class="sf-inner">
       <div class="sf-about">
         <p class="sf-name">Ic&sup2; Research Institute</p>
@@ -803,15 +968,137 @@ Hard direction:   Factor 3,233 → ? (requires search)
           <a href="mailto:ic2.info@proton.me" class="email"><svg viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>ic2.info@proton.me</a>
         </div>
       </div>
-      <nav class="sf-links" aria-label="Site links"><div class="sf-col"><h3>Research</h3><ul><li><a href="framework.html">Framework</a></li><li><a href="validation.html">Validation</a></li><li><a href="testing-schedule.html">Testing</a></li><li><a href="results.html">Results</a></li><li><a href="programs-gateway.html">Programs</a></li><li><a href="research-publications.html">Publications</a></li><li><a href="global-research.html">Global Research</a></li><li><a href="visualizations.html">Visualizations</a></li></ul></div><div class="sf-col"><h3>Explore</h3><ul><li><a href="book.html">The Big TOE</a></li><li><a href="quest-map.html">The Quest</a></li><li><a href="mission-log.html">Mission Log</a></li><li><a href="media.html">Horizon Scanner</a></li><li><a href="blog.html">Blog</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="search.html">Search</a></li></ul></div><div class="sf-col"><h3>Institute</h3><ul><li><a href="about-page.html">About</a></li><li><a href="members.html">Our Members</a></li><li><a href="events.html">Events</a></li><li><a href="discussions-page.html">Discussions</a></li><li><a href="faq-page.html">FAQ</a></li><li><a href="https://www.michaelkbaines.com" target="_blank" rel="noopener">Author's Website</a></li><li><a href="about-page.html#contact">Contact</a></li></ul></div><div class="sf-col"><h3>Take Part</h3><ul><li><a href="subscribe.html">Subscribe</a></li><li><a href="join.html">Join</a></li><li><a href="contribute.html">Contribute</a></li><li><a href="support.html">Support Our Research</a></li><li><a href="become-member.html">Work With Us</a></li><li><a href="shop.html">Shop (opening soon)</a></li></ul></div></nav>
+      <nav class="sf-links" aria-label="Site links"><div class="sf-col"><h3>Research</h3><ul><li><a href="framework.html">Framework</a></li><li><a href="validation.html">Validation</a></li><li><a href="testing-schedule.html">Testing</a></li><li><a href="results.html">Results</a></li><li><a href="programs-gateway.html">Programs</a></li><li><a href="research-publications.html">Publications</a></li><li><a href="global-research.html">Global Research</a></li><li><a href="visualizations.html">Visualizations</a></li></ul></div><div class="sf-col"><h3>Explore</h3><ul><li><a href="book.html">The Big TOE</a></li><li><a href="quest.html">The Quest</a></li><li><a href="mission-log.html">Mission Log</a></li><li><a href="media.html">Horizon Scanner</a></li><li><a href="blog.html">Blog</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="search.html">Search</a></li></ul></div><div class="sf-col"><h3>Institute</h3><ul><li><a href="about-page.html">About</a></li><li><a href="members.html">Our Members</a></li><li><a href="events.html">Events</a></li><li><a href="discussions-page.html">Discussions</a></li><li><a href="faq-page.html">FAQ</a></li><li><a href="https://www.michaelkbaines.com" target="_blank" rel="noopener">Author's Website</a></li><li><a href="about-page.html#contact">Contact</a></li></ul></div><div class="sf-col"><h3>Take Part</h3><ul><li><a href="subscribe.html">Subscribe</a></li><li><a href="join.html">Join</a></li><li><a href="contribute.html">Contribute</a></li><li><a href="support.html">Support Our Research</a></li><li><a href="become-member.html">Work With Us</a></li><li><a href="shop.html">Shop (opening soon)</a></li></ul></div></nav>
     </div>
     <div class="sf-bottom"><p>&copy; 2026 Ic&sup2; Research Institute. All rights reserved. | <a href="legal.html">Legal</a> | <a href="privacy-policy.html">Privacy Policy</a> | <a href="terms-conditions.html">Terms &amp; Conditions</a> | <a href="unsubscribe.html">Unsubscribe</a></p></div>
   </footer>
+  
+  <!-- AOS Animation Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script>
+    try { window.AOS && AOS.init({ duration: 800, once: true, offset: 80 }); } catch(e) {}
+  </script>
+
+  <script>
+    // Hamburger menu functionality
+    const hamburger = document.querySelector('.hamburger');
+    const mobileMenu = document.querySelector('.mobile-menu');
+    
+    if (hamburger && mobileMenu) {
+      hamburger.addEventListener('click', function() {
+        this.classList.toggle('active');
+        mobileMenu.classList.toggle('active');
+      });
+      
+      // Close mobile menu when clicking a link
+      document.querySelectorAll('.mobile-menu a').forEach(link => {
+        link.addEventListener('click', function() {
+          hamburger.classList.remove('active');
+          mobileMenu.classList.remove('active');
+        });
+      });
+    }
+  </script>
+
+
+  <script>
+    // Expand/Collapse Article Toggle
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('.post-toggle').forEach(function (toggle) {
+        toggle.addEventListener('click', function () {
+          var article = this.closest('article');
+          if (!article) return;
+          var articleId = article.id;
+          var content = document.getElementById(articleId + '-content');
+          var button = this.querySelector('.toggle-button');
+          if (!content || !button) return;
+
+          if (content.classList.contains('collapsed')) {
+            content.classList.remove('collapsed');
+            content.classList.add('expanded');
+            button.classList.remove('collapsed');
+            button.classList.add('expanded');
+            button.setAttribute('aria-label', 'Collapse article');
+          } else {
+            content.classList.remove('expanded');
+            content.classList.add('collapsed');
+            button.classList.remove('expanded');
+            button.classList.add('collapsed');
+            button.setAttribute('aria-label', 'Expand article');
+          }
+        });
+      });
+    });
+  </script>
+<style id="aos-failsafe-style">
+html.aos-failsafe [data-aos]{opacity:1!important;transform:none!important;transition:none!important;animation:none!important;}
+
+    /* Grid and flex children default to min-width:auto, so they refuse to
+       shrink below their min-content width. The footer link columns are three
+       nowrap flex items, giving the footer grid track a 378px floor inside a
+       311px container, which pushed the whole document wider than the viewport
+       on phones. Letting them shrink and wrap fixes it at the source. */
+    .footer-container > *,
+    .footer-links-group > * { min-width: 0; }
+    @media (max-width: 720px) {
+      .footer-links-group { flex-wrap: wrap; }
+      .footer-icons { flex-wrap: wrap; }
+    }
+
+    /* AOS parks fade-left and fade-right elements with a horizontal translate
+       until they are revealed, which lets a phone briefly scroll sideways
+       before the animation triggers. clip stops that without creating a scroll
+       container, so position:sticky keeps working; hidden would break it. */
+    html, body { overflow-x: clip; }
+
+    /* On pages where the nav cannot rely on a hamburger, or where the desktop
+       nav stays visible, let it wrap rather than push the page sideways. */
+    @media (max-width: 860px) {
+      nav.main-navigation ul { flex-wrap: wrap; justify-content: center; row-gap: .5rem; }
+    }
+</style>
+<noscript><style>[data-aos]{opacity:1!important;transform:none!important;}</style></noscript>
+<script id="aos-failsafe-script">
+(function(){
+  /* Content must be visible at rest. AOS parks [data-aos] elements at
+     opacity:0 and only reveals them on scroll, so link previews, crawlers,
+     archiving tools and any reader who does not scroll saw a blank page.
+     Styles are set on the elements directly - a stylesheet rule loses to
+     AOS's own doubled-attribute selector. */
+  var reveal = function(){
+    document.documentElement.classList.add('aos-failsafe');
+    var els = document.querySelectorAll('[data-aos]');
+    for (var i = 0; i < els.length; i++){
+      els[i].style.setProperty('transition','none','important');
+      els[i].style.setProperty('animation','none','important');
+      els[i].style.setProperty('opacity','1','important');
+      els[i].style.setProperty('transform','none','important');
+    }
+  };
+  var t = setTimeout(reveal, 1200);
+  window.addEventListener('load', function(){
+    if (!window.AOS){ clearTimeout(t); reveal(); return; }
+    setTimeout(function(){
+      if (!document.querySelector('[data-aos].aos-animate')){ clearTimeout(t); reveal(); }
+    }, 900);
+  });
+})();
+</script>
+
 <!-- goatcounter:start -->
 <script data-goatcounter="https://ic2.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <!-- goatcounter:end -->
-  <script src="back-to-top.js" defer></script>
+
+    <!-- Scroll to top button -->
+    <button class="back-to-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top"><svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"></path></svg></button>
+    <script>
+    (function () {
+      var b = document.getElementById('scrollTop');
+      if (!b) return;
+      window.addEventListener('scroll', function () { b.classList.toggle('visible', window.scrollY > 400); });
+    })();
+    </script>
 <script src="contact-form.js" defer></script>
-<script src="phone-menu.js" defer></script>
+<script src="on-this-page.js" defer></script>
 </body>
 </html>
