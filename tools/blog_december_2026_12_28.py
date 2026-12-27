@@ -1,4 +1,4 @@
-"""December 2026 post: What Is a Research Program? Awaiting approval; not on main."""
+"""December 2026 post: What Is a Research Program? Approved and published 28 Dec 2026."""
 p='blog.html'; s=open(p,encoding='utf-8').read()
 DATE='December 28, 2026'
 IDX='''      <div class="index-item">
