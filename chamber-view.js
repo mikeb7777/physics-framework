@@ -10,9 +10,16 @@
   'use strict';
   window.startChamber = function () {
     var M = window.SphereModel, $ = function (id) { return document.getElementById(id); };
+    // without 3D support, show a recording and put the controls away
+    function recording() {
+      $('ch-title').textContent = 'A recording of the chamber'; $('ch-status').textContent = 'This browser cannot run the live 3D view, so here is a short recording: one shell, then twelve clusters.';
+      var v = document.createElement('video'); v.src = 'sim-thumbs/c-chamber.mp4?v=2'; v.poster = 'sim-thumbs/c-chamber.jpg?v=2'; v.muted = v.loop = v.playsInline = v.controls = true;
+      v.style.cssText = 'display:block;width:100%;height:100%;object-fit:contain'; $('c-chamber').replaceWith(v); v.play().catch(function () {});
+      document.querySelectorAll('.ch-views,.ch-patterns,.ch-dial,.ch-options,.ch-key').forEach(function (e) { e.style.display = 'none'; });
+    }
     var stage = $('w-chamber'), canvas = $('c-chamber'), acc = stage.closest('.foundation-accordion');
     var title = $('ch-title'), detail = $('ch-status');
-    if (!window.THREE || !M) { title.textContent = 'This browser could not start the 3D view.'; return; }
+    if (!window.THREE || !M) return recording();
 
     var A = 0.2, Q = 1000, P0 = 3000, small = window.innerWidth < 700, NP = small ? 7000 : 15000;
     var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -42,7 +49,7 @@
     // ── scene ──
     var renderer;
     try { renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true }); }
-    catch (e) { title.textContent = 'This browser could not start the 3D view.'; return; }
+    catch (e) { return recording(); }
     renderer.setClearColor(0x000000, 0);
     var scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(30, 1, 0.1, 30);
     camera.position.set(0, 0, 4.7);

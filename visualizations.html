@@ -3008,7 +3008,7 @@ window.addEventListener('load', function(){
     for (var i = 0; i < heads.length; i++){
       var sec = 0, n = heads[i];
       while (n && n !== document.body){ if (n.previousElementSibling) { n = n.previousElementSibling; if (/^H[12]$/.test(n.tagName)) { sec = n.textContent.trim(); break; } } else { n = n.parentElement; } }
-      if (!seen[sec]) { seen[sec] = 1; try { toggleFoundation(heads[i]); } catch(e){} }
+      if (!seen[sec]) { seen[sec] = 1; try { if (!heads[i].parentElement.classList.contains('active')) toggleFoundation(heads[i]); } catch(e){} }
     }
     window.dispatchEvent(new Event('resize'));
   }, 400);
@@ -3034,7 +3034,7 @@ window._simInit.chamber = function () {
     tag.onerror = function () { document.getElementById('ch-title').textContent = 'The chamber could not load'; document.getElementById('ch-status').textContent = 'Refresh the page to try again.'; };
     document.head.appendChild(tag);
   }
-  load('cymatics-model.js?v=20261227b', function () { load('chamber-view.js?v=20261227', function () { window.startChamber(); }); });
+  load('cymatics-model.js?v=20261227b', function () { load('chamber-view.js?v=20261227b', function () { window.startChamber(); }); });
 };
 
 /* ══════════════════════════════════════════════════════════

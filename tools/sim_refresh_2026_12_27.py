@@ -80,7 +80,7 @@ window._simInit.chamber = function () {
     tag.onerror = function () { document.getElementById('ch-title').textContent = 'The chamber could not load'; document.getElementById('ch-status').textContent = 'Refresh the page to try again.'; };
     document.head.appendChild(tag);
   }
-  load('cymatics-model.js?v=20261227b', function () { load('chamber-view.js?v=20261227', function () { window.startChamber(); }); });
+  load('cymatics-model.js?v=20261227b', function () { load('chamber-view.js?v=20261227b', function () { window.startChamber(); }); });
 };
 
 ''' + s[j:]
@@ -227,5 +227,7 @@ r("var cw = W / keys.length;", "var cw = W < 500 ? 0 : W / keys.length;   // sid
 r("var kx = cw * k + 22;", "var kx = cw * k + 22; if (!cw) ly2 = H - 48 + k * 18;")
 r("cx.fillText('Cosmic Web Network Topology  (100M–1B light-year scales)',W/2,18);", "cx.fillText(W<500?'Cosmic web, 100M–1B light-years':'Cosmic Web Network Topology  (100M–1B light-year scales)',W/2,18);")
 r("cx.fillText('Galaxy clusters (gold nodes) connected by dark-matter filaments',W/2,H-6);", "cx.fillText(W<500?'Gold: clusters. Blue: filaments':'Galaxy clusters (gold nodes) connected by dark-matter filaments',W/2,W<500?H-28:H-6);")
+# a panel opened by a direct link stays open when the page finishes loading
+r("seen[sec] = 1; try { toggleFoundation(heads[i]); }", "seen[sec] = 1; try { if (!heads[i].parentElement.classList.contains('active')) toggleFoundation(heads[i]); }")
 open(P, "w", encoding="utf-8", newline="").write(s.replace("\n", "\r\n") if crlf else s)
 print("ok")
