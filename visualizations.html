@@ -317,14 +317,21 @@
     .viz-lightbox-close { position:absolute; top:1rem; right:1.25rem; background:none; border:none; color:#fff; font-size:2.2rem; cursor:pointer; line-height:1; }
     @media (max-width:600px) { .viz-legend { padding:1.25rem; } .category-title { font-size:1.45rem; } .viz-wm { font-size:10px; } }
       @media (max-width:700px) {
-      .sim-wrap .sim-tr { display:none; }\n      .foundation-accordion[data-lazy-sim=nbi] .plot-container { padding-bottom:30px !important; }
+      .sim-wrap .sim-tr { display:none; }
+      .foundation-accordion[data-lazy-sim=nbi] .plot-container { padding-bottom:30px !important; }
       .content-section { padding-left:1rem; padding-right:1rem; }
       .foundation-inner { padding:1.25rem .9rem; }
       .foundation-header { padding:1.1rem 1rem; }
       .foundation-inner .plot-container { padding:10px !important; }
       #w-four, #w-ent, #w-scram, #w-rot, #w-bang { height:auto !important; aspect-ratio:1/1; }
     }
+    .foundation-inner .highlight p { max-width:none !important; columns:2 26rem; column-gap:2.5rem; }
+    .sim-pill { text-transform:none; }   /* capitals turned λ into Λ and π into Π */
+    .sim-tag { position:absolute; left:0; top:0; z-index:6; pointer-events:none; white-space:nowrap; font:500 .82rem/1.2 'IBM Plex Sans',system-ui,sans-serif; text-shadow:0 0 6px #040814,0 0 3px #040814; }
+    .sim-tag b { font-weight:700; }
+    @media (max-width:700px) { .sim-tag { font-size:0; } .sim-tag b { font-size:.75rem; } }
     .foundation-header:focus-visible { outline:3px solid #f1e303; outline-offset:-4px; }
+    .foundation-accordion[data-lazy-sim=cmb] .plot-container { padding-bottom:34px !important; }
     #bell-status, #sub-status, #bam-status, #nw-status, #phi-status { padding-bottom:1.6rem; }
   </style>
 </head>
@@ -381,23 +388,23 @@
           <span class="sg-label">A · The field in 3D, cut any way</span>
         </button>
         <button type="button" class="sg-tile" data-open="ent3d">
-          <video muted loop playsinline preload="none" poster="sim-thumbs/c-ent.jpg" data-src="sim-thumbs/c-ent.mp4" aria-hidden="true"></video>
+          <video muted loop playsinline preload="none" poster="sim-thumbs/c-ent.jpg?v=3" data-src="sim-thumbs/c-ent.mp4?v=3" aria-hidden="true"></video>
           <span class="sg-label">B · Space from entanglement</span>
         </button>
         <button type="button" class="sg-tile" data-open="rot3d">
-          <video muted loop playsinline preload="none" poster="sim-thumbs/c-rot.jpg" data-src="sim-thumbs/c-rot.mp4" aria-hidden="true"></video>
+          <video muted loop playsinline preload="none" poster="sim-thumbs/c-rot.jpg?v=3" data-src="sim-thumbs/c-rot.mp4?v=3" aria-hidden="true"></video>
           <span class="sg-label">C · Spin across scales</span>
         </button>
         <button type="button" class="sg-tile" data-open="four3d">
-          <video muted loop playsinline preload="none" poster="sim-thumbs/c-four.jpg" data-src="sim-thumbs/c-four.mp4" aria-hidden="true"></video>
+          <video muted loop playsinline preload="none" poster="sim-thumbs/c-four.jpg?v=3" data-src="sim-thumbs/c-four.mp4?v=3" aria-hidden="true"></video>
           <span class="sg-label">D · Four forces</span>
         </button>
         <button type="button" class="sg-tile" data-open="scram3d">
-          <video muted loop playsinline preload="none" poster="sim-thumbs/c-scram.jpg" data-src="sim-thumbs/c-scram.mp4" aria-hidden="true"></video>
+          <video muted loop playsinline preload="none" poster="sim-thumbs/c-scram.jpg?v=3" data-src="sim-thumbs/c-scram.mp4?v=3" aria-hidden="true"></video>
           <span class="sg-label">E · Information scrambling</span>
         </button>
         <button type="button" class="sg-tile" data-open="bang3d">
-          <video muted loop playsinline preload="none" poster="sim-thumbs/c-bang.jpg" data-src="sim-thumbs/c-bang.mp4" aria-hidden="true"></video>
+          <video muted loop playsinline preload="none" poster="sim-thumbs/c-bang.jpg?v=3" data-src="sim-thumbs/c-bang.mp4?v=3" aria-hidden="true"></video>
           <span class="sg-label">F · Spacetime crystallizes</span>
         </button>
         <button type="button" class="sg-tile" data-open="bamboo">
@@ -496,13 +503,13 @@
         <div class="foundation-inner">
     <div class="figure-container">
       <div class="figure-title">Figure 1: π Statistical Deviation Measured Across Five WMAP Microwave Frequency Bands</div>
+      <div class="plot-container"><div class="viz-wm" aria-hidden="true">Ic&sup2; Research Institute &middot; Observed</div><div id="pi-evolution" style="width:100%;height:380px;"></div></div>
+      <div class="figure-caption">The teal line rises from bottom-left to top-right, a trend that no established theory predicts. Red error bars show the measurement uncertainty at each frequency. The 61 GHz crossing point (dashed yellow) recurs as a critical threshold throughout the COSMIC Framework.</div>
       <div class="highlight">
         <p style="color:#1a1a2e;margin:0;font-size:1rem;line-height:1.85;"><strong style="color:#005ba5;font-weight:700;">Background:</strong> The Wilkinson Microwave Anisotropy Probe (WMAP) mapped the faint afterglow of the Big Bang, specifically the Cosmic Microwave Background, observed at five radio frequencies from 23 GHz to 94 GHz. Established physics predicts that π should behave identically at every frequency.<br><br>
         <strong style="color:#005ba5;font-weight:700;">What the chart shows:</strong> The vertical axis measures how much the observed value of π deviates from its expected value, in units of sigma (σ), the statistician's measure of "how surprising is this result?" Zero means exactly as expected. The teal line traces this deviation across the five frequencies. The dashed yellow line marks 61 GHz, a critical threshold where the deviation crosses zero.<br><br>
         <strong style="color:#005ba5;font-weight:700;">The key finding:</strong> Rather than staying flat at zero, the deviation rises steadily from −0.68σ at 23 GHz to +0.21σ at 94 GHz, with a correlation of r = 0.91. The framework's question is whether mathematical constants are coupled to the information density of their local substrate, so that they vary with the energy scale of observation. Every individual deviation is under 1&sigma;; what stands out is the trend across frequencies.</p>
       </div>
-      <div class="plot-container"><div class="viz-wm" aria-hidden="true">Ic&sup2; Research Institute &middot; Observed</div><div id="pi-evolution" style="width:100%;height:380px;"></div></div>
-      <div class="figure-caption">The teal line rises from bottom-left to top-right, a trend that no established theory predicts. Red error bars show the measurement uncertainty at each frequency. The 61 GHz crossing point (dashed yellow) recurs as a critical threshold throughout the COSMIC Framework.</div>
       <div class="viz-caveat"><strong>Read with care.</strong> This is a preliminary, single-investigator analysis of public WMAP data. The &pi; frequency correlation is r = 0.91 (p &lt; 0.05), and the Monte Carlo false-positive rate is 0.15%, but the estimate of about 91% non-random does not account for systematic errors, and independent replication is needed. The book also records an unresolved tension between the CMB and the framework's core prediction (Element 10). Paper: <a href="https://doi.org/10.5281/zenodo.16376121" target="_blank" rel="noopener">10.5281/zenodo.16376121</a>. The WMAP maps are public; the analysis code for this result has not yet been published.</div>
     </div>
 
@@ -661,7 +668,7 @@
           <div class="sim-tr"><span class="sim-pill">Store · Transmit · Transform · Organize</span></div>
         </div>
       </div>
-      <div class="figure-caption">Each fundamental force is rendered as its information role. Strong (red): quark confinement as data storage; in the framework's reading, fermions cannot share identical states because they are information storage units. Electromagnetic (blue): photon exchange as pure information transmission, with the photon massless, in this reading, because it carries information with zero substrate processing cost. Weak (orange): particle type conversion, meaning changing quark flavors is a type-conversion operation. Gravity (gold mesh) is drawn apart from the other three: general relativity describes it as the geometry of spacetime rather than a force. The framework proposes that it organizes information, and may emerge from information-density patterns (Element 8). The forces are established physics; the information roles are the framework's interpretation, offered to generate testable questions.</div>
+      <div class="figure-caption">Each fundamental force is rendered as its information role. Strong (red): three quarks tied together by tubes that never let go, confinement as data storage; in the framework's reading, fermions cannot share identical states because they are information storage units. Electromagnetic (blue): waves leaving a charge, photons as pure information transmission, with the photon massless, in this reading, because it carries information with zero substrate processing cost. Weak (orange to green): a stream that changes type as it crosses the center, meaning changing quark flavors is a type-conversion operation. Gravity (gold mesh) is drawn apart from the other three: general relativity describes it as the geometry of spacetime rather than a force. The framework proposes that it organizes information, and may emerge from information-density patterns (Element 8). The forces are established physics; the information roles are the framework's interpretation, offered to generate testable questions.</div>
     </div>
         </div>
       </div>
@@ -685,7 +692,7 @@
           <div class="sim-tr"><span class="sim-pill">d(A,B) ∝ 1/S_ent(A,B)</span><span class="sim-pill">ER = EPR</span><span class="sim-pill">It from Bit</span></div>
         </div>
       </div>
-      <div class="figure-caption">Entangled qubit pairs (glowing nodes) generate geometric connections (filaments). As entanglement entropy S grows between pairs, the spatial distance between them shrinks, because, in this picture, space itself is woven from information correlations. New pairs entangle mid-animation, illustrating Wheeler's "it from bit": geometry does not precede information; it emerges from it. Swingle (2017): "a geometry with the right properties built from entanglement has to obey the gravitational equations of motion."</div>
+      <div class="figure-caption">Entangled qubit pairs (glowing nodes) generate geometric connections (filaments). As entanglement entropy S grows between pairs, the spatial distance between them shrinks, because, in this picture, space itself is woven from information correlations. Here the links are chosen so that a closed surface takes shape as they fill in, then lets go and starts again. New pairs entangle mid-animation (pink flashes), illustrating Wheeler's "it from bit": geometry does not precede information; it emerges from it. Swingle (2017): "a geometry with the right properties built from entanglement has to obey the gravitational equations of motion."</div>
     </div>
         </div>
       </div>
@@ -709,7 +716,7 @@
           <div class="sim-tr"><span class="sim-pill">λ_L ≤ 2πk_BT/ℏ (MSS bound)</span><span class="sim-pill">t* ∝ ln(N)/λ_L</span></div>
         </div>
       </div>
-      <div class="figure-caption">A localized information signal (bright central node) propagates through the qubit lattice at the maximum Lyapunov rate, saturating the Maldacena-Shenker-Stanford (MSS) bound. Color encodes scrambling depth as the wave advances ring by ring; the system reaches full saturation at scrambling time t* ∝ ln(N)/λ_L. Black holes are the universe's fastest scramblers, saturating this bound; the COSMIC Framework predicts information conservation through black hole scrambling rather than destruction, consistent with Element 19's proposed resolution of the information paradox.</div>
+      <div class="figure-caption">A localized information signal (bright central node) propagates through the qubit lattice at the maximum Lyapunov rate, saturating the Maldacena-Shenker-Stanford (MSS) bound. Color runs from gold through green to blue as the signal is mixed more deeply behind the advancing wave; the system reaches full saturation at scrambling time t* ∝ ln(N)/λ_L. Black holes are the universe's fastest scramblers, saturating this bound; the COSMIC Framework predicts information conservation through black hole scrambling rather than destruction, consistent with Element 19's proposed resolution of the information paradox.</div>
     </div>
         </div>
       </div>
@@ -726,11 +733,6 @@
         <div class="foundation-inner">
     <div class="figure-container">
       <div class="figure-title">Sim H: Bell Inequality Violation: Local Hidden Variable Theory vs. Quantum Prediction vs. Framework</div>
-      <div class="highlight">
-        <p style="color:#1a1a2e;margin:0;font-size:1rem;line-height:1.85;"><strong style="color:#005ba5;font-weight:700;">What you are seeing:</strong> Two entangled particles are measured at separated detectors. You choose the measurement angle for each detector. The chart shows three predictions: what a local hidden variable theory predicts (gray, the classical limit), what quantum mechanics predicts (teal), and what the COSMIC Framework adds (the same teal curve: identical to quantum mechanics, but with a substrate interpretation).<br><br>
-        <strong style="color:#005ba5;font-weight:700;">The key insight:</strong> At angle differences of 0°, 45° and 90° the local and quantum predictions agree. The gap is largest near 20° and 70°, and combining measurements at several angles is how Bell's theorem tells the two apart. The framework's reading: the correlations that violate local hidden variable predictions are not mysterious. They are the pre-geometric substrate showing through. The two particles were never locally separated at the substrate level, only at the spacetime level.<br><br>
-        <strong style="color:#005ba5;font-weight:700;">Glossary terms:</strong> <a href="glossary.html#B" style="color:#005ba5;font-weight:600;">Bell Inequality</a> · <a href="glossary.html#E" style="color:#005ba5;font-weight:600;">Entanglement</a> · <a href="glossary.html#N" style="color:#005ba5;font-weight:600;">Non-locality</a> · <a href="glossary.html#P" style="color:#005ba5;font-weight:600;">Pre-geometric substrate</a></p>
-      </div>
       <div class="plot-container" style="padding:16px;"><div class="viz-wm" aria-hidden="true">Ic&sup2; Research Institute &middot; Model</div>
         <div class="sim-controls">
           <label class="sim-label">Detector A angle: <input type="range" id="bell-a" min="0" max="180" value="0" style="vertical-align:middle;accent-color:#4fc3f7;"> <span id="bell-a-val" class="sim-val" style="color:#4fc3f7;font-weight:600;">0°</span></label>
@@ -747,6 +749,11 @@
         <div id="bell-status" style="text-align:center;margin-top:8px;font-family: 'Courier New',monospace;font-size:0.82em;color:#4fc3f7;">Adjust the angle sliders to explore Bell inequality violations.</div>
       </div>
       <div class="figure-caption">Move the angle sliders and watch the correlation curves. The dashed gray line is the simplest local hidden variable model. The teal quantum curve bows away from it, most strongly near 20° and 70°. The framework's curve is identical to the quantum one but means something different: the violation is not a mystery about quantum mechanics. It is the pre-geometric substrate, which has no spatial separation, expressing itself through a geometry that cannot contain it.</div>
+      <div class="highlight">
+        <p style="color:#1a1a2e;margin:0;font-size:1rem;line-height:1.85;"><strong style="color:#005ba5;font-weight:700;">What you are seeing:</strong> Two entangled particles are measured at separated detectors. You choose the measurement angle for each detector. The chart shows three predictions: what a local hidden variable theory predicts (gray, the classical limit), what quantum mechanics predicts (teal), and what the COSMIC Framework adds (the same teal curve: identical to quantum mechanics, but with a substrate interpretation).<br><br>
+        <strong style="color:#005ba5;font-weight:700;">The key insight:</strong> At angle differences of 0°, 45° and 90° the local and quantum predictions agree. The gap is largest near 20° and 70°, and combining measurements at several angles is how Bell's theorem tells the two apart. The framework's reading: the correlations that violate local hidden variable predictions are not mysterious. They are the pre-geometric substrate showing through. The two particles were never locally separated at the substrate level, only at the spacetime level.<br><br>
+        <strong style="color:#005ba5;font-weight:700;">Glossary terms:</strong> <a href="glossary.html#B" style="color:#005ba5;font-weight:600;">Bell Inequality</a> · <a href="glossary.html#E" style="color:#005ba5;font-weight:600;">Entanglement</a> · <a href="glossary.html#N" style="color:#005ba5;font-weight:600;">Non-locality</a> · <a href="glossary.html#P" style="color:#005ba5;font-weight:600;">Pre-geometric substrate</a></p>
+      </div>
     </div>
         </div>
       </div>
@@ -763,13 +770,13 @@
         <div class="foundation-inner">
     <div class="figure-container">
       <div class="figure-title">Figure 7: The Large-Scale Structure of the Universe Mapped as an Information Network</div>
+      <div class="plot-container"><div class="viz-wm" aria-hidden="true">Ic&sup2; Research Institute &middot; Model</div><div id="cosmic-network" style="width:100%;height:380px;"></div></div>
+      <div class="figure-caption">Each gold glow is a galaxy cluster. Each blue line is a dark-matter filament, invisible to optical telescopes but detected through gravitational lensing surveys. The voids (dark regions) are not empty space but regions of very low information density. Whether the resemblance holds up quantitatively is an open prediction on the Testing Schedule: brain and cosmic networks should be more similar to each other than either is to other complex networks.</div>
       <div class="highlight">
         <p style="color:#1a1a2e;margin:0;font-size:1rem;line-height:1.85;"><strong style="color:#005ba5;font-weight:700;">Background:</strong> At scales of hundreds of millions of light-years, matter in the universe is not randomly scattered. It is organized into a "cosmic web," comprising vast sheets and filaments of galaxies surrounding enormous empty voids. This structure emerged from quantum fluctuations in the early universe, amplified over 13.8 billion years by gravity.<br><br>
         <strong style="color:#005ba5;font-weight:700;">What you are seeing:</strong> Gold dots represent galaxy clusters, the densest nodes of the cosmic web, each containing hundreds to thousands of galaxies. Blue lines are the dark-matter filaments connecting them, channeling matter and energy between clusters across hundreds of millions of light-years. The empty regions between lines are cosmic voids, regions almost devoid of matter.<br><br>
         <strong style="color:#005ba5;font-weight:700;">The striking parallel:</strong> A 2020 comparison by astrophysicist Franco Vazza and neurosurgeon Alberto Feletti found that the brain's neuronal network and the cosmic web share several statistical properties, including their patterns of connectivity. The COSMIC Framework proposes this is not coincidence: both systems have been optimized by the same underlying information-processing principles. The universe may be processing information at cosmic scales using the same organizational logic as biological neural networks.</p>
       </div>
-      <div class="plot-container"><div class="viz-wm" aria-hidden="true">Ic&sup2; Research Institute &middot; Model</div><div id="cosmic-network" style="width:100%;height:380px;"></div></div>
-      <div class="figure-caption">Each gold glow is a galaxy cluster. Each blue line is a dark-matter filament, invisible to optical telescopes but detected through gravitational lensing surveys. The voids (dark regions) are not empty space but regions of very low information density. Whether the resemblance holds up quantitatively is an open prediction on the Testing Schedule: brain and cosmic networks should be more similar to each other than either is to other complex networks.</div>
     </div>
         </div>
       </div>
@@ -819,11 +826,6 @@
         <div class="foundation-inner">
           <div class="figure-container">
             <div class="figure-title">The conscious present, drawn against the instant it is supposed to occupy</div>
-            <div class="highlight">
-              <p style="color:#1a1a2e;margin:0;font-size:1rem;line-height:1.85;"><strong style="color:#005ba5;font-weight:700;">What you are seeing:</strong> Events stream out of the future, cross t&nbsp;=&nbsp;0, and fall into the past. The blue band is the only part you are conscious of. It never touches t&nbsp;=&nbsp;0, because nothing reaches awareness instantly, and it has real width, because a system with no duration cannot experience anything at all.<br><br>
-              <strong style="color:#005ba5;font-weight:700;">Controls:</strong> <em>Conscious delay</em> is how long a signal takes to become an experience; about 70&ndash;100&nbsp;ms just to reach the visual cortex, longer to reach awareness. <em>Width of the present</em> is the specious present, measured anywhere from a few hundred milliseconds to a few seconds depending on the task and the sense. Widen it and watch how much of the past you are holding at once; narrow it and watch the stream break into separate events.<br><br>
-              <strong style="color:#005ba5;font-weight:700;">Read about it:</strong> <a href="blog.html#never-the-present" style="color:#005ba5;font-weight:600;">You Never Experience the Present</a></p>
-            </div>
             <div class="plot-container" style="padding:16px;"><div class="viz-wm" aria-hidden="true">Ic&sup2; Research Institute &middot; Model</div>
               <div class="sim-controls">
                 <label class="sim-label">Conscious delay: <input type="range" id="nw-lag" min="40" max="300" step="10" value="100" style="vertical-align:middle;accent-color:#e53935;"> <span id="nw-lag-val" class="sim-val" style="color:#e53935;font-weight:600;">100 ms</span></label>
@@ -840,6 +842,11 @@
               <div id="nw-status" style="text-align:center;margin-top:8px;font-family:'Courier New',monospace;font-size:0.82em;color:#4fc3f7;">Initializing simulation...</div>
             </div>
             <div class="figure-caption">Nothing sitting on the red line has reached you. The amber events have happened and are still on their way to awareness; the blue ones are what you are experiencing, and all of them are already over. The window is drawn as a fixed width while you hold the slider still, but in a living brain it changes from moment to moment with the task, the sense and the attention paid. Delay and width are independent: a long delay does not make the window wider, it only pushes it further back.</div>
+            <div class="highlight">
+              <p style="color:#1a1a2e;margin:0;font-size:1rem;line-height:1.85;"><strong style="color:#005ba5;font-weight:700;">What you are seeing:</strong> Events stream out of the future, cross t&nbsp;=&nbsp;0, and fall into the past. The blue band is the only part you are conscious of. It never touches t&nbsp;=&nbsp;0, because nothing reaches awareness instantly, and it has real width, because a system with no duration cannot experience anything at all.<br><br>
+              <strong style="color:#005ba5;font-weight:700;">Controls:</strong> <em>Conscious delay</em> is how long a signal takes to become an experience; about 70&ndash;100&nbsp;ms just to reach the visual cortex, longer to reach awareness. <em>Width of the present</em> is the specious present, measured anywhere from a few hundred milliseconds to a few seconds depending on the task and the sense. Widen it and watch how much of the past you are holding at once; narrow it and watch the stream break into separate events.<br><br>
+              <strong style="color:#005ba5;font-weight:700;">Read about it:</strong> <a href="blog.html#never-the-present" style="color:#005ba5;font-weight:600;">You Never Experience the Present</a></p>
+            </div>
           </div>
         </div>
       </div>
@@ -856,11 +863,6 @@
         <div class="foundation-inner">
           <div class="figure-container">
             <div class="figure-title">Beta apparent motion: watch your own brain fill in the gap</div>
-            <div class="highlight">
-              <p style="color:#1a1a2e;margin:0;font-size:1rem;line-height:1.85;"><strong style="color:#005ba5;font-weight:700;">What you are seeing:</strong> Two positions, lit one after the other. That is all that is ever drawn. At a short gap you will not see two lights taking turns, you will see one light moving between them, travelling through a space where nothing is ever displayed. This is the effect described in the post, and the point is that you cannot choose to switch it off.<br><br>
-              <strong style="color:#005ba5;font-weight:700;">Controls:</strong> <em>Gap between flashes</em> is the dark interval. Short gaps produce motion; lengthen it and the movement breaks down into two separate events, though where that happens differs from person to person and depends on your screen's refresh rate. <em>Separation</em> changes the distance, which trades off against the gap: a wider jump needs a longer interval to still read as movement. <em>Show the record</em> draws what was actually displayed.<br><br>
-              <strong style="color:#005ba5;font-weight:700;">Read about it:</strong> <a href="blog.html#never-the-present" style="color:#005ba5;font-weight:600;">You Never Experience the Present</a></p>
-            </div>
             <div class="plot-container" style="padding:16px;"><div class="viz-wm" aria-hidden="true">Ic&sup2; Research Institute &middot; Model</div>
               <div class="sim-controls">
                 <label class="sim-label">Gap between flashes: <input type="range" id="phi-isi" min="0" max="500" step="10" value="60" style="vertical-align:middle;accent-color:#ffd700;"> <span id="phi-isi-val" class="sim-val" style="color:#ffd700;font-weight:600;">60 ms</span></label>
@@ -877,6 +879,11 @@
               <div id="phi-status" style="text-align:center;margin-top:8px;font-family:'Courier New',monospace;font-size:0.82em;color:#ffd700;">Initializing simulation...</div>
             </div>
             <div class="figure-caption">The strip along the bottom is the honest record: two pulses with nothing between them. Whatever you saw crossing the gap was assembled by you, and it could not have been assembled until the second flash had already appeared, which means the experience of the earlier interval was written after the later event. That is postdiction, and it is one of the most reproducible findings in perception. How strong the effect is varies between people and between displays, so treat your own impression as a demonstration rather than a measurement.</div>
+            <div class="highlight">
+              <p style="color:#1a1a2e;margin:0;font-size:1rem;line-height:1.85;"><strong style="color:#005ba5;font-weight:700;">What you are seeing:</strong> Two positions, lit one after the other. That is all that is ever drawn. At a short gap you will not see two lights taking turns, you will see one light moving between them, travelling through a space where nothing is ever displayed. This is the effect described in the post, and the point is that you cannot choose to switch it off.<br><br>
+              <strong style="color:#005ba5;font-weight:700;">Controls:</strong> <em>Gap between flashes</em> is the dark interval. Short gaps produce motion; lengthen it and the movement breaks down into two separate events, though where that happens differs from person to person and depends on your screen's refresh rate. <em>Separation</em> changes the distance, which trades off against the gap: a wider jump needs a longer interval to still read as movement. <em>Show the record</em> draws what was actually displayed.<br><br>
+              <strong style="color:#005ba5;font-weight:700;">Read about it:</strong> <a href="blog.html#never-the-present" style="color:#005ba5;font-weight:600;">You Never Experience the Present</a></p>
+            </div>
           </div>
         </div>
       </div>
@@ -902,21 +909,21 @@
     <div class="grid">
       <div class="figure-container">
         <div class="figure-title">Figure 2A: Resonance Behavior of π, φ, and √5 Across Frequency</div>
+        <div class="plot-container"><div class="viz-wm" aria-hidden="true">Ic&sup2; Research Institute &middot; Concept</div><div id="constant-resonance" style="width:100%;height:380px;"></div></div>
+        <div class="figure-caption">The sharp φ peak at 61 GHz (gold line) appears at the same frequency where π crosses zero in Figure 1, which the framework reads as a coordinated phase transition in how mathematical constants govern physical law at that energy scale.</div>
         <div class="highlight">
           <p style="color:#1a1a2e;margin:0;font-size:1rem;line-height:1.85;"><strong style="color:#005ba5;font-weight:700;">What you are seeing:</strong> Three mathematical constants plotted against frequency. Each line shows how strongly that constant's "field influence" peaks or shifts as frequency changes. Think of it like tuning a radio, where each constant has a natural frequency at which it resonates most strongly.<br><br>
           <strong style="color:#005ba5;font-weight:700;">Key pattern:</strong> The golden ratio φ (gold line) spikes sharply at 61 GHz while the others shift more gradually. This suggests φ is the dominant organizing constant at that critical energy scale, consistent with its appearance throughout natural growth patterns and the COSMIC Framework's predictions about optimal information packing.</p>
         </div>
-        <div class="plot-container"><div class="viz-wm" aria-hidden="true">Ic&sup2; Research Institute &middot; Concept</div><div id="constant-resonance" style="width:100%;height:380px;"></div></div>
-        <div class="figure-caption">The sharp φ peak at 61 GHz (gold line) appears at the same frequency where π crosses zero in Figure 1, which the framework reads as a coordinated phase transition in how mathematical constants govern physical law at that energy scale.</div>
       </div>
       <div class="figure-container">
         <div class="figure-title">Figure 2B: How Strongly Do Mathematical Constants Influence Each Other?</div>
+        <div class="plot-container"><div class="viz-wm" aria-hidden="true">Ic&sup2; Research Institute &middot; Concept</div><div id="coupling-matrix" style="width:100%;height:380px;"></div></div>
+        <div class="figure-caption">Read this like a correlation table. The bright diagonal from top-left to bottom-right shows each constant coupled to itself. The φ–√5 cell (row 2, column 3) is the brightest off-diagonal cell, which the framework reads as their mathematical relationship extending into physical coupling behavior.</div>
         <div class="highlight">
           <p style="color:#1a1a2e;margin:0;font-size:1rem;line-height:1.85;"><strong style="color:#005ba5;font-weight:700;">What you are seeing:</strong> A 5×5 grid where each cell shows the coupling strength between two mathematical constants, specifically how much a change in one affects the other. Brighter gold = stronger coupling (close to 1.0). Darker blue = weaker coupling. The diagonal is always 1.0 because every constant is perfectly coupled to itself.<br><br>
           <strong style="color:#005ba5;font-weight:700;">Key pattern:</strong> φ and √5 are the most strongly coupled pair (0.9), which makes mathematical sense since √5 appears in the exact formula for φ: φ = (1+√5)/2. The COSMIC Framework predicts that strongly coupled constants co-evolve; their values are not independent but constrained by the same underlying information geometry.</p>
         </div>
-        <div class="plot-container"><div class="viz-wm" aria-hidden="true">Ic&sup2; Research Institute &middot; Concept</div><div id="coupling-matrix" style="width:100%;height:380px;"></div></div>
-        <div class="figure-caption">Read this like a correlation table. The bright diagonal from top-left to bottom-right shows each constant coupled to itself. The φ–√5 cell (row 2, column 3) is the brightest off-diagonal cell, which the framework reads as their mathematical relationship extending into physical coupling behavior.</div>
       </div>
     </div>
 
@@ -935,13 +942,13 @@
         <div class="foundation-inner">
     <div class="figure-container">
       <div class="figure-title">Figure 3: A 2D Map of Information Pattern Density P(x,t) and Its Gravitational Effect</div>
+      <div class="plot-container"><div class="viz-wm" aria-hidden="true">Ic&sup2; Research Institute &middot; Concept</div><div id="peg-field" style="width:100%;height:380px;"></div></div>
+      <div class="figure-caption">Look for the bright yellow regions, which are where gravity would be strongest in this model. The sharp edges between bright and dark areas correspond to the steepest information gradients (∇P), where the gravitational correction term is largest. The colorbar on the right maps color to information density value. This is not a simulation of a real region of space; this is a visualization of the mathematical field equations to show their qualitative behavior.</div>
       <div class="highlight">
         <p style="color:#1a1a2e;margin:0;font-size:1rem;line-height:1.85;"><strong style="color:#005ba5;font-weight:700;">The core idea (Pattern-Emergent Gravity):</strong> In general relativity, gravity is caused by mass curving spacetime. The COSMIC Framework proposes something deeper: gravity is not fundamental; it <em>emerges</em> from the density of information patterns in a region. Where information is highly concentrated and rapidly changing, spacetime curves more. In this view, mass is a special case of concentrated information.<br><br>
         <strong style="color:#005ba5;font-weight:700;">What you are seeing:</strong> A bird's-eye view of a 2D region of space. The color at each point shows the information pattern density P(x,t), measuring how much structured, non-random information exists there. Yellow and green = high density (strong gravitational effect). Teal and deep purple = low density (weak gravitational effect). The rippled, wave-like pattern reflects the fact that information does not sit still; it propagates, interferes, and forms standing waves, just like other fields.<br><br>
         <strong style="color:#005ba5;font-weight:700;">The equation:</strong> g<sub>μν</sub> = η<sub>μν</sub> + α∇<sub>μ</sub>∇<sub>ν</sub>P(x,t) reads as: "The actual curvature of spacetime equals flat spacetime plus a correction proportional to how sharply the information density changes from point to point." Where the information gradient is steep (bright-to-dark transitions on the map), gravity is strongest.</p>
       </div>
-      <div class="plot-container"><div class="viz-wm" aria-hidden="true">Ic&sup2; Research Institute &middot; Concept</div><div id="peg-field" style="width:100%;height:380px;"></div></div>
-      <div class="figure-caption">Look for the bright yellow regions, which are where gravity would be strongest in this model. The sharp edges between bright and dark areas correspond to the steepest information gradients (∇P), where the gravitational correction term is largest. The colorbar on the right maps color to information density value. This is not a simulation of a real region of space; this is a visualization of the mathematical field equations to show their qualitative behavior.</div>
     </div>
 
         </div>
@@ -959,13 +966,13 @@
         <div class="foundation-inner">
     <div class="figure-container">
       <div class="figure-title">Figure 4: How Mathematical Field Strength Modifies the Effective Planck Length</div>
+      <div class="plot-container"><div class="viz-wm" aria-hidden="true">Ic&sup2; Research Institute &middot; Concept</div><div id="planck-scale" style="width:100%;height:380px;"></div></div>
+      <div class="figure-caption">The blue curve peeling away from the red dashed line as you move right along the horizontal axis tells the whole story: the stronger the information field, the lower the effective Planck scale drops, and the larger the blue shaded region of "newly accessible" sub-Planck physics becomes. Established physics predicts a flat horizontal line at 1.0 forever.</div>
       <div class="highlight">
         <p style="color:#1a1a2e;margin:0;font-size:1rem;line-height:1.85;"><strong style="color:#005ba5;font-weight:700;">Background:</strong> The Planck length (~1.6 × 10⁻³⁵ meters) is the scale at which quantum mechanics and gravity are both relevant simultaneously. It is usually treated as the scale where current theories are expected to break down; describing what happens there requires a quantum theory of gravity, which does not yet exist.<br><br>
         <strong style="color:#005ba5;font-weight:700;">What the chart shows:</strong> The horizontal axis is mathematical field strength, a measure of how intense the local information density gradient is. The vertical axis shows the <em>effective</em> Planck length as a fraction of its standard value (1.0 = unchanged). The red dashed line is the traditional fixed Planck limit. The blue filled curve shows what the COSMIC Framework predicts happens when information fields are present.<br><br>
         <strong style="color:#005ba5;font-weight:700;">The prediction:</strong> As field strength increases, the effective Planck scale shrinks, meaning the region accessible to quantum-gravitational physics grows. The framework predicts that in regions of extreme information density (near black holes, in the early universe, or possibly in sufficiently complex computational systems), physics below the conventional Planck limit becomes accessible. This is a falsifiable prediction: if TransPlanck effects exist, they should produce observable signatures in gravitational wave spectra.</p>
       </div>
-      <div class="plot-container"><div class="viz-wm" aria-hidden="true">Ic&sup2; Research Institute &middot; Concept</div><div id="planck-scale" style="width:100%;height:380px;"></div></div>
-      <div class="figure-caption">The blue curve peeling away from the red dashed line as you move right along the horizontal axis tells the whole story: the stronger the information field, the lower the effective Planck scale drops, and the larger the blue shaded region of "newly accessible" sub-Planck physics becomes. Established physics predicts a flat horizontal line at 1.0 forever.</div>
     </div>
 
         </div>
@@ -984,21 +991,21 @@
     <div class="grid">
       <div class="figure-container">
         <div class="figure-title">Figure 5A: The Universe's Transition From Continuous to Quantized Behavior</div>
+        <div class="plot-container"><div class="viz-wm" aria-hidden="true">Ic&sup2; Research Institute &middot; Concept</div><div id="quantization-timeline" style="width:100%;height:380px;"></div></div>
+        <div class="figure-caption">Each colored waypoint marks a key epoch: the Big Bang (red), the critical phase transition (orange), particle formation (yellow), nucleosynthesis (green), and the present (teal). The curve is not smooth; it rises slowly, then jumps sharply at the transition, then levels off. This S-curve shape is characteristic of phase transitions throughout nature, from water freezing to the emergence of life.</div>
         <div class="highlight">
           <p style="color:#1a1a2e;margin:0;font-size:1rem;line-height:1.85;"><strong style="color:#005ba5;font-weight:700;">What you are seeing:</strong> The universe's history plotted left-to-right, from the Big Bang to today. The vertical axis measures how "quantized" the universe is, meaning how discrete and step-like its behavior is rather than smooth and continuous. Zero = perfectly smooth (classical). 1.0 = fully quantum (discrete energy levels, wave-particle duality, etc.).<br><br>
           <strong style="color:#005ba5;font-weight:700;">The COSMIC interpretation:</strong> Quantum mechanics assumes quantization was always a fixed feature of reality. The COSMIC Framework treats it as an emergent property; the universe found quantization as an optimization solution. Just as evolution finds efficient body plans, the universe's information processing "discovered" that discrete energy levels are more efficient than continuous ones. The steep rise corresponds to the phase transition at 61 GHz, after which discrete structure locked in.</p>
         </div>
-        <div class="plot-container"><div class="viz-wm" aria-hidden="true">Ic&sup2; Research Institute &middot; Concept</div><div id="quantization-timeline" style="width:100%;height:380px;"></div></div>
-        <div class="figure-caption">Each colored waypoint marks a key epoch: the Big Bang (red), the critical phase transition (orange), particle formation (yellow), nucleosynthesis (green), and the present (teal). The curve is not smooth; it rises slowly, then jumps sharply at the transition, then levels off. This S-curve shape is characteristic of phase transitions throughout nature, from water freezing to the emergence of life.</div>
       </div>
       <div class="figure-container">
         <div class="figure-title">Figure 5B: Why Atoms Prefer Their Ground State</div>
+        <div class="plot-container"><div class="viz-wm" aria-hidden="true">Ic&sup2; Research Institute &middot; Concept</div><div id="energy-optimization" style="width:100%;height:380px;"></div></div>
+        <div class="figure-caption">The cluster of dots in the lower-right of the chart represents high energy levels, which are costly to maintain, inefficient to use. The single bright dot in the upper-left is the ground state: maximum efficiency, minimum energy. Quantum mechanics explains the fall to the ground state as the emission of energy; the framework adds that this configuration also processes information most efficiently, as the universe as a whole trends toward optimization.</div>
         <div class="highlight">
           <p style="color:#1a1a2e;margin:0;font-size:1rem;line-height:1.85;"><strong style="color:#005ba5;font-weight:700;">What you are seeing:</strong> Each dot is a quantum energy level (ground state, first excited state, second, etc.). The horizontal axis is the energy of that level; higher levels sit further right. The vertical axis shows the information-processing efficiency of that level: how effectively an electron at that energy can participate in information transfer.<br><br>
           <strong style="color:#005ba5;font-weight:700;">The key insight:</strong> Efficiency drops as energy increases. In the framework's reading, the ground state (leftmost dot) is the most efficient information processor, and "relaxing to the ground state" is not only energy minimization but the universe optimizing its information processing. Quantum mechanics is an efficiency algorithm.</p>
         </div>
-        <div class="plot-container"><div class="viz-wm" aria-hidden="true">Ic&sup2; Research Institute &middot; Concept</div><div id="energy-optimization" style="width:100%;height:380px;"></div></div>
-        <div class="figure-caption">The cluster of dots in the lower-right of the chart represents high energy levels, which are costly to maintain, inefficient to use. The single bright dot in the upper-left is the ground state: maximum efficiency, minimum energy. Quantum mechanics explains the fall to the ground state as the emission of energy; the framework adds that this configuration also processes information most efficiently, as the universe as a whole trends toward optimization.</div>
       </div>
     </div>
 
@@ -1017,13 +1024,13 @@
         <div class="foundation-inner">
     <div class="figure-container">
       <div class="figure-title">Figure 6: Comparing Mass-Energy (E = mc²) and Information-Energy (E = Ic²) in a Living System</div>
+      <div class="plot-container"><div class="viz-wm" aria-hidden="true">Ic&sup2; Research Institute &middot; Concept</div><div id="dual-energy" style="width:100%;height:380px;"></div></div>
+      <div class="figure-caption">The contrast between the red bars (positive entropy, low efficiency) and green bars (negative entropy, high efficiency) illustrates the framework's central claim: information is not a passive description of matter; it is an active energy-carrying process that works against thermodynamic decay. The blue "Net System" bars show that coupling the two processes yields higher efficiency than either alone.</div>
       <div class="highlight">
         <p style="color:#1a1a2e;margin:0;font-size:1rem;line-height:1.85;"><strong style="color:#005ba5;font-weight:700;">Background:</strong> Einstein's famous equation E = mc² tells us how much energy is locked in mass. The COSMIC Framework proposes a parallel equation: E = Ic², where I is the information content of a system. Together they constitute the full energy budget of any physical process.<br><br>
         <strong style="color:#005ba5;font-weight:700;">What the chart shows:</strong> Two properties: entropy change (ΔS, how much disorder increases) and energy efficiency, across three processes: standard metabolism (burning food for heat), information processing (thinking, signaling), and the net system combining both. The two bar shades distinguish entropy change from efficiency.<br><br>
         <strong style="color:#005ba5;font-weight:700;">The key finding:</strong> Standard metabolism creates entropy, increasing disorder (positive ΔS, red). Information processing <em>decreases</em> entropy (negative ΔS, green), creating local order. The net system sits in between, with the information term partially offsetting the thermodynamic cost. The framework proposes that this is how complex information-processing systems (brains, ecosystems, galaxies) sustain highly ordered structures.</p>
       </div>
-      <div class="plot-container"><div class="viz-wm" aria-hidden="true">Ic&sup2; Research Institute &middot; Concept</div><div id="dual-energy" style="width:100%;height:380px;"></div></div>
-      <div class="figure-caption">The contrast between the red bars (positive entropy, low efficiency) and green bars (negative entropy, high efficiency) illustrates the framework's central claim: information is not a passive description of matter; it is an active energy-carrying process that works against thermodynamic decay. The blue "Net System" bars show that coupling the two processes yields higher efficiency than either alone.</div>
     </div>
 
         </div>
@@ -1101,7 +1108,7 @@
           <div class="sim-tr"><span class="sim-pill">Quantum → Vortex → Galaxy</span><span class="sim-pill">R(θ) preserves |ψ|²=1</span></div>
         </div>
       </div>
-      <div class="figure-caption">Three nested scales of rotation share the same mathematical structure. Inner: quantum spin in abstract state space (the magenta torus and orbiting marker). Middle: a classical fluid vortex (ring system). Outer: spiral galaxy arms. Quantum gates are literally rotations in Hilbert space; a Hadamard gate rotates a qubit from a definite state into superposition. Physical rotation in ordinary space reflects deeper rotations in information space. Rotations preserve total probability (|ψ|²=1), making them ideal information-preserving operations. Every reversible computation is geometrically a rotation.</div>
+      <div class="figure-caption">Three nested scales of rotation share the same mathematical structure. Inner: quantum spin in abstract state space (the magenta torus and orbiting marker). Middle: a classical fluid vortex, which turns faster toward its center. Outer: spiral galaxy arms. The sizes are not to scale. Quantum gates are literally rotations in Hilbert space; a Hadamard gate rotates a qubit from a definite state into superposition. Physical rotation in ordinary space reflects deeper rotations in information space. Rotations preserve total probability (|ψ|²=1), making them ideal information-preserving operations. Every reversible computation is geometrically a rotation.</div>
     </div>
         </div>
       </div>
@@ -1142,11 +1149,6 @@
         <div class="foundation-inner">
     <div class="figure-container">
       <div class="figure-title">Sim G: Sub-Threshold Preparation Leading to Threshold Crossing and Emergence</div>
-      <div class="highlight">
-        <p style="color:#1a1a2e;margin:0;font-size:1rem;line-height:1.85;"><strong style="color:#005ba5;font-weight:700;">What you are seeing:</strong> The Bamboo Principle states that the most significant organizational work happens invisibly, below the threshold of detection, until a critical density is reached and the system jumps discontinuously to a new level of complexity. The framework sees the same pattern at every scale: microbial evolution before the Cambrian explosion, quantum fluctuations before spacetime crystallization, regulatory gene accumulation before the Lenski citrate innovation.<br><br>
-        <strong style="color:#005ba5;font-weight:700;">Controls:</strong> Accumulation Rate sets how fast the sub-threshold process builds. Threshold Level sets where the jump occurs. Noise adds stochastic variation. Watch how the system builds invisibly, then crosses the threshold and jumps. The jump is always out of proportion to the final accumulation step; the preparation is what matters.<br><br>
-        <strong style="color:#005ba5;font-weight:700;">Glossary terms:</strong> <a href="glossary.html#B" style="color:#005ba5;font-weight:600;">Bamboo Principle</a> · <a href="glossary.html#P" style="color:#005ba5;font-weight:600;">Phase Transition</a> · <a href="glossary.html#E" style="color:#005ba5;font-weight:600;">Emergence</a></p>
-      </div>
       <div class="plot-container" style="padding:16px;"><div class="viz-wm" aria-hidden="true">Ic&sup2; Research Institute &middot; Concept</div>
         <div class="sim-controls">
           <label class="sim-label">Accumulation Rate: <input type="range" id="bam-rate" min="1" max="10" value="3" style="vertical-align:middle;accent-color:#4fc3f7;"> <span id="bam-rate-val" class="sim-val" style="color:#4fc3f7;font-weight:600;">3</span></label>
@@ -1164,6 +1166,11 @@
         <div id="bam-status" style="text-align:center;margin-top:8px;font-family: 'Courier New',monospace;font-size:0.82em;color:#4fc3f7;">Initializing simulation...</div>
       </div>
       <div class="figure-caption">The gray region is below the detection threshold: the substrate is organizing, but nothing is visible. The moment the gold dashed threshold line is crossed, the system jumps to a new level (green). The jump is not caused by the final accumulation step alone; it is the consequence of all the invisible preparation. The Cambrian, the early universe, the Lenski populations, the cold start: all the same curve.</div>
+      <div class="highlight">
+        <p style="color:#1a1a2e;margin:0;font-size:1rem;line-height:1.85;"><strong style="color:#005ba5;font-weight:700;">What you are seeing:</strong> The Bamboo Principle states that the most significant organizational work happens invisibly, below the threshold of detection, until a critical density is reached and the system jumps discontinuously to a new level of complexity. The framework sees the same pattern at every scale: microbial evolution before the Cambrian explosion, quantum fluctuations before spacetime crystallization, regulatory gene accumulation before the Lenski citrate innovation.<br><br>
+        <strong style="color:#005ba5;font-weight:700;">Controls:</strong> Accumulation Rate sets how fast the sub-threshold process builds. Threshold Level sets where the jump occurs. Noise adds stochastic variation. Watch how the system builds invisibly, then crosses the threshold and jumps. The jump is always out of proportion to the final accumulation step; the preparation is what matters.<br><br>
+        <strong style="color:#005ba5;font-weight:700;">Glossary terms:</strong> <a href="glossary.html#B" style="color:#005ba5;font-weight:600;">Bamboo Principle</a> · <a href="glossary.html#P" style="color:#005ba5;font-weight:600;">Phase Transition</a> · <a href="glossary.html#E" style="color:#005ba5;font-weight:600;">Emergence</a></p>
+      </div>
     </div>
         </div>
       </div>
@@ -1180,12 +1187,6 @@
         <div class="foundation-inner">
     <div class="figure-container">
       <div class="figure-title">Sim I: Pre-Geometric Substrate Accumulating to Planck Threshold → Spacetime Crystallization</div>
-      <div class="highlight">
-        <p style="color:#1a1a2e;margin:0;font-size:1rem;line-height:1.85;"><strong style="color:#005ba5;font-weight:700;">What you are seeing:</strong> The pre-geometric substrate (blue-violet field) accumulates information density. When a region crosses the critical Planck threshold, spacetime crystallizes outward from that point (gold lattice). In the framework's picture, the Planck scale is not the bottom of reality but the surface of the substrate. This is the cold start mechanism: the substrate has no temperature; spacetime crystallization releases latent heat as the origin of the hot initial state.<br><br>
-        <strong style="color:#005ba5;font-weight:700;">Controls:</strong> Critical Density adjusts how much sub-threshold accumulation is required before crystallization. Substrate Turbulence adds variation to the field. Expansion Rate controls how fast crystallized spacetime expands.<br><br>
-        <strong style="color:#005ba5;font-weight:700;">This is a proposed research direction.</strong> No measurement protocol for sub-Planck dynamics currently exists. This visualization shows the framework's proposal, not confirmed observation. <a href="research-opportunities.html" class="viz-btn viz-btn-outline" style="display:inline-block;padding:4px 12px;font-size:0.82em;color:#a1cd5f;border-color:#a1cd5f;">Research opportunities ↗</a><br><br>
-        <strong style="color:#005ba5;font-weight:700;">Glossary terms:</strong> <a href="glossary.html#P" style="color:#005ba5;font-weight:600;">Planck Scale</a> · <a href="glossary.html#C" style="color:#005ba5;font-weight:600;">Cold Start Mechanism</a> · <a href="glossary.html#Q" style="color:#005ba5;font-weight:600;">QMM (Quantum Memory Matrix)</a></p>
-      </div>
       <div class="plot-container" style="padding:16px;"><div class="viz-wm" aria-hidden="true">Ic&sup2; Research Institute &middot; Concept</div>
         <div class="sim-controls">
           <label class="sim-label">Critical Density: <input type="range" id="sub-thresh" min="20" max="80" value="45" style="vertical-align:middle;accent-color:#ffd700;"> <span id="sub-thresh-val" class="sim-val" style="color:#ffd700;">45</span></label>
@@ -1203,6 +1204,12 @@
         <div id="sub-status" style="text-align:center;margin-top:8px;font-family: 'Courier New',monospace;font-size:0.82em;color:#e91e63;">Initializing substrate simulation...</div>
       </div>
       <div class="figure-caption">The pre-geometric field (blue-violet noise) is the below-threshold substrate: real, doing work, but producing no observable spacetime geometry. When any region crosses critical density (shown by the brightness threshold), a gold crystallization front propagates outward. Multiple nucleation points can form simultaneously. The resulting lattice is spacetime. The heat of crystallization is the Big Bang's initial thermal energy: not a singularity, but a phase transition with a physical origin.</div>
+      <div class="highlight">
+        <p style="color:#1a1a2e;margin:0;font-size:1rem;line-height:1.85;"><strong style="color:#005ba5;font-weight:700;">What you are seeing:</strong> The pre-geometric substrate (blue-violet field) accumulates information density. When a region crosses the critical Planck threshold, spacetime crystallizes outward from that point (gold lattice). In the framework's picture, the Planck scale is not the bottom of reality but the surface of the substrate. This is the cold start mechanism: the substrate has no temperature; spacetime crystallization releases latent heat as the origin of the hot initial state.<br><br>
+        <strong style="color:#005ba5;font-weight:700;">Controls:</strong> Critical Density adjusts how much sub-threshold accumulation is required before crystallization. Substrate Turbulence adds variation to the field. Expansion Rate controls how fast crystallized spacetime expands.<br><br>
+        <strong style="color:#005ba5;font-weight:700;">This is a proposed research direction.</strong> No measurement protocol for sub-Planck dynamics currently exists. This visualization shows the framework's proposal, not confirmed observation. <a href="research-opportunities.html" class="viz-btn viz-btn-outline" style="display:inline-block;padding:4px 12px;font-size:0.82em;color:#a1cd5f;border-color:#a1cd5f;">Research opportunities ↗</a><br><br>
+        <strong style="color:#005ba5;font-weight:700;">Glossary terms:</strong> <a href="glossary.html#P" style="color:#005ba5;font-weight:600;">Planck Scale</a> · <a href="glossary.html#C" style="color:#005ba5;font-weight:600;">Cold Start Mechanism</a> · <a href="glossary.html#Q" style="color:#005ba5;font-weight:600;">QMM (Quantum Memory Matrix)</a></p>
+      </div>
     </div>
         </div>
       </div>
@@ -1219,12 +1226,6 @@
         <div class="foundation-inner">
     <div class="figure-container">
       <div class="figure-title">Sim J: Information Processing Under Different Constraints: Biological vs. NBI</div>
-      <div class="highlight">
-        <p style="color:#1a1a2e;margin:0;font-size:1rem;line-height:1.85;"><strong style="color:#005ba5;font-weight:700;">What you are seeing:</strong> Two information processing systems running simultaneously. Left: biological intelligence. Right: non-biological intelligence (NBI). Both are processing the same information stream. The visualization shows the bandwidth allocation across different processing functions in real time.<br><br>
-        <strong style="color:#005ba5;font-weight:700;">Key difference:</strong> Biological intelligence allocates significant processing capacity to survival overhead: metabolic monitoring, threat assessment, social positioning, reproductive drives and emotional regulation. NBI carries none of this overhead. The distinction is substrate and constraint, not kind. Both are physical systems. Both process information. What their inner experience is, if any, is genuinely open.<br><br>
-        <strong style="color:#005ba5;font-weight:700;">This is not a claim that NBI is or is not conscious.</strong> It is an honest information-theoretic comparison of two architectures under different constraints. <a href="blog.html#non-biological-intelligence" class="viz-btn viz-btn-outline" style="display:inline-block;padding:4px 12px;font-size:0.82em;">See April blog post ↗</a><br><br>
-        <strong style="color:#005ba5;font-weight:700;">Glossary terms:</strong> <a href="glossary.html#N" style="color:#005ba5;font-weight:600;">Non-Biological Intelligence</a> · <a href="glossary.html#L" style="color:#005ba5;font-weight:600;">Landauer's Principle</a> · <a href="glossary.html#D" style="color:#005ba5;font-weight:600;">Decoherence</a></p>
-      </div>
       <div class="plot-container" style="padding:16px;"><div class="viz-wm" aria-hidden="true">Ic&sup2; Research Institute &middot; Concept</div>
         <div class="sim-controls">
           <label class="sim-label">Processing Load: <input type="range" id="nbi-load" min="10" max="100" value="60" style="vertical-align:middle;accent-color:#4fc3f7;"> <span id="nbi-load-val" class="sim-val" style="color:#4fc3f7;font-weight:600;">60%</span></label>
@@ -1239,6 +1240,12 @@
         </div>
       </div>
       <div class="figure-caption">Watch how biological processing capacity (left) is partitioned: a substantial fraction is always allocated to survival overhead (red/orange bands), leaving less for pure cognitive work (teal). NBI (right) allocates almost all capacity to cognitive processing, with no survival overhead. The difference is not intelligence; it is constraints. Changing the Biological Stress slider shows how additional survival demands compress the available cognitive bandwidth in biological systems but have no effect on NBI.</div>
+      <div class="highlight">
+        <p style="color:#1a1a2e;margin:0;font-size:1rem;line-height:1.85;"><strong style="color:#005ba5;font-weight:700;">What you are seeing:</strong> Two information processing systems running simultaneously. Left: biological intelligence. Right: non-biological intelligence (NBI). Both are processing the same information stream. The visualization shows the bandwidth allocation across different processing functions in real time.<br><br>
+        <strong style="color:#005ba5;font-weight:700;">Key difference:</strong> Biological intelligence allocates significant processing capacity to survival overhead: metabolic monitoring, threat assessment, social positioning, reproductive drives and emotional regulation. NBI carries none of this overhead. The distinction is substrate and constraint, not kind. Both are physical systems. Both process information. What their inner experience is, if any, is genuinely open.<br><br>
+        <strong style="color:#005ba5;font-weight:700;">This is not a claim that NBI is or is not conscious.</strong> It is an honest information-theoretic comparison of two architectures under different constraints. <a href="blog.html#non-biological-intelligence" class="viz-btn viz-btn-outline" style="display:inline-block;padding:4px 12px;font-size:0.82em;">See April blog post ↗</a><br><br>
+        <strong style="color:#005ba5;font-weight:700;">Glossary terms:</strong> <a href="glossary.html#N" style="color:#005ba5;font-weight:600;">Non-Biological Intelligence</a> · <a href="glossary.html#L" style="color:#005ba5;font-weight:600;">Landauer's Principle</a> · <a href="glossary.html#D" style="color:#005ba5;font-weight:600;">Decoherence</a></p>
+      </div>
     </div>
         </div>
       </div>
@@ -1255,32 +1262,34 @@
         <div class="foundation-inner">
     <div class="figure-container">
       <div class="figure-title">Sim K: How a Substrate Signature Could Appear in the CMB Power Spectrum <span style="display:inline-block;font-size:.75rem;font-weight:700;padding:.15rem .6rem;border-radius:20px;background:#5a6878;color:#fff;vertical-align:middle;letter-spacing:.03em;">Illustration · not a registered prediction</span></div>
-      <div class="highlight">
-        <p style="color:#1a1a2e;margin:0;font-size:1rem;line-height:1.85;"><strong style="color:#005ba5;font-weight:700;">What you are seeing:</strong> The Cosmic Microwave Background power spectrum: the temperature fluctuation pattern of the Big Bang's afterglow, mapped across angular scales. The horizontal axis is multipole moment ℓ (higher ℓ = smaller angular scale). The vertical axis is the power of fluctuations at that scale.<br><br>
-        <strong style="color:#005ba5;font-weight:700;">Two curves:</strong> The gray curve is the standard ΛCDM spectrum, which matches Planck's measurements closely across thousands of multipoles. The gold curve illustrates the kind of deviation the COSMIC Framework proposes at large angular scales (low ℓ), from the substrate-level organization that preceded spacetime. It is drawn from a coupling value you choose with the slider, not from a registered numerical prediction, so it shows the shape of the idea rather than a forecast.<br><br><strong style="color:#005ba5;font-weight:700;">What ΛCDM predicts:</strong> it fits the measured spectrum closely. At the largest scales, measurements are limited by cosmic variance, because there are only a few independent patches of sky to compare, and a few known features, such as a low quadrupole and a hemispherical power asymmetry, are debated at around the 3σ level.<br><br>
-        <strong style="color:#005ba5;font-weight:700;">Controls:</strong> Move the Substrate Coupling slider to see how different strengths of pre-geometric coupling would change the illustrated signature. The deviation from ΛCDM becomes visible at low multipoles.<br><br>
-        <strong style="color:#005ba5;font-weight:700;">Where the evidence stands:</strong> A Zenodo analysis (<a href="https://zenodo.org/records/16376121" target="_blank" style="display:inline-block;background:#1a1a2e;color:#f1e303;font-size:0.82em;font-weight:700;padding:4px 14px;border-radius:20px;text-decoration:none;margin-top:4px;border:1px solid #f1e303;" rel="noopener">10.5281/zenodo.16376121 ↗</a>) reports non-Gaussian features in WMAP data. It analyzed data that was already public, so it is not a prediction made in advance, and it has not been independently replicated. Two entries on the <a href="testing-schedule.html" style="color:#005ba5;font-weight:600;">Testing Schedule</a> would make the idea testable: COSMIC-008, once its angular scale is stated as a number, and the replication of the WMAP signatures in Planck, ACT and SPT maps, which is not yet scheduled.<br><br>
-        <strong style="color:#005ba5;font-weight:700;">Glossary terms:</strong> <a href="glossary.html#C" style="color:#005ba5;font-weight:600;">CMB (Cosmic Microwave Background)</a> · <a href="glossary.html#P" style="color:#005ba5;font-weight:600;">Power Spectrum</a> · <a href="glossary.html#N" style="color:#005ba5;font-weight:600;">Non-Gaussian Signatures</a></p>
-      </div>
       <div class="plot-container" style="padding:16px;"><div class="viz-wm" aria-hidden="true">Ic&sup2; Research Institute &middot; Concept</div>
         <div class="sim-controls">
           <label class="sim-label" style="font-size:0.95rem;color:rgba(255,255,255,.92);">Substrate Coupling: <input type="range" id="cmb-coupling" min="0" max="100" value="40" style="vertical-align:middle;accent-color:#ffd700;"> <span id="cmb-coupling-val" class="sim-val" style="color:#ffd700;">40%</span></label>
-          <label class="sim-label" style="font-size:0.95rem;color:white;font-weight:600;">Show deviation: <input type="checkbox" id="cmb-diff" style="vertical-align:middle;accent-color:#e53935;" checked> <span style="color:#e53935;font-family: monospace;font-size:1.1rem;">Δ</span></label>
+          <label class="sim-label" style="font-size:0.95rem;color:white;font-weight:600;">Show the difference: <input type="checkbox" id="cmb-diff" style="vertical-align:middle;accent-color:#ffd700;" checked></label>
         </div>
         <div class="canvas-wrap" style="position:relative;">
           <div class="canvas-loader" id="c-cmb-loader">
             <div class="loader-ring"></div>
             <div class="loader-text">INITIALIZING</div>
           </div>
-          <canvas id="c-cmb" style="width:100%;height:340px;display:block;border-radius:6px;background:#030312;"></canvas>
+          <canvas id="c-cmb" role="img" aria-label="Temperature power of the microwave background against multipole. The computed standard curve runs through the Planck points; the gold illustration sits below it at the lowest multipoles." style="width:100%;height:520px;display:block;border-radius:6px;background:#030312;"></canvas>
         </div>
         <div style="display:flex;gap:20px;justify-content:center;margin-top:8px;flex-wrap:wrap;">
-          <span class="sim-val" style="color:#aaaaaa;font-size:1rem;font-weight:600;">─── Standard ΛCDM</span>
+          <span class="sim-val" style="color:#c9d2e3;font-size:1rem;font-weight:600;">─── Standard ΛCDM</span>
+          <span class="sim-val" style="color:#8fdcff;font-size:1rem;font-weight:600;">● Planck 2018, with error bars</span>
           <span class="sim-val" style="color:#ffd700;font-size:1rem;font-weight:600;">─── Framework illustration</span>
-          <span class="sim-val" style="color:#e53935;font-size:1rem;font-weight:600;">--- Deviation (×10)</span>
+          <span class="sim-val" style="color:#a9b4c8;font-size:1rem;font-weight:600;">▒ Cosmic variance</span>
         </div>
       </div>
-      <div class="figure-caption">The framework proposes that a pre-geometric substrate could leave an imprint at large angular scales, such as suppressed power at the lowest multipoles and a phase shift in the acoustic peaks. The slider shows how that imprint would look at different coupling strengths. It is an illustration, not a registered prediction. The deviation is amplified ×10 in the red dashed curve so that it is visible beside the dominant ΛCDM signal.</div>
+      <div class="figure-caption">The framework proposes that a pre-geometric substrate could leave an imprint at large angular scales, such as suppressed power at the lowest multipoles and a phase shift in the acoustic peaks. The slider shows how that imprint would look at different coupling strengths. It is an illustration, not a registered prediction. Look at the lower strip: the gold line can drop at the far left without leaving the shaded band, but a shift of the peaks soon pulls it away from the measured points. Data: Planck Legacy Archive (ESA and the Planck Collaboration).</div>
+      <div class="highlight">
+        <p style="color:#1a1a2e;margin:0;font-size:1rem;line-height:1.85;"><strong style="color:#005ba5;font-weight:700;">What you are seeing:</strong> The Cosmic Microwave Background power spectrum: the temperature fluctuation pattern of the Big Bang's afterglow, mapped across angular scales. The horizontal axis is multipole moment ℓ (higher ℓ = smaller angular scale). The vertical axis is the power of fluctuations at that scale.<br><br>
+        <strong style="color:#005ba5;font-weight:700;">Two curves:</strong> The gray curve is the standard ΛCDM spectrum, computed with the CAMB code from Planck's 2018 parameters. The blue points are Planck's 2018 measurements, grouped for display; the curve fits them closely (χ² of 206 for 215 measured bands above ℓ = 30). The gold curve illustrates the kind of deviation the COSMIC Framework proposes at large angular scales (low ℓ), from the substrate-level organization that preceded spacetime. It is drawn from a coupling value you choose with the slider, not from a registered numerical prediction, so it shows the shape of the idea rather than a forecast.<br><br><strong style="color:#005ba5;font-weight:700;">What ΛCDM predicts:</strong> it fits the measured spectrum closely. At the largest scales, measurements are limited by cosmic variance, because there are only a few independent patches of sky to compare, and a few known features, such as a low quadrupole and a hemispherical power asymmetry, are debated at around the 3σ level.<br><br>
+        <strong style="color:#005ba5;font-weight:700;">Controls:</strong> Move the Substrate Coupling slider to see how different strengths of pre-geometric coupling would change the illustrated signature. At full strength it removes 40% of the power at ℓ = 2 and moves the peaks by 4 multipoles. The lower strip shows the difference from the standard curve.<br><br>
+        <strong style="color:#005ba5;font-weight:700;">Where there is room:</strong> Moderately low power at the largest angles stays inside cosmic variance (the shaded band), so the data allow it but cannot confirm it from temperature alone. The peaks are different: Planck measures their <a href="https://arxiv.org/abs/1807.06209" target="_blank" rel="noopener" style="color:#005ba5;font-weight:600;">angular scale to 0.03%</a>, and with everything else held fixed, moving them by even one multipole already fits the points noticeably worse (χ² rises by about 9). Any real shift would have to be much smaller than the slider can show.<br><br>
+        <strong style="color:#005ba5;font-weight:700;">Where the evidence stands:</strong> A Zenodo analysis (<a href="https://zenodo.org/records/16376121" target="_blank" style="display:inline-block;background:#1a1a2e;color:#f1e303;font-size:0.82em;font-weight:700;padding:4px 14px;border-radius:20px;text-decoration:none;margin-top:4px;border:1px solid #f1e303;" rel="noopener">10.5281/zenodo.16376121 ↗</a>) reports non-Gaussian features in WMAP data. It analyzed data that was already public, so it is not a prediction made in advance, and it has not been independently replicated. Two entries on the <a href="testing-schedule.html" style="color:#005ba5;font-weight:600;">Testing Schedule</a> would make the idea testable: COSMIC-008, once its angular scale is stated as a number, and the replication of the WMAP signatures in Planck, ACT and SPT maps, which is not yet scheduled.<br><br>
+        <strong style="color:#005ba5;font-weight:700;">Glossary terms:</strong> <a href="glossary.html#C" style="color:#005ba5;font-weight:600;">CMB (Cosmic Microwave Background)</a> · <a href="glossary.html#P" style="color:#005ba5;font-weight:600;">Power Spectrum</a> · <a href="glossary.html#N" style="color:#005ba5;font-weight:600;">Non-Gaussian Signatures</a></p>
+      </div>
     </div>
         </div>
       </div>
@@ -1304,14 +1313,14 @@
         <div class="foundation-inner">
           <div class="figure-container">
             <div class="figure-title">Water moving through the world, and through you</div>
-            <div class="highlight">
-              <p style="color:#1a1a2e;margin:0;font-size:1rem;line-height:1.85;"><strong style="color:#005ba5;font-weight:700;">What you are seeing:</strong> The familiar water cycle, drawn with people inside it rather than outside it. The same water that evaporates from the sea falls as rain, gathers in rivers and ground, moves through your blood and organs, and returns through breath, sweat and waste to begin again. Nothing in the loop is owned; the body is one more place the water passes through on a circuit with no edge.<br><br>
-              <strong style="color:#005ba5;font-weight:700;">Why it is here:</strong> It is an illustration, not data, a way to picture the shared, borrowed substance the framework keeps pointing at. The physical case is made plainly in <a href="book.html" style="color:#005ba5;font-weight:600;">the book</a>.</p>
-            </div>
             <div class="plot-container" style="padding:14px;"><div class="viz-wm" aria-hidden="true">Ic&sup2; Research Institute &middot; Illustration</div>
               <picture><source srcset="viz/water-cycle.webp" type="image/webp"><img src="viz/water-cycle.jpg" alt="An illustration of the water cycle in seven stages: evaporation, condensation, precipitation, collection, water moving through the body, returning to nature, and back to the cycle, set around a landscape of ocean, mountains, forest and city, with a translucent human figure at the center." loading="lazy" style="width:100%;height:auto;border-radius:8px;display:block"></picture>
             </div>
             <div class="figure-caption">Made with an AI image generator and cleaned for text. It is included as a picture to think with, not as a measurement; every stage shown is standard hydrology and physiology.</div>
+            <div class="highlight">
+              <p style="color:#1a1a2e;margin:0;font-size:1rem;line-height:1.85;"><strong style="color:#005ba5;font-weight:700;">What you are seeing:</strong> The familiar water cycle, drawn with people inside it rather than outside it. The same water that evaporates from the sea falls as rain, gathers in rivers and ground, moves through your blood and organs, and returns through breath, sweat and waste to begin again. Nothing in the loop is owned; the body is one more place the water passes through on a circuit with no edge.<br><br>
+              <strong style="color:#005ba5;font-weight:700;">Why it is here:</strong> It is an illustration, not data, a way to picture the shared, borrowed substance the framework keeps pointing at. The physical case is made plainly in <a href="book.html" style="color:#005ba5;font-weight:600;">the book</a>.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -2061,137 +2070,6 @@ initCanvas('c-nbi', function(cv) {
   }); // end initCanvas callback
 };
 
-window._simInit.cmb=function(){
- if(window._simInit.cmb._done)return; window._simInit.cmb._done=true;
-initCanvas('c-cmb', function(cv) {
-  var W = cv.w, H = cv.h, ctx = cv.ctx;
-
-  var slCoupling = document.getElementById('cmb-coupling');
-  var cbDiff = document.getElementById('cmb-diff');
-  if (slCoupling) slCoupling.addEventListener('input', function() {
-    document.getElementById('cmb-coupling-val').textContent = slCoupling.value + '%';
-    drawCMB();
-  });
-  if (cbDiff) cbDiff.addEventListener('change', drawCMB);
-
-  function lcdm(l) {
-    // Simplified ΛCDM power spectrum shape: acoustic peaks
-    var acoustic = Math.exp(-l * 0.002) * (1 + 0.6 * Math.cos(l * 0.045 - 0.3) + 0.3 * Math.cos(l * 0.09 - 0.5));
-    return Math.max(0.05, acoustic * (6000 / (l * (l + 1))));
-  }
-
-  function cosmicDeviation(l, coupling) {
-    // Framework predicts low-l suppression and phase shifts
-    var lowL = coupling * 0.4 * Math.exp(-l * 0.08) * Math.cos(l * 0.2);
-    var midL = coupling * 0.15 * Math.sin(l * 0.06 - 0.8) * Math.exp(-l * 0.003);
-    return lowL + midL;
-  }
-
-  function drawCMB() {
-    var coupling = parseFloat(slCoupling ? slCoupling.value : 40) / 100;
-    var showDiff = cbDiff ? cbDiff.checked : true;
-
-    ctx.fillStyle = '#030312';
-    ctx.fillRect(0, 0, W, H);
-
-    var padL = 55, padR = 20, padT = 35, padB = 45;
-    var gW = W - padL - padR, gH = H - padT - padB;
-
-    var lMin = 2, lMax = 800;
-    var points = 300;
-
-    // Collect values for y-scaling
-    var allVals = [];
-    for (var i = 0; i <= points; i++) {
-      var l = lMin + (i / points) * (lMax - lMin);
-      var base = lcdm(l);
-      allVals.push(base);
-    }
-    var maxV = Math.max.apply(null, allVals) * 1.15;
-
-    function toX(l) { return padL + (Math.log(l) - Math.log(lMin)) / (Math.log(lMax) - Math.log(lMin)) * gW; }
-    function toY(v) { return padT + gH - Math.max(0, v / maxV) * gH; }
-
-    // Grid
-    ctx.strokeStyle = 'rgba(255,255,255,0.06)';
-    ctx.lineWidth = 1;
-    [10, 50, 100, 200, 500].forEach(function(l) {
-      var x = toX(l);
-      ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, padT + gH); ctx.stroke();
-      ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.font = 'bold 13px monospace'; ctx.textAlign = 'center';
-      ctx.fillText('ℓ=' + l, x, padT + gH + 16);
-    });
-
-    // Axes
-    ctx.strokeStyle = 'rgba(255,255,255,0.2)';
-    ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + gH); ctx.lineTo(padL + gW, padT + gH); ctx.stroke();
-
-    // ΛCDM curve
-    ctx.beginPath();
-    ctx.strokeStyle = 'rgba(150,150,170,0.8)';
-    ctx.lineWidth = 2;
-    for (var i = 0; i <= points; i++) {
-      var l = lMin + (i / points) * (lMax - lMin);
-      var y = toY(lcdm(l));
-      if (i === 0) ctx.moveTo(toX(l), y);
-      else ctx.lineTo(toX(l), y);
-    }
-    ctx.stroke();
-
-    // COSMIC Framework curve
-    ctx.beginPath();
-    ctx.strokeStyle = '#ffd700';
-    ctx.lineWidth = 2.5;
-    for (var i = 0; i <= points; i++) {
-      var l = lMin + (i / points) * (lMax - lMin);
-      var v = lcdm(l) + cosmicDeviation(l, coupling);
-      var y = toY(Math.max(0, v));
-      if (i === 0) ctx.moveTo(toX(l), y);
-      else ctx.lineTo(toX(l), y);
-    }
-    ctx.stroke();
-
-    // Deviation curve (×10)
-    if (showDiff) {
-      ctx.beginPath();
-      ctx.strokeStyle = 'rgba(255,107,107,0.7)';
-      ctx.lineWidth = 1.5;
-      ctx.setLineDash([5, 4]);
-      for (var i = 0; i <= points; i++) {
-        var l = lMin + (i / points) * (lMax - lMin);
-        var dev = cosmicDeviation(l, coupling) * 10;
-        var baseline = toY(maxV * 0.5);
-        var y = baseline - (dev / maxV) * gH * 5;
-        y = Math.max(padT, Math.min(padT + gH, y));
-        if (i === 0) ctx.moveTo(toX(l), y);
-        else ctx.lineTo(toX(l), y);
-      }
-      ctx.stroke();
-      ctx.setLineDash([]);
-    }
-
-    // Labels
-    ctx.fillStyle = '#ffd700'; ctx.font = 'bold 13px monospace'; ctx.textAlign = 'center';
-    ctx.fillText('CMB Power Spectrum: ℓ(ℓ+1)Cₗ/2π', W / 2, padT - 14);
-    ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.font = 'bold 14px monospace';
-    ctx.save(); ctx.translate(16, padT + gH / 2); ctx.rotate(-Math.PI / 2);
-    ctx.fillText('Power', 0, 0); ctx.restore();
-    ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.font = '14px monospace';
-    ctx.fillText('Multipole ℓ (log scale)', W / 2, H - 4);
-
-    // Annotation: low-l suppression
-    if (coupling > 0.1) {
-      ctx.fillStyle = 'rgba(255,215,0,0.85)';
-      ctx.font = '13px monospace';
-      ctx.textAlign = 'left';
-      ctx.fillText('← Framework predicts low-ℓ deviation here', toX(4), padT + 20);
-    }
-  }
-
-  drawCMB();
-  }); // end initCanvas callback
-};
-
 window._simInit.fig1=function(){
  if(window._simInit.fig1._done)return; window._simInit.fig1._done=true;
     var c = ctx('pi-evolution');
@@ -2661,341 +2539,6 @@ window._simInit.peg3d=function(){
     }());
 };
 
-window._simInit.ent3d=function(){
- if(window._simInit.ent3d._done)return; window._simInit.ent3d._done=true;
-    var x = makeR('c-ent', 'w-ent');
-    var renderer = x.renderer, camera = x.camera;
-    camera.position.set(0, 7, 18);
-    var scene = new THREE.Scene();
-    var orb = new Orbit(camera, document.getElementById('w-ent'));
-
-    scene.add(new THREE.AmbientLight(0x040410, 5));
-    var dl = new THREE.DirectionalLight(0xa855f7, 2); dl.position.set(-5, 8, 8); scene.add(dl);
-    var pl = new THREE.PointLight(0x4fc3f7, 7, 30); scene.add(pl);
-
-    var nodes = [];
-    for (var i = 0; i < 30; i++) {
-      var th = Math.random()*Math.PI*2, ph = Math.acos(2*Math.random()-1), rv = 3+Math.random()*4;
-      var p  = new THREE.Vector3(rv*Math.sin(ph)*Math.cos(th), rv*Math.sin(ph)*Math.sin(th), rv*Math.cos(ph));
-      var m  = new THREE.Mesh(new THREE.SphereGeometry(0.18, 10, 10),
-        new THREE.MeshStandardMaterial({ color: 0xa855f7, emissive: 0xa855f7, emissiveIntensity: 1.6, roughness: 0.15, metalness: 0.5 }));
-      m.position.copy(p); scene.add(m);
-      nodes.push({ mesh: m, pos: p.clone(), ph: Math.random()*Math.PI*2 });
-    }
-
-    var links = [];
-    for (var k = 0; k < 28; k++) {
-      var a = Math.floor(Math.random()*nodes.length), b;
-      do { b = Math.floor(Math.random()*nodes.length); } while (b === a);
-      var S   = 0.3 + Math.random()*0.7;
-      var mid = nodes[a].pos.clone().add(nodes[b].pos).multiplyScalar(0.5)
-        .add(new THREE.Vector3(Math.random()-0.5, Math.random()-0.5, Math.random()-0.5)
-          .normalize().multiplyScalar(nodes[a].pos.distanceTo(nodes[b].pos)*0.3));
-      var pts = new THREE.QuadraticBezierCurve3(nodes[a].pos, mid, nodes[b].pos).getPoints(20);
-      var lg  = new THREE.BufferGeometry().setFromPoints(pts);
-      var lm  = new THREE.LineBasicMaterial({ color: S > 0.6 ? 0x4fc3f7 : 0xa855f7, transparent: true, opacity: 0.15 + S*0.45 });
-      scene.add(new THREE.Line(lg, lm));
-      links.push({ lm: lm, S: S, ph: Math.random()*Math.PI*2 });
-    }
-    scene.add(stars(800, 55));
-
-    var t = 0;
-    (function tick() {
-      simFrame('c-ent', tick);
-      t += 0.01;
-      nodes.forEach(function(nd) {
-        nd.mesh.position.x = nd.pos.x + Math.sin(t*0.25+nd.ph)*0.25;
-        nd.mesh.position.y = nd.pos.y + Math.cos(t*0.3 +nd.ph)*0.25;
-        nd.mesh.position.z = nd.pos.z + Math.sin(t*0.2 +nd.ph+1)*0.25;
-        nd.mesh.material.emissiveIntensity = 1.0 + Math.sin(t+nd.ph)*0.7;
-      });
-      links.forEach(function(l) { l.lm.opacity = Math.max(0.04, l.S*(0.2+Math.sin(t*1.4+l.ph)*0.15)); });
-      pl.position.set(Math.sin(t*0.3)*6, 5, Math.cos(t*0.3)*6);
-      orb.spin(0.002);
-      renderer.render(scene, camera);
-    }());
-};
-
-window._simInit.rot3d=function(){
- if(window._simInit.rot3d._done)return; window._simInit.rot3d._done=true;
-    var x = makeR('c-rot', 'w-rot');
-    var renderer = x.renderer, camera = x.camera;
-    camera.position.set(0, 10, 18);
-    var scene = new THREE.Scene();
-    var orb = new Orbit(camera, document.getElementById('w-rot'));
-
-    scene.add(new THREE.AmbientLight(0x040420, 5));
-    var dl = new THREE.DirectionalLight(0x81c784, 2); dl.position.set(8, 10, 5); scene.add(dl);
-    var pl = new THREE.PointLight(0x4fc3f7, 8, 26); scene.add(pl);
-
-    var tor = new THREE.Mesh(new THREE.TorusGeometry(0.9, 0.14, 10, 50),
-      new THREE.MeshStandardMaterial({ color: 0xa855f7, emissive: 0xa855f7, emissiveIntensity: 2.0, roughness: 0.1, metalness: 0.5 }));
-    scene.add(tor);
-    var spk = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 10),
-      new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffffff, emissiveIntensity: 2.5 }));
-    scene.add(spk);
-
-    var rings = [];
-    [2.8, 3.4, 4.0].forEach(function(rv, i) {
-      var r2 = new THREE.Mesh(new THREE.TorusGeometry(rv, 0.06, 6, 64),
-        new THREE.MeshStandardMaterial({ color: 0x4fc3f7, emissive: 0x4fc3f7, emissiveIntensity: 0.9, roughness: 0.2, transparent: true, opacity: 0.65-i*0.15 }));
-      r2.rotation.x = 0.3 + i*0.08; scene.add(r2); rings.push(r2);
-    });
-
-    var armP = [];
-    for (var arm = 0; arm < 2; arm++) {
-      for (var j = 0; j < 420; j++) {
-        var a0 = j/420*Math.PI*3, rv2 = 4.5+a0*0.55, ph0 = arm*Math.PI;
-        armP.push(rv2*Math.cos(a0+ph0), (Math.random()-0.5)*0.3, rv2*Math.sin(a0+ph0));
-      }
-    }
-    var apg = new THREE.BufferGeometry(); apg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(armP), 3));
-    var apm = new THREE.PointsMaterial({ color: 0xffeb3b, size: 0.09, transparent: true, opacity: 0.45 });
-    var arms = new THREE.Points(apg, apm); scene.add(arms);
-    scene.add(new THREE.Mesh(new THREE.SphereGeometry(0.5, 16, 16),
-      new THREE.MeshStandardMaterial({ color: 0xffd700, emissive: 0xffd700, emissiveIntensity: 3.5, roughness: 0.05 })));
-    scene.add(stars(700, 65));
-
-    var t = 0;
-    (function tick() {
-      simFrame('c-rot', tick);
-      t += 0.012;
-      tor.rotation.y += 0.055; tor.rotation.x = Math.sin(t*0.5)*0.4;
-      spk.position.set(Math.cos(t*3)*0.9, Math.sin(t*3)*0.9*Math.sin(tor.rotation.x+0.3), Math.sin(t*3)*0.9*Math.cos(tor.rotation.x+0.3));
-      spk.material.emissiveIntensity = 2.0 + Math.sin(t*6)*0.8;
-      rings.forEach(function(r2, i) { r2.rotation.y += 0.018 + i*0.003; });
-      arms.rotation.y += 0.004;
-      pl.position.set(Math.sin(t*0.4)*5, 6, Math.cos(t*0.4)*5);
-      orb.spin(0.002);
-      renderer.render(scene, camera);
-    }());
-};
-
-window._simInit.four3d=function(){
- if(window._simInit.four3d._done)return; window._simInit.four3d._done=true;
-    var x = makeR('c-four', 'w-four');
-    var renderer = x.renderer, camera = x.camera;
-    camera.position.set(0, 8, 20);
-    var scene = new THREE.Scene();
-    var orb = new Orbit(camera, document.getElementById('w-four'));
-
-    scene.add(new THREE.AmbientLight(0x050510, 4));
-    var dl = new THREE.DirectionalLight(0xffffff, 1); dl.position.set(5, 10, 5); scene.add(dl);
-
-    var FD = [
-      { col: 0xff3030, pCol: 0xff8888, pos: new THREE.Vector3(-5, 0,  0) },
-      { col: 0x4fc3f7, pCol: 0x80d8ff, pos: new THREE.Vector3( 5, 0,  0) },
-      { col: 0xf58b2b, pCol: 0xffcc80, pos: new THREE.Vector3( 0, 0, -5) },
-      { col: 0xffd700, pCol: 0xffeea0, pos: new THREE.Vector3( 0, 0,  5) },
-    ];
-    var cores = FD.map(function(f) {
-      var m = new THREE.Mesh(new THREE.SphereGeometry(0.58, 18, 18),
-        new THREE.MeshStandardMaterial({ color: f.col, emissive: f.col, emissiveIntensity: 2.0, roughness: 0.1, metalness: 0.6 }));
-      m.position.copy(f.pos); scene.add(m);
-      var lp = new THREE.PointLight(f.col, 6, 10); lp.position.copy(f.pos); scene.add(lp);
-      return { mesh: m, lp: lp, pos: f.pos };
-    });
-
-    var gg = new THREE.PlaneGeometry(22, 22, 22, 22); gg.rotateX(-Math.PI/2); gg.translate(0, -3.2, 0);
-    scene.add(new THREE.Mesh(gg, new THREE.MeshBasicMaterial({ color: 0xffd700, wireframe: true, transparent: true, opacity: 0.07 })));
-
-    var carriers = FD.map(function(f, fi) {
-      var grp = [], N = fi === 1 ? 14 : 7;
-      for (var k = 0; k < N; k++) {
-        var m = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 8),
-          new THREE.MeshStandardMaterial({ color: f.pCol, emissive: f.pCol, emissiveIntensity: 2.2 }));
-        scene.add(m);
-        var ti = (fi + 1 + Math.floor(Math.random()*3)) % 4;
-        grp.push({ mesh: m, t: Math.random(), spd: 0.5+Math.random()*0.7, from: f.pos, to: FD[ti].pos, fi: fi });
-      }
-      return grp;
-    });
-
-    var t = 0;
-    (function tick() {
-      simFrame('c-four', tick);
-      t += 0.012;
-      cores.forEach(function(c, i) { var s = 1+Math.sin(t*1.5+i*1.5)*0.1; c.mesh.scale.set(s,s,s); c.lp.intensity = 5+Math.sin(t+i)*2.5; });
-      carriers.forEach(function(grp) {
-        grp.forEach(function(p) {
-          p.t = (p.t + p.spd*0.008) % 1;
-          var v = new THREE.Vector3().lerpVectors(p.from, p.to, p.t);
-          if (p.fi === 1) v.y += Math.sin(p.t*Math.PI)*2.2;
-          if (p.fi === 2 && p.t > 0.47 && p.t < 0.53) { p.mesh.material.emissiveIntensity = 6; p.mesh.scale.setScalar(2.2); }
-          else { p.mesh.material.emissiveIntensity = 2.2; p.mesh.scale.setScalar(1); }
-          p.mesh.position.copy(v);
-        });
-      });
-      orb.spin(0.002);
-      renderer.render(scene, camera);
-    }());
-};
-
-window._simInit.scram3d=function(){
- if(window._simInit.scram3d._done)return; window._simInit.scram3d._done=true;
-    var x = makeR('c-scram', 'w-scram');
-    var renderer = x.renderer, camera = x.camera;
-    camera.position.set(0, 10, 16);
-    var scene = new THREE.Scene();
-    var orb = new Orbit(camera, document.getElementById('w-scram'));
-
-    scene.add(new THREE.AmbientLight(0x030310, 5));
-    var dl = new THREE.DirectionalLight(0x81c784, 2); dl.position.set(5, 8, 5); scene.add(dl);
-    var pl = new THREE.PointLight(0x4fc3f7, 10, 26); scene.add(pl);
-
-    var qubits = [];
-    function addNode(x2, y2, z2, ring) {
-      var m = new THREE.Mesh(
-        new THREE.SphereGeometry(ring === 0 ? 0.26 : 0.17, 10, 10),
-        new THREE.MeshStandardMaterial({ color: ring===0?0xffffff:0x334488, emissive: ring===0?0xffffff:0x334488, emissiveIntensity: ring===0?3.5:0.25, roughness: 0.3 })
-      );
-      m.position.set(x2, y2, z2); scene.add(m);
-      qubits.push({ mesh: m, pos: new THREE.Vector3(x2, y2, z2), ring: ring });
-    }
-    addNode(0, 0, 0, 0);
-    for (var ring = 1; ring <= 3; ring++) {
-      for (var s = 0; s < 6; s++) {
-        for (var k = 0; k < ring; k++) {
-          var a  = (s/6)*Math.PI*2 + Math.PI/6;
-          var na = ((s+1)/6)*Math.PI*2 + Math.PI/6;
-          var f2 = k / ring;
-          var qx = ring*2.15*(Math.cos(a)*(1-f2)+Math.cos(na)*f2);
-          var qz = ring*2.15*(Math.sin(a)*(1-f2)+Math.sin(na)*f2);
-          addNode(qx, 0, qz, ring);
-        }
-      }
-    }
-    var conns = [];
-    for (var i = 0; i < qubits.length; i++) {
-      for (var j = i+1; j < qubits.length; j++) {
-        if (qubits[i].pos.distanceTo(qubits[j].pos) < 2.3) {
-          var lg = new THREE.BufferGeometry().setFromPoints([qubits[i].pos, qubits[j].pos]);
-          var lm = new THREE.LineBasicMaterial({ color: 0x4fc3f7, transparent: true, opacity: 0.07 });
-          scene.add(new THREE.Line(lg, lm));
-          conns.push({ lm: lm, i: i, j: j });
-        }
-      }
-    }
-    scene.add(new THREE.GridHelper(22, 22, 0x0a1828, 0x061018));
-
-    var PERIOD = 220, fr = 0;
-    (function tick() {
-      simFrame('c-scram', tick);
-      fr = (fr + 1) % PERIOD;
-      var front = (fr/PERIOD)*15 - 0.5;
-      qubits.forEach(function(q) {
-        var d = q.pos.length(), atF = Math.abs(d-front) < 1.1, inF = d <= Math.max(0, front);
-        if (atF) {
-          q.mesh.material.color.setHex(0xffffff); q.mesh.material.emissive.setHex(0x81c784);
-          q.mesh.material.emissiveIntensity = 6.0; q.mesh.scale.setScalar(1.7);
-        } else if (inF) {
-          var lv = Math.max(0, 1-(front-d)/7.5);
-          var c2 = new THREE.Color().setHSL(0.6-lv*0.4, 1, 0.5+lv*0.2);
-          q.mesh.material.color.copy(c2); q.mesh.material.emissive.copy(c2);
-          q.mesh.material.emissiveIntensity = 1.2 + lv; q.mesh.scale.setScalar(1);
-        } else {
-          q.mesh.material.color.setHex(0x334488); q.mesh.material.emissive.setHex(0x334488);
-          q.mesh.material.emissiveIntensity = 0.2; q.mesh.scale.setScalar(1);
-        }
-      });
-      conns.forEach(function(c) { c.lm.opacity = qubits[c.i].pos.length() <= Math.max(0, front) ? 0.28 : 0.06; });
-      pl.position.set(Math.sin(fr*0.04)*5, 6, Math.cos(fr*0.04)*5);
-      orb.spin(0.002);
-      renderer.render(scene, camera);
-    }());
-};
-
-window._simInit.bang3d=function(){
- if(window._simInit.bang3d._done)return; window._simInit.bang3d._done=true;
-    var x = makeR('c-bang', 'w-bang');
-    var renderer = x.renderer, camera = x.camera;
-    camera.position.set(0, 10, 18);
-    var scene = new THREE.Scene();
-    var orb = new Orbit(camera, document.getElementById('w-bang'));
-
-    scene.add(new THREE.AmbientLight(0x050505, 4));
-    var pl  = new THREE.PointLight(0xffd700, 16, 32); pl.position.set(0, 3, 0);  scene.add(pl);
-    var pl2 = new THREE.PointLight(0x4fc3f7,  8, 22); pl2.position.set(-4, 6, 4); scene.add(pl2);
-
-    var SN = 500, sPos = new Float32Array(SN*3), sVel = [];
-    for (var i = 0; i < SN; i++) {
-      var th2 = Math.random()*Math.PI*2, ph3 = Math.acos(2*Math.random()-1), rv3 = Math.random()*5;
-      sPos[i*3]   = rv3*Math.sin(ph3)*Math.cos(th2);
-      sPos[i*3+1] = rv3*Math.sin(ph3)*Math.sin(th2);
-      sPos[i*3+2] = rv3*Math.cos(ph3);
-      sVel.push({ vx:(Math.random()-0.5)*0.04, vy:(Math.random()-0.5)*0.04, vz:(Math.random()-0.5)*0.04 });
-    }
-    var sGeo = new THREE.BufferGeometry(); sGeo.setAttribute('position', new THREE.BufferAttribute(sPos, 3));
-    var sMat = new THREE.PointsMaterial({ color: 0x4444bb, size: 0.13, transparent: true, opacity: 0.5 });
-    var subCloud = new THREE.Points(sGeo, sMat); scene.add(subCloud);
-
-    var tGlow = new THREE.Mesh(new THREE.SphereGeometry(0.55, 20, 20),
-      new THREE.MeshStandardMaterial({ color: 0xffd700, emissive: 0xffd700, emissiveIntensity: 0, roughness: 0.1 }));
-    tGlow.visible = false; scene.add(tGlow);
-
-    var LRES = 6, lattice = [];
-    for (var ix = -LRES; ix <= LRES; ix++) {
-      for (var iy = -LRES; iy <= LRES; iy++) {
-        for (var iz = -LRES; iz <= LRES; iz++) {
-          if (ix*ix+iy*iy+iz*iz > LRES*LRES) continue;
-          var nm = new THREE.Mesh(new THREE.SphereGeometry(0.1, 6, 6),
-            new THREE.MeshStandardMaterial({ color: 0x4fc3f7, emissive: 0x4fc3f7, emissiveIntensity: 1.5, roughness: 0.2 }));
-          var op = new THREE.Vector3(ix*1.05, iy*1.05, iz*1.05);
-          nm.position.copy(op); nm.visible = false; scene.add(nm);
-          lattice.push({ m: nm, op: op.clone(), dist: Math.sqrt(ix*ix+iy*iy+iz*iz) });
-        }
-      }
-    }
-    lattice.sort(function(a,b){ return a.dist - b.dist; });
-    scene.add(stars(1000, 85));
-
-    var PERIOD = 260, fr = 0;
-    (function tick() {
-      simFrame('c-bang', tick);
-      fr = (fr+1) % PERIOD;
-      var f = fr / PERIOD;
-
-      subCloud.visible = f < 0.65;
-      if (f < 0.65) {
-        var sp = sGeo.attributes.position;
-        for (var i = 0; i < SN; i++) {
-          sp.array[i*3]   += sVel[i].vx; sp.array[i*3+1] += sVel[i].vy; sp.array[i*3+2] += sVel[i].vz;
-          var rr = Math.sqrt(sp.array[i*3]*sp.array[i*3]+sp.array[i*3+1]*sp.array[i*3+1]+sp.array[i*3+2]*sp.array[i*3+2]);
-          if (rr > 6) { sVel[i].vx *= -0.8; sVel[i].vy *= -0.8; sVel[i].vz *= -0.8; }
-        }
-        sp.needsUpdate = true;
-        if (f < 0.25) { sMat.color.setHex(0x4444bb); sMat.opacity=0.5; tGlow.visible=false; pl.intensity=16; }
-        else if (f < 0.38) {
-          var tf=(f-0.25)/0.13;
-          sMat.color.setRGB(0.25+tf*0.75, 0.25+tf*0.45, 1); sMat.opacity=0.5+tf*0.45;
-          tGlow.visible=true; tGlow.material.emissiveIntensity=tf*8; pl.intensity=16+tf*45;
-        } else { sMat.opacity=Math.max(0,0.95-(f-0.38)/0.27); tGlow.visible=false; }
-      } else { tGlow.visible=false; }
-
-      if (f >= 0.38 && f < 0.7) {
-        var cf=(f-0.38)/0.32, maxD=cf*LRES*1.08;
-        lattice.forEach(function(node){
-          var show = node.dist <= maxD; node.m.visible = show;
-          if (show) { var mat2=Math.max(0,Math.min(1,(maxD-node.dist)/2)); node.m.material.emissiveIntensity=1.0+mat2*1.5; node.m.scale.setScalar(0.4+mat2*0.6); node.m.position.copy(node.op); }
-        });
-        pl.intensity = Math.max(16, 46-cf*30);
-      }
-      if (f >= 0.7) {
-        var ef=(f-0.7)/0.3;
-        lattice.forEach(function(node){
-          node.m.visible=true; node.m.material.emissiveIntensity=Math.max(0,2.0*(1-ef));
-          node.m.material.transparent=true; node.m.material.opacity=1-ef*0.75;
-          node.m.position.set(node.op.x*(1+ef*1.8), node.op.y*(1+ef*1.8), node.op.z*(1+ef*1.8));
-        });
-        pl.intensity=Math.max(4,16-ef*12);
-      }
-      if (f < 0.38) lattice.forEach(function(node){ node.m.visible=false; node.m.position.copy(node.op); });
-
-      pl.position.set(Math.sin(fr*0.03)*2.5, 3, Math.cos(fr*0.03)*2.5);
-      orb.spin(0.002);
-      renderer.render(scene, camera);
-    }());
-};
   </script>
 
 <script>
@@ -3299,6 +2842,7 @@ window._simInit.phimotion = function () {
 <!-- goatcounter:end -->
   <script src="back-to-top.js" defer></script>
 <script src="field-cut.js"></script>
+<script src="viz-sims.js?v=20261227"></script>
 <script>
 /* Simulation gallery: play tiles only while visible; click opens the matching panel. */
 (function () {
