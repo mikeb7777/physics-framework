@@ -16,7 +16,7 @@
 (function () {
   var T = {
     rc1: { program: 'COSMIC-005', id: 'COSMIC-005', topic: 'dark-energy', record: 'https://doi.org/10.5281/zenodo.22719514', stage: 'waiting', result: null,
-           inputs: ['DESI BAO', 'CMB'], target: '2026-12-01T09:00:00', targetLabel: 'est. analysis window opens', documented: '2026-09-12',
+           inputs: ['DESI BAO', 'CMB'], target: null, wait: 'in 2027', targetLabel: 'DESI results expected 2027', documented: '2026-09-12',
            screens: ['gauge', 'quadrant', 'history', 'review', 'timeline'],
            lamps: { green: '≥ DR2 3.1σ, in quadrant', yellow: '2–3.1σ, in quadrant', red: '< 2σ or out of quadrant' },
            big: { k: 'DR2 · before the test', v: '3.1', u: 'σ' },
@@ -25,13 +25,13 @@
            quadrant: { x: [-1.6, 0.2], y: [-3.5, 1.5], fit: { x: -0.42, sx: 0.21, y: -1.75, sy: 0.58, rho: -0.9, label: 'DR2' } },
            history: [['DR1', 'Apr 2024', 2.6], ['DR2', 'Mar 2025', 3.1], ['DR3', '2027', null]] },
     rc2: { program: 'COG-AUG I', id: null, topic: 'working-memory', record: null, stage: 'documented', result: null,
-           inputs: ['INTERNAL STUDY'], target: '2027-02-01T09:00:00', targetLabel: 'testing begins', documented: '2026-01-31',
+           inputs: ['INTERNAL STUDY'], target: null, targetLabel: 'ethics approval first', documented: '2026-01-31',
            screens: ['timeline', 'review'], lamps: { green: 'Transfer-rate advantage', yellow: 'Advantage in some modalities', red: 'No measurable advantage' } },
     rc3: { program: 'COSMIC-008', id: 'COSMIC-008', topic: 'cmb-polarization', record: null, stage: 'documented', result: null,
            inputs: ['SIMONS OBS'], target: '2027-03-01T14:00:00', targetLabel: 'est. first results', documented: '2026-05-01',
            screens: ['timeline', 'review'], lamps: { green: 'Signature at predicted scale', yellow: 'Pattern at another scale', red: 'No predicted pattern' } },
     rc4: { program: 'COSMIC-013', id: 'COSMIC-013', topic: 'landauer-biology', record: null, stage: 'documented', result: null,
-           inputs: ['INTERNAL STUDY'], target: '2027-04-01T12:00:00', targetLabel: 'testing window opens', documented: '2026-01-24',
+           inputs: ['INTERNAL STUDY'], target: null, targetLabel: 'ethics approval first', documented: '2026-01-24',
            screens: ['timeline', 'review'], lamps: { green: 'Landauer heat detected', yellow: 'Below predicted size', red: 'No detectable signal' } },
     rc9: { program: 'COSMIC-007', id: 'COSMIC-007', topic: null, record: 'https://doi.org/10.5281/zenodo.22720954', stage: 'waiting', result: null,
            inputs: ['RUBIN LSST', 'EUCLID'], target: '2028-07-01T12:00:00', targetLabel: 'est. Data Release 1', documented: '2026-09-12',
@@ -143,7 +143,7 @@
     return s;
   }
   function timeline(c) {
-    var s = frame('Timeline from documentation to the data'), a = new Date(c.documented), b = new Date(c.target), now = new Date();
+    var s = frame('Timeline from documentation to the data'), a = new Date(c.documented), now = new Date(), b = c.target ? new Date(c.target) : new Date(2 * now - a);
     var x0 = 20, x1 = W - 20, X = function (d) { return x0 + Math.min(1, Math.max(0, (d - a) / (b - a))) * (x1 - x0); }, y = 92;
     s.appendChild(el('line', { x1: x0, y1: y, x2: x1, y2: y, stroke: '#666', 'stroke-width': 6, 'stroke-linecap': 'round' }));
     s.appendChild(el('line', { x1: x0, y1: y, x2: X(now), y2: y, stroke: '#4dd2ff', 'stroke-width': 6, 'stroke-linecap': 'round' }));
@@ -153,10 +153,11 @@
     s.appendChild(tx('NOW', X(now), y - 22, { 'text-anchor': 'middle', fill: '#fff', 'font-size': 10 }));
     var f = function (d) { return d.toLocaleDateString(undefined, { month: 'short', year: 'numeric' }); };
     s.appendChild(tx((c.stage === 'waiting' ? 'Registered ' : 'Documented ') + f(a), x0, y + 26, { 'font-size': 9.5, fill: '#4dd2ff' }));
-    s.appendChild(tx(f(b), x1, y + 26, { 'text-anchor': 'end', 'font-size': 9.5, fill: '#ffe14d' }));
+    s.appendChild(tx(c.target ? f(b) : 'No date yet', x1, y + 26, { 'text-anchor': 'end', 'font-size': 9.5, fill: '#ffe14d' }));
     s.appendChild(tx(c.targetLabel, x1, y + 40, { 'text-anchor': 'end', 'font-size': 9, fill: '#ccc' }));
     var pct = Math.round(Math.min(1, Math.max(0, (now - a) / (b - a))) * 100);
-    s.appendChild(tx(pct + '% of the way to the data', W / 2, 24, { 'text-anchor': 'middle', 'font-size': 11, fill: '#7dff7a' }));
+    if (!c.target) pct = null;
+    s.appendChild(tx(pct === null ? (c.wait || 'Starts after ethics approval') : pct + '% of the way to the data', W / 2, 24, { 'text-anchor': 'middle', 'font-size': 11, fill: '#7dff7a' }));
     return s;
   }
   var DRAW = { gauge: gauge, quadrant: quadrant, history: history, review: review, timeline: timeline };
@@ -183,7 +184,7 @@
             '<div class="lg-main"><div class="lg-plot"></div><div class="lg-read">' +
               '<div class="ttl">READOUT</div>' +
               (c.big ? '<div class="lg-big"><span class="k">' + esc(c.big.k) + '</span><span class="v">' + esc(c.big.v) + '<span class="u"> ' + esc(c.big.u) + '</span></span></div>'
-                     : '<div class="lg-big"><span class="k">TO ' + esc(c.targetLabel.toUpperCase()) + '</span><span class="v dd">--<span class="u"> days</span></span></div>') +
+                     : '<div class="lg-big"><span class="k">' + (c.target ? 'TO ' : '') + esc(c.targetLabel.toUpperCase()) + '</span><span class="v dd">--<span class="u"> days</span></span></div>') +
               '<div class="lg-row"><i class="c" style="background:' + CH[0] + '"></i><span class="k">T−</span><span class="v cd">--</span></div>' +
               '<div class="lg-row"><i class="c" style="background:' + CH[1] + '"></i><span class="k">Papers 7 d</span><span class="v p7">' + (c.topic || c.id ? '--' : 'n/a') + '</span></div>' +
               '<div class="lg-row"><i class="c" style="background:' + CH[2] + '"></i><span class="k">Papers 30 d</span><span class="v p30">' + (c.topic || c.id ? '--' : 'n/a') + '</span></div>' +
@@ -247,6 +248,7 @@
   function tick(list) {
     var now = new Date(), clk = now.toLocaleString(undefined, { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
     list.forEach(function (L) {
+      if (!L.c.target) { L.lg.querySelector('.clk').textContent = clk; L.lg.querySelector('.cd').textContent = L.c.wait || 'on hold'; return; }
       var diff = new Date(L.c.target) - now, d = Math.max(0, Math.floor(diff / 864e5)), h = Math.max(0, Math.floor(diff % 864e5 / 36e5)),
           m = Math.max(0, Math.floor(diff % 36e5 / 6e4)), s = Math.max(0, Math.floor(diff % 6e4 / 1e3)), p2 = function (n) { return String(n).padStart(2, '0'); };
       L.lg.querySelector('.clk').textContent = clk;
