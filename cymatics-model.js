@@ -258,7 +258,7 @@
       .map(([gi, e]) => ({ l: GROUPS[gi].l, n: GROUPS[gi].n, x: GROUPS[gi].x, share: total > 0 ? e / total : 0 }))
       .sort((a, b) => b.share - a.share);
 
-    return { N, h, absP, inside, Fx, Fy, Fz, maxAbsP, maxF, shares };
+    return { N, h, pRe, pIm, absP, inside, Fx, Fy, Fz, maxAbsP, maxF, shares };
   }
 
   // trilinear force at a point (grid units in, same units out)

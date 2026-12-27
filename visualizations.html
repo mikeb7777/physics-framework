@@ -150,12 +150,56 @@
     @media (max-width: 560px) { .sg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; } .sg-label { font-size: .75rem; padding: 1rem .5rem .4rem; } }
 </style>
     <style id="chamber-model-style">
-      .ch-presets{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1rem;}
-      .ch-preset.is-on{background:#86f5b8;color:#06120c;border-color:#86f5b8;font-weight:700;}
-      .ch-select{font-size:.9rem;padding:.3rem .45rem;border-radius:4px;background:#1a1a2e;color:#fff;border:1px solid rgba(255,255,255,.35);}
-      #w-chamber{height:460px;}
-      #w-chamber canvas{height:100%;touch-action:none;}
-      @media (max-width:600px){#w-chamber{height:auto;aspect-ratio:1/1;max-width:100%;}#chamber-model .sim-label{flex-wrap:wrap;max-width:100%;}.ch-select{max-width:100%;}#ch-freq{width:9rem;max-width:100%;}#w-chamber .sim-tr{top:auto;bottom:8px;}}
+      #ch-panel{background:#070b18;border-radius:10px;overflow:hidden;color:#e8eef8;font-family:'IBM Plex Sans',system-ui,sans-serif;}
+      .foundation-inner #ch-panel canvas{background:transparent;}
+      .ch-stage{position:relative;height:clamp(440px,70vh,700px);background:radial-gradient(ellipse at 50% 46%,#13213c 0%,#0a1122 42%,#05070f 100%);}
+      #c-chamber{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y;}
+      #c-chamber:active{cursor:grabbing;}
+      #c-chamber:focus-visible{outline:3px solid #ffc64d;outline-offset:-3px;}
+      .ch-caption{position:absolute;left:1.5rem;top:1.25rem;max-width:19rem;pointer-events:none;}
+      #ch-title{font:600 clamp(1.5rem,2.6vw,2.1rem)/1.15 'Source Serif 4',Georgia,serif;color:#fff;}
+      .foundation-inner #ch-status{margin:.5rem 0 0;font-size:.88rem;line-height:1.5;color:#b9c6db;}
+      .ch-views{position:absolute;right:1rem;top:1rem;display:flex;flex-direction:column;align-items:flex-end;gap:.4rem;}
+      #ch-panel button{font:600 .86rem/1.2 'IBM Plex Sans',system-ui,sans-serif;color:#dbe5f5;background:rgba(20,30,52,.72);border:1px solid #33425f;border-radius:6px;padding:.55rem .8rem;min-height:40px;cursor:pointer;}
+      #ch-panel button:hover{border-color:#ffc64d;color:#fff;}
+      #ch-panel button:focus-visible,#ch-panel select:focus-visible,#ch-panel input:focus-visible{outline:3px solid #ffc64d;outline-offset:2px;}
+      #ch-panel button[aria-pressed="true"]{background:#ffc64d;border-color:#ffc64d;color:#1a1206;}
+      .ch-patterns{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid #1d2840;}
+      #ch-panel .ch-preset{display:grid;justify-items:center;gap:.15rem;padding:.8rem .3rem .7rem;border:0;border-right:1px solid #1d2840;border-radius:0;background:#0b1224;color:#c4d0e4;}
+      #ch-panel .ch-preset:last-child{border-right:0;}
+      #ch-panel .ch-preset svg{color:#7f92b3;}
+      #ch-panel .ch-preset:hover{background:#121c35;}
+      #ch-panel .ch-preset:focus-visible{outline-offset:-3px;}
+      #ch-panel .ch-preset.is-on{background:#1a2744;color:#fff;box-shadow:inset 0 3px 0 #ffc64d;}
+      #ch-panel .ch-preset.is-on svg{color:#ffc64d;}
+      .ch-hz{font-weight:500;font-size:.78rem;color:#93a4c0;font-variant-numeric:tabular-nums;}
+      .ch-dial{display:grid;grid-template-columns:auto 1fr 5.2rem;gap:1rem;align-items:center;padding:.9rem 1.25rem .3rem;border-top:1px solid #1d2840;font-size:.88rem;font-weight:600;}
+      .ch-dial output{text-align:right;font-variant-numeric:tabular-nums;color:#ffc64d;}
+      .ch-track{position:relative;height:40px;}
+      #ch-marks i{position:absolute;top:5px;width:2px;height:8px;margin-left:-1px;background:#7f92b3;}
+      #ch-marks{position:absolute;left:10px;right:10px;top:0;}
+      #ch-freq{position:absolute;inset:0;width:100%;height:40px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer;}
+      #ch-freq::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,#ffc64d var(--fill,30%),#2a3753 var(--fill,30%));}
+      #ch-freq::-moz-range-track{height:4px;border-radius:2px;background:#2a3753;} #ch-freq::-moz-range-progress{height:4px;background:#ffc64d;}
+      #ch-freq::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8px;border-radius:50%;background:#ffc64d;border:3px solid #070b18;}
+      #ch-freq::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#ffc64d;border:3px solid #070b18;}
+      .ch-options{display:flex;flex-wrap:wrap;gap:.6rem 1.1rem;align-items:center;padding:.6rem 1.25rem 1.1rem;font-size:.88rem;font-weight:600;}
+      .ch-options label{display:inline-flex;align-items:center;gap:.5rem;min-height:40px;cursor:pointer;}
+      .ch-options input[type=checkbox]{width:18px;height:18px;accent-color:#ffc64d;}
+      .ch-options select{font:600 .86rem 'IBM Plex Sans',system-ui,sans-serif;color:#e8eef8;background:#141e34;border:1px solid #33425f;border-radius:6px;padding:.5rem .6rem;min-height:40px;max-width:100%;}
+      .ch-seg{display:inline-flex;} #ch-panel .ch-seg button:first-child{border-radius:6px 0 0 6px;} #ch-panel .ch-seg button:last-child{border-radius:0 6px 6px 0;border-left:0;}
+      #ch-tour{margin-left:auto;}
+      .ch-key{list-style:none;margin:.9rem 0 1.5rem;padding:0;display:grid;gap:.35rem;font-size:.92rem;color:#2c3e50;}
+      .ch-key li{display:flex;gap:.7rem;align-items:baseline;} .ch-key span{flex:none;width:44px;height:10px;border-radius:5px;}
+      #ch-panel:fullscreen{display:flex;flex-direction:column;border-radius:0;} #ch-panel:fullscreen .ch-stage{flex:1;height:auto;min-height:0;}
+      @media (max-width:700px){
+        .ch-stage{height:auto;display:flex;flex-direction:column;background:#070b18;}
+        #c-chamber{position:relative;inset:auto;height:auto;aspect-ratio:1/1;background:radial-gradient(circle at 50% 50%,#13213c 0%,#0a1122 50%,#070b18 72%)!important;order:1;}
+        .ch-caption{position:static;order:0;max-width:none;padding:1rem 1rem .25rem;min-height:7.6rem;}
+        .ch-views{position:static;order:2;flex-direction:row;flex-wrap:wrap;justify-content:center;padding:.25rem .75rem 2.2rem;}
+        .ch-patterns{grid-template-columns:repeat(3,minmax(0,1fr));} #ch-panel .ch-preset{border-bottom:1px solid #1d2840;}
+        .ch-dial{grid-template-columns:1fr auto;padding:.9rem 1rem .3rem;} .ch-track{grid-column:1/-1;grid-row:2;} .ch-options{padding:.6rem 1rem 1.1rem;} #ch-tour{margin-left:0;}
+      }
     </style>
     <link rel="stylesheet" href="site-consistency.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -272,6 +316,16 @@
     .viz-lightbox figcaption { color:rgba(255,255,255,.85); margin-top:1rem; text-align:center; font-size:.95rem; }
     .viz-lightbox-close { position:absolute; top:1rem; right:1.25rem; background:none; border:none; color:#fff; font-size:2.2rem; cursor:pointer; line-height:1; }
     @media (max-width:600px) { .viz-legend { padding:1.25rem; } .category-title { font-size:1.45rem; } .viz-wm { font-size:10px; } }
+      @media (max-width:700px) {
+      .sim-wrap .sim-tr { display:none; }\n      .foundation-accordion[data-lazy-sim=nbi] .plot-container { padding-bottom:30px !important; }
+      .content-section { padding-left:1rem; padding-right:1rem; }
+      .foundation-inner { padding:1.25rem .9rem; }
+      .foundation-header { padding:1.1rem 1rem; }
+      .foundation-inner .plot-container { padding:10px !important; }
+      #w-four, #w-ent, #w-scram, #w-rot, #w-bang { height:auto !important; aspect-ratio:1/1; }
+    }
+    .foundation-header:focus-visible { outline:3px solid #f1e303; outline-offset:-4px; }
+    #bell-status, #sub-status, #bam-status, #nw-status, #phi-status { padding-bottom:1.6rem; }
   </style>
 </head>
 <body>
@@ -359,8 +413,8 @@
           <span class="sg-label">I · Sub-Planck substrate</span>
         </button>
         <button type="button" class="sg-tile" data-open="chamber">
-          <video muted loop playsinline preload="none" poster="sim-thumbs/c-chamber.jpg" data-src="sim-thumbs/c-chamber.mp4" aria-hidden="true"></video>
-          <span class="sg-label">Model · Acoustic chamber</span>
+          <video muted loop playsinline preload="none" poster="sim-thumbs/c-chamber.jpg?v=2" data-src="sim-thumbs/c-chamber.mp4?v=2" aria-hidden="true"></video>
+          <span class="sg-label">Sound without gravity</span>
         </button>
         <button type="button" class="sg-tile" data-open="nowwin">
           <video muted loop playsinline preload="none" poster="sim-thumbs/c-nowwin.jpg" data-src="sim-thumbs/c-nowwin.mp4" aria-hidden="true"></video>
@@ -509,39 +563,53 @@
       <div class="foundation-content">
         <div class="foundation-inner">
     <div class="figure-container">
-      <div class="figure-title">Model: Where Particles Gather in a Resonating Sphere Without Gravity</div>
-      <div class="highlight">
-        <p style="color:#1a1a2e;margin:0;font-size:1rem;line-height:1.85;"><strong style="color:#005ba5;font-weight:700;">What you are seeing:</strong> The chamber planned for the CYM-002 microgravity experiment: a 40 cm rigid-walled sphere with eight transducers at the corners of a cube. All eight (gold) are driven for the shells, and one set of four for the clusters. The model builds the sound field inside the sphere from its resonant modes and moves each particle (green) with the acoustic radiation force, which pushes small particles toward the low-energy regions of the field. Faint blue points mark where the pressure is zero.<br><br>
-        <strong style="color:#005ba5;font-weight:700;">Controls:</strong> The preset buttons tune the drive to the patterns in CYM-002 Predictions 1 to 3. Frequency sets the drive directly. Earth gravity shows why the experiment needs microgravity: at these frequencies gravity outweighs the acoustic force and the particles fall.<br><br>
-        <strong style="color:#005ba5;font-weight:700;">This is standard acoustics.</strong> It makes no framework assumptions. The predictions made from it are on the <a href="testing-schedule.html#cymatics-prediction" style="color:#005ba5;font-weight:600;">Testing Schedule</a>, and the experiment is described on the <a href="program-cymatics.html" style="color:#005ba5;font-weight:600;">program page</a>.</p>
-      </div>
-      <div class="plot-container" style="padding:16px;"><div class="viz-wm" aria-hidden="true">Ic&sup2; Research Institute &middot; Simulated</div>
-        <div class="sim-controls">
-          <label class="sim-label">Medium:
-            <select id="ch-medium" class="ch-select">
+      <div class="figure-title">Where particles gather in a resonating sphere without gravity</div>
+      <div id="ch-panel">
+        <div class="ch-stage" id="w-chamber">
+          <canvas id="c-chamber" tabindex="0" role="img" aria-label="Particles gathering inside a resonating sphere."></canvas>
+          <div class="ch-caption" aria-live="polite"><div id="ch-title">Loading the chamber</div><p id="ch-status">The sound field is being computed in your browser.</p></div>
+          <div class="ch-views">
+            <button type="button" id="ch-view">Line up the pattern</button>
+            <button type="button" id="ch-sound" aria-pressed="false">Hear the tone</button>
+            <button type="button" id="ch-full">Full screen</button>
+          </div>
+          <div class="viz-wm" aria-hidden="true">Ic&sup2; Research Institute &middot; Simulated</div>
+        </div>
+        <div class="ch-patterns" role="group" aria-label="Tune to a predicted pattern">
+          <button type="button" class="ch-preset is-on" data-preset="shell1" aria-pressed="true"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>One shell</span><span class="ch-hz">&nbsp;</span></button>
+          <button type="button" class="ch-preset" data-preset="shell2" aria-pressed="false"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Two shells</span><span class="ch-hz">&nbsp;</span></button>
+          <button type="button" class="ch-preset" data-preset="shell3" aria-pressed="false"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="9.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Three shells</span><span class="ch-hz">&nbsp;</span></button>
+          <button type="button" class="ch-preset" data-preset="four" aria-pressed="false"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="7.0" cy="7.0" r="2.4" fill="currentColor"/><circle cx="7.0" cy="17.0" r="2.4" fill="currentColor"/><circle cx="17.0" cy="7.0" r="2.4" fill="currentColor"/><circle cx="17.0" cy="17.0" r="2.4" fill="currentColor"/></svg><span>4 clusters</span><span class="ch-hz">&nbsp;</span></button>
+          <button type="button" class="ch-preset" data-preset="twelve" aria-pressed="false"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="5.0" cy="5.0" r="1.7" fill="currentColor"/><circle cx="5.0" cy="12.0" r="1.7" fill="currentColor"/><circle cx="5.0" cy="19.0" r="1.7" fill="currentColor"/><circle cx="12.0" cy="5.0" r="1.7" fill="currentColor"/><circle cx="12.0" cy="19.0" r="1.7" fill="currentColor"/><circle cx="19.0" cy="5.0" r="1.7" fill="currentColor"/><circle cx="19.0" cy="12.0" r="1.7" fill="currentColor"/><circle cx="19.0" cy="19.0" r="1.7" fill="currentColor"/></svg><span>12 clusters</span><span class="ch-hz">&nbsp;</span></button>
+          <button type="button" class="ch-preset" data-preset="twentyfour" aria-pressed="false"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="8.8" cy="8.8" r="1.4" fill="currentColor"/><circle cx="8.8" cy="15.2" r="1.4" fill="currentColor"/><circle cx="15.2" cy="8.8" r="1.4" fill="currentColor"/><circle cx="15.2" cy="15.2" r="1.4" fill="currentColor"/><circle cx="8.4" cy="3.0" r="1.4" fill="currentColor"/><circle cx="8.4" cy="21.0" r="1.4" fill="currentColor"/><circle cx="15.6" cy="3.0" r="1.4" fill="currentColor"/><circle cx="15.6" cy="21.0" r="1.4" fill="currentColor"/><circle cx="3.0" cy="8.4" r="1.4" fill="currentColor"/><circle cx="3.0" cy="15.6" r="1.4" fill="currentColor"/><circle cx="21.0" cy="8.4" r="1.4" fill="currentColor"/><circle cx="21.0" cy="15.6" r="1.4" fill="currentColor"/></svg><span>24 clusters</span><span class="ch-hz">&nbsp;</span></button>
+        </div>
+        <div class="ch-dial">
+          <label for="ch-freq">Tune by hand</label>
+          <div class="ch-track"><div id="ch-marks" aria-hidden="true"></div><input type="range" id="ch-freq" min="546" max="3139" step="1" value="1226"></div>
+          <output id="ch-freq-val" for="ch-freq">1,226 Hz</output>
+        </div>
+        <div class="ch-options">
+          <div class="ch-seg" role="group" aria-label="Speakers driven"><button type="button" data-drive="8" aria-pressed="true">Eight speakers</button><button type="button" data-drive="4" aria-pressed="false">Four</button></div>
+          <label><select id="ch-medium" aria-label="Particles and medium">
               <option value="mist">Water mist in air</option>
               <option value="bubbles">Soap bubbles in air</option>
               <option value="beads">Polystyrene beads in water</option>
-            </select>
-          </label>
-          <label class="sim-label">Frequency: <input type="range" id="ch-freq" min="160" max="3300" step="1" value="1226" style="vertical-align:middle;accent-color:#86f5b8;"> <span id="ch-freq-val" class="sim-val" style="color:#86f5b8;">1,226 Hz</span></label>
-          <label class="sim-label"><input type="checkbox" id="ch-gravity" style="vertical-align:middle;accent-color:#e53935;"> Earth gravity</label>
-          <button type="button" id="ch-scatter" class="viz-btn viz-btn-ghost">Scatter particles</button>
+            </select></label>
+          <label><input type="checkbox" id="ch-wave" checked> Show the sound wave</label>
+          <label><input type="checkbox" id="ch-gravity"> Earth gravity</label>
+          <button type="button" id="ch-scatter">Scatter</button>
+          <button type="button" id="ch-tour" aria-pressed="false">Play all six</button>
         </div>
-        <div class="ch-presets" role="group" aria-label="Tune to a predicted pattern">
-          <button type="button" class="viz-btn ch-preset is-on" data-preset="shell1">One shell</button>
-          <button type="button" class="viz-btn ch-preset" data-preset="shell2">Two shells</button>
-          <button type="button" class="viz-btn ch-preset" data-preset="shell3">Three shells</button>
-          <button type="button" class="viz-btn ch-preset" data-preset="four">Four clusters</button>
-          <button type="button" class="viz-btn ch-preset" data-preset="twelve">Twelve clusters</button>
-          <button type="button" class="viz-btn ch-preset" data-preset="twentyfour">Twenty-four clusters</button>
-        </div>
-        <div class="sim-wrap" id="w-chamber">
-          <canvas id="c-chamber" aria-label="Three-dimensional view of particles inside the resonating sphere. Drag to rotate."></canvas>
-          <div class="sim-tl"><div class="sim-live"><div class="sim-dot"></div>Live · drag to orbit</div></div>
-          <div class="sim-tr"><span class="sim-pill" id="ch-pill">40 cm sphere · Q 1,000</span></div>
-        </div>
-        <div id="ch-status" style="text-align:center;margin-top:8px;font-family:'Courier New',monospace;font-size:0.82em;color:#86f5b8;">Open this panel to load the chamber model.</div>
+      </div>
+      <ul class="ch-key">
+        <li><span style="background:linear-gradient(90deg,#ff9e29,#ffedb8,#4dccfa)"></span>Droplets, colored by distance from the center: gold inside, blue outside</li>
+        <li><span style="background:linear-gradient(90deg,#f54f3d,#0a0f1e 45%,#0a0f1e 55%,#33b8f2)"></span>The sound wave on one slice and on the far wall, slowed down: blue and red are the two halves of each swing, dark is silence</li>
+        <li><span style="background:#ffc64d"></span>Speakers that are on</li>
+      </ul>
+      <div class="highlight">
+        <p style="color:#1a1a2e;margin:0;font-size:1rem;line-height:1.85;"><strong style="color:#005ba5;font-weight:700;">What you are seeing:</strong> The chamber planned for the CYM-002 microgravity experiment: a 40 cm rigid-walled sphere with eight transducers at the corners of a cube. All eight (gold) are driven for the shells, and one set of four for the clusters. The model builds the sound field inside the sphere from its resonant modes and moves each droplet with the acoustic radiation force, which pushes small particles toward the low-energy regions of the field. The settling is sped up and evened out so you can watch it, and a little random motion keeps the droplets apart. Neither changes where they gather.<br><br>
+        <strong style="color:#005ba5;font-weight:700;">Controls:</strong> The six pictures tune the chamber to the patterns in CYM-002 Predictions 1 to 3. Tune by hand to see what happens in between; the small marks are resonances. Drag the sphere to turn it, or press Line up the pattern to look straight down one of its axes of symmetry. Earth gravity shows why the experiment needs microgravity: at these frequencies gravity outweighs the acoustic force and the particles fall.<br><br>
+        <strong style="color:#005ba5;font-weight:700;">This is standard acoustics.</strong> It makes no framework assumptions. The predictions made from it are on the <a href="testing-schedule.html#cymatics-prediction" style="color:#005ba5;font-weight:600;">Testing Schedule</a>, and the experiment is described on the <a href="program-cymatics.html" style="color:#005ba5;font-weight:600;">program page</a>.</p>
       </div>
       <div class="figure-caption">In the single-shell mode, water mist collects on a sphere at 0.59 of the radius, inside the pressure node at 0.70, because the radiation force also depends on how the air moves; in this rigid-wall model, polystyrene beads in water sit almost on the node. With four transducers tuned 0.2% below that mode, mist gathers into four clusters facing the transducers. At the next two resonances it forms twelve and then twenty-four clusters. The shell modes are not harmonics: two and three shells appear at 1.72 and 2.43 times the first shell frequency. The model assumes rigid walls, a chamber quality factor of 1,000 and a 3 kPa pressure amplitude. In water a thin wall is not rigid, so the positions shown for beads in water do not apply to a real thin-walled sphere. The model code is open: <a href="cymatics-model.js" style="color:#005ba5;">cymatics-model.js</a>.</div>
     </div>
@@ -659,8 +727,8 @@
     <div class="figure-container">
       <div class="figure-title">Sim H: Bell Inequality Violation: Local Hidden Variable Theory vs. Quantum Prediction vs. Framework</div>
       <div class="highlight">
-        <p style="color:#1a1a2e;margin:0;font-size:1rem;line-height:1.85;"><strong style="color:#005ba5;font-weight:700;">What you are seeing:</strong> Two entangled particles are measured at separated detectors. You choose the measurement angle for each detector. The chart shows three predictions: what a local hidden variable theory predicts (gray, the classical limit), what quantum mechanics predicts (teal), and what the COSMIC Framework adds (gold: identical to quantum mechanics, but with a substrate interpretation).<br><br>
-        <strong style="color:#005ba5;font-weight:700;">The key insight:</strong> When the angle difference is near 0° or 90°, the local and quantum predictions agree. Near 45° the gap is largest, and this is where Bell's theorem draws the sharpest line. The framework's reading: the correlations that violate local hidden variable predictions are not mysterious. They are the pre-geometric substrate showing through. The two particles were never locally separated at the substrate level, only at the spacetime level.<br><br>
+        <p style="color:#1a1a2e;margin:0;font-size:1rem;line-height:1.85;"><strong style="color:#005ba5;font-weight:700;">What you are seeing:</strong> Two entangled particles are measured at separated detectors. You choose the measurement angle for each detector. The chart shows three predictions: what a local hidden variable theory predicts (gray, the classical limit), what quantum mechanics predicts (teal), and what the COSMIC Framework adds (the same teal curve: identical to quantum mechanics, but with a substrate interpretation).<br><br>
+        <strong style="color:#005ba5;font-weight:700;">The key insight:</strong> At angle differences of 0°, 45° and 90° the local and quantum predictions agree. The gap is largest near 20° and 70°, and combining measurements at several angles is how Bell's theorem tells the two apart. The framework's reading: the correlations that violate local hidden variable predictions are not mysterious. They are the pre-geometric substrate showing through. The two particles were never locally separated at the substrate level, only at the spacetime level.<br><br>
         <strong style="color:#005ba5;font-weight:700;">Glossary terms:</strong> <a href="glossary.html#B" style="color:#005ba5;font-weight:600;">Bell Inequality</a> · <a href="glossary.html#E" style="color:#005ba5;font-weight:600;">Entanglement</a> · <a href="glossary.html#N" style="color:#005ba5;font-weight:600;">Non-locality</a> · <a href="glossary.html#P" style="color:#005ba5;font-weight:600;">Pre-geometric substrate</a></p>
       </div>
       <div class="plot-container" style="padding:16px;"><div class="viz-wm" aria-hidden="true">Ic&sup2; Research Institute &middot; Model</div>
@@ -678,7 +746,7 @@
         </div>
         <div id="bell-status" style="text-align:center;margin-top:8px;font-family: 'Courier New',monospace;font-size:0.82em;color:#4fc3f7;">Adjust the angle sliders to explore Bell inequality violations.</div>
       </div>
-      <div class="figure-caption">Move the angle sliders and watch the correlation curves. The gray band shows the maximum correlation allowed by any local hidden variable theory (Bell's limit). The teal quantum curve exceeds this limit between ~25° and ~65°. The gold framework curve is identical numerically but means something different: the violation is not a mystery about quantum mechanics. It is the pre-geometric substrate, which has no spatial separation, expressing itself through a geometry that cannot contain it.</div>
+      <div class="figure-caption">Move the angle sliders and watch the correlation curves. The dashed gray line is the simplest local hidden variable model. The teal quantum curve bows away from it, most strongly near 20° and 70°. The framework's curve is identical to the quantum one but means something different: the violation is not a mystery about quantum mechanics. It is the pre-geometric substrate, which has no spatial separation, expressing itself through a geometry that cannot contain it.</div>
     </div>
         </div>
       </div>
@@ -1343,6 +1411,13 @@ function viridis(t){
   <script>
 window._simInit={};
 
+/* Draw the next frame only while the canvas can be seen; otherwise look again in a moment. */
+function simFrame(id, fn) {
+  var c = document.getElementById(id), a = c && c.closest('.foundation-accordion'), b = c && c.getBoundingClientRect();
+  if (c && !document.hidden && (!a || a.classList.contains('active')) && b.bottom > 0 && b.top < window.innerHeight) return requestAnimationFrame(fn);
+  setTimeout(function () { simFrame(id, fn); }, 250);
+}
+
 /* ── Shared theme ── */
   var C = {
     teal:   '#4fc3f7',
@@ -1407,6 +1482,7 @@ window._simInit={};
     el.addEventListener('mousedown',  function(e){ dragging=true; ox=e.clientX; oy=e.clientY; });
     window.addEventListener('mouseup', function(){ dragging=false; });
     el.addEventListener('mousemove',  function(e){ if(!dragging) return; move(e.clientX-ox, e.clientY-oy); ox=e.clientX; oy=e.clientY; });
+    el.style.touchAction = 'pan-y';   /* a sideways drag turns it, an up or down drag scrolls the page */
     el.addEventListener('touchstart', function(e){ dragging=true; ox=e.touches[0].clientX; oy=e.touches[0].clientY; }, {passive:true});
     window.addEventListener('touchend', function(){ dragging=false; });
     el.addEventListener('touchmove',  function(e){ if(!dragging) return; move(e.touches[0].clientX-ox, e.touches[0].clientY-oy); ox=e.touches[0].clientX; oy=e.touches[0].clientY; }, {passive:true});
@@ -1465,8 +1541,8 @@ function initCanvas(id, callback) {
   if (!c) return;
   function doInit() {
     var DPR = window.devicePixelRatio || 1;
-    // Use innerWidth minus typical sidebar/padding. Cap at 900px.
-    var w = Math.min(Math.floor((window.innerWidth || 800) * 0.88), 900);
+    // As wide as the panel it sits in.
+    var w = Math.floor((c.parentElement && c.parentElement.clientWidth) || Math.min((window.innerWidth || 800) * 0.88, 900));
     var h = parseInt(c.style.height) || 320;
     c.width  = w * DPR;
     c.height = h * DPR;
@@ -1594,7 +1670,7 @@ initCanvas('c-bamboo', function(cv) {
       ctx.fill();
     }
 
-    bamRAF = requestAnimationFrame(draw);
+    simFrame('c-bamboo', draw);
   }
   requestAnimationFrame(draw);
   }); // end initCanvas callback
@@ -1620,6 +1696,9 @@ initCanvas('c-bell', function(cv) {
 
   if (slA) slA.addEventListener('input', update);
   if (slB) slB.addEventListener('input', update);
+
+  /* simplest local model: straight lines, +1 at 0 degrees, -1 at 90, back to +1 at 180 */
+  function bellLocal(deg) { return deg <= 90 ? 1 - deg / 45 : deg / 45 - 3; }
 
   function drawBell(selectedDiff) {
     ctx.fillStyle = '#030312';
@@ -1668,8 +1747,7 @@ initCanvas('c-bell', function(cv) {
     for (var i = 0; i <= N; i++) {
       var deg = (i / N) * 180;
       var th = deg * Math.PI / 180;
-      var val = 1 - (4 * th / Math.PI);  // linear local bound
-      val = Math.max(-1, Math.min(1, val));
+      var val = bellLocal(deg);
       if (i === 0) ctx.moveTo(toX(deg), toY(val));
       else ctx.lineTo(toX(deg), toY(val));
     }
@@ -1689,23 +1767,11 @@ initCanvas('c-bell', function(cv) {
     }
     ctx.stroke();
 
-    // Bell violation zone fill
-    ctx.save();
+    // the gap between the quantum curve and the local model
     ctx.beginPath();
-    for (var i = 0; i <= N; i++) {
-      var deg = (i / N) * 180;
-      var th = deg * Math.PI / 180;
-      var qVal = Math.cos(2 * th);
-      var lVal = Math.max(-1, 1 - (4 * th / Math.PI));
-      if (Math.abs(qVal) > Math.abs(lVal)) {
-        if (i === 0) ctx.moveTo(toX(deg), toY(qVal));
-        else ctx.lineTo(toX(deg), toY(qVal));
-      }
-    }
-    ctx.strokeStyle = 'rgba(255,215,0,0.0)';
-    ctx.fillStyle = 'rgba(255,107,107,0.08)';
-    ctx.fill();
-    ctx.restore();
+    for (var i = 0; i <= N; i++) { var dg = (i / N) * 180; ctx.lineTo(toX(dg), toY(Math.cos(dg * Math.PI / 90))); }
+    for (var i = N; i >= 0; i--) { var dg = (i / N) * 180; ctx.lineTo(toX(dg), toY(bellLocal(dg))); }
+    ctx.closePath(); ctx.fillStyle = 'rgba(255,107,107,0.28)'; ctx.fill();
 
     // Current angle indicator
     var xSel = toX(selectedDiff);
@@ -1718,16 +1784,16 @@ initCanvas('c-bell', function(cv) {
     // Current values
     var thSel = selectedDiff * Math.PI / 180;
     var qSel = Math.cos(2 * thSel);
-    var lSel = Math.max(-1, 1 - (4 * thSel / Math.PI));
+    var lSel = bellLocal(selectedDiff);
     var violated = Math.abs(qSel) > Math.abs(lSel) + 0.01;
 
     ctx.beginPath(); ctx.arc(xSel, toY(qSel), 6, 0, Math.PI * 2); ctx.fillStyle = '#4fc3f7'; ctx.fill();
     ctx.beginPath(); ctx.arc(xSel, toY(lSel), 6, 0, Math.PI * 2); ctx.fillStyle = 'rgba(150,150,170,0.9)'; ctx.fill();
 
     // Legend
-    ctx.font = '11px monospace'; ctx.textAlign = 'left';
-    ctx.fillStyle = 'rgba(150,150,170,0.8)'; ctx.fillText('Local hidden variable limit', padL + 4, padT + 14);
-    ctx.fillStyle = '#4fc3f7'; ctx.fillText('Quantum / COSMIC Framework', padL + 4, padT + 28);
+    ctx.font = (W < 500 ? '9' : '12') + 'px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillStyle = 'rgba(190,190,205,0.95)'; ctx.fillText(W < 500 ? 'Simplest local' : 'Simplest local hidden variable model', toX(90), padT + 18);
+    ctx.fillStyle = '#4fc3f7'; ctx.fillText(W < 500 ? 'Quantum / COSMIC' : 'Quantum / COSMIC Framework', toX(90), padT + 36);
 
     // Title
     ctx.fillStyle = '#ffd700'; ctx.font = 'bold 13px monospace'; ctx.textAlign = 'center';
@@ -1737,7 +1803,7 @@ initCanvas('c-bell', function(cv) {
     var statusEl = document.getElementById('bell-status');
     if (statusEl) {
       if (violated) {
-        statusEl.textContent = 'Bell inequality VIOLATED at Δθ = ' + Math.round(selectedDiff) + ': local hidden variables cannot explain this. Substrate connection confirmed.';
+        statusEl.textContent = 'At Δθ = ' + Math.round(selectedDiff) + '° the quantum correlation is stronger than the simplest local model gives.';
         statusEl.style.color = '#e53935';
       } else {
         statusEl.textContent = 'At Δθ = ' + Math.round(selectedDiff) + '°. The local and quantum predictions agree. No violation detectable here.';
@@ -1870,8 +1936,8 @@ initCanvas('c-subplanck', function(cv) {
       else { statusEl.textContent = 'Spacetime geometry established. Reset to repeat.'; statusEl.style.color = '#4fc3f7'; }
     }
 
-    if (pct < 100) requestAnimationFrame(drawSub);
-    else setTimeout(function() { resetSubplanck(); requestAnimationFrame(drawSub); }, 3000);
+    if (pct < 100) simFrame('c-subplanck', drawSub);
+    else setTimeout(function() { resetSubplanck(); simFrame('c-subplanck', drawSub); }, 3000);
   }
   requestAnimationFrame(drawSub);
   }); // end initCanvas callback
@@ -1974,8 +2040,8 @@ initCanvas('c-nbi', function(cv) {
 
     // Labels
     ctx.fillStyle = '#ffd700'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText('Biological Intelligence', half / 2, 40);
-    ctx.fillText('Non-Biological Intelligence', half + half / 2, 40);
+    ctx.fillText(W < 500 ? 'Biological' : 'Biological Intelligence', half / 2, 40);
+    ctx.fillText(W < 500 ? 'Non-Biological' : 'Non-Biological Intelligence', half + half / 2, 40);
 
     // Cognitive % labels
     var bioCogPct = Math.round((bioAlloc[4] / bioTotal) * 100);
@@ -1989,7 +2055,7 @@ initCanvas('c-nbi', function(cv) {
     ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(half, 30); ctx.lineTo(half, H - 20); ctx.stroke();
 
-    requestAnimationFrame(drawNBI);
+    simFrame('c-nbi', drawNBI);
   }
   requestAnimationFrame(drawNBI);
   }); // end initCanvas callback
@@ -2185,7 +2251,7 @@ window._simInit.fig1=function(){
 };
 
 window._simInit.fig2=function(){
- if(window._simInit.fig2._done)return; window._simInit.fig2._done=true;
+ if(window._simInit.fig2._done)return; window._simInit.fig2._done=true; setTimeout(function(){window._simInit.fig2b();},50);
     var c = ctx('constant-resonance');
     var freqs = [], piD = [], phiD = [], sq5D = [];
     for (var i = 0; i <= 80; i++) {
@@ -2215,7 +2281,6 @@ window._simInit.fig2=function(){
     });
 };
 
- window._simInit.fig2b && setTimeout(function(){window._simInit.fig2b();},50);
 
 window._simInit.fig2b=function(){
  if(window._simInit.fig2b._done)return; window._simInit.fig2b._done=true;
@@ -2371,7 +2436,7 @@ window._simInit.fig4=function(){
 };
 
 window._simInit.fig5=function(){
- if(window._simInit.fig5._done)return; window._simInit.fig5._done=true;
+ if(window._simInit.fig5._done)return; window._simInit.fig5._done=true; setTimeout(function(){window._simInit.fig5b();},50);
     var c = ctx('quantization-timeline');
     var labels=['Big Bang','Critical\nTransition','Particle\nFormation','Nucleosynthesis','Present'];
     var vals=[0,0.5,0.8,0.95,1.0];
@@ -2400,7 +2465,6 @@ window._simInit.fig5=function(){
     });
 };
 
- window._simInit.fig5b && setTimeout(function(){window._simInit.fig5b();},50);
 
 window._simInit.fig5b=function(){
  if(window._simInit.fig5b._done)return; window._simInit.fig5b._done=true;
@@ -2500,12 +2564,12 @@ window._simInit.fig7=function(){
       cx.globalAlpha=Math.min(1,p/0.25); cx.drawImage(sc,0,0); cx.globalAlpha=1;
 
       /* phase 0.25-0.65: filaments grow in */
-      var fp=Math.max(0,(p-0.25)/0.4);
+      var fp=Math.max(0,Math.min(1,(p-0.25)/0.4));
       var maxF=Math.floor(fp*filaments.length);
       cx.lineWidth=0.8;
       for(var fi=0;fi<maxF;fi++){
         var fl=filaments[fi];
-        var fa=fi===maxF-1?((fp*filaments.length)%1):1;
+        var fa=(fp<1&&fi===maxF-1)?((fp*filaments.length)%1):1;
         cx.globalAlpha=fl.baseAlpha*fa;
         cx.strokeStyle='rgba(79,195,247,1)';
         cx.beginPath(); cx.moveTo(nodes[fl.i].x,nodes[fl.i].y); cx.lineTo(nodes[fl.j].x,nodes[fl.j].y); cx.stroke();
@@ -2531,9 +2595,9 @@ window._simInit.fig7=function(){
       /* labels */
       cx.globalAlpha=Math.min(1,p*3);
       cx.fillStyle=C.teal; cx.font='bold 15px sans-serif'; cx.textAlign='center';
-      cx.fillText('Cosmic Web Network Topology  (100M–1B light-year scales)',W/2,18);
+      cx.fillText(W<500?'Cosmic web, 100M–1B light-years':'Cosmic Web Network Topology  (100M–1B light-year scales)',W/2,18);
       cx.fillStyle=C.label; cx.font='14px sans-serif';
-      cx.fillText('Galaxy clusters (gold nodes) connected by dark-matter filaments',W/2,H-6);
+      cx.fillText(W<500?'Gold: clusters. Blue: filaments':'Galaxy clusters (gold nodes) connected by dark-matter filaments',W/2,W<500?H-28:H-6);
       cx.globalAlpha=1;
 
       if(p<1) requestAnimationFrame(drawFrame);
@@ -2637,7 +2701,7 @@ window._simInit.ent3d=function(){
 
     var t = 0;
     (function tick() {
-      requestAnimationFrame(tick);
+      simFrame('c-ent', tick);
       t += 0.01;
       nodes.forEach(function(nd) {
         nd.mesh.position.x = nd.pos.x + Math.sin(t*0.25+nd.ph)*0.25;
@@ -2694,7 +2758,7 @@ window._simInit.rot3d=function(){
 
     var t = 0;
     (function tick() {
-      requestAnimationFrame(tick);
+      simFrame('c-rot', tick);
       t += 0.012;
       tor.rotation.y += 0.055; tor.rotation.x = Math.sin(t*0.5)*0.4;
       spk.position.set(Math.cos(t*3)*0.9, Math.sin(t*3)*0.9*Math.sin(tor.rotation.x+0.3), Math.sin(t*3)*0.9*Math.cos(tor.rotation.x+0.3));
@@ -2749,7 +2813,7 @@ window._simInit.four3d=function(){
 
     var t = 0;
     (function tick() {
-      requestAnimationFrame(tick);
+      simFrame('c-four', tick);
       t += 0.012;
       cores.forEach(function(c, i) { var s = 1+Math.sin(t*1.5+i*1.5)*0.1; c.mesh.scale.set(s,s,s); c.lp.intensity = 5+Math.sin(t+i)*2.5; });
       carriers.forEach(function(grp) {
@@ -2816,7 +2880,7 @@ window._simInit.scram3d=function(){
 
     var PERIOD = 220, fr = 0;
     (function tick() {
-      requestAnimationFrame(tick);
+      simFrame('c-scram', tick);
       fr = (fr + 1) % PERIOD;
       var front = (fr/PERIOD)*15 - 0.5;
       qubits.forEach(function(q) {
@@ -2887,7 +2951,7 @@ window._simInit.bang3d=function(){
 
     var PERIOD = 260, fr = 0;
     (function tick() {
-      requestAnimationFrame(tick);
+      simFrame('c-bang', tick);
       fr = (fr+1) % PERIOD;
       var f = fr / PERIOD;
 
@@ -2950,191 +3014,27 @@ window.addEventListener('load', function(){
   }, 400);
 });
 </script>
+<script>
+/* every panel can be opened from the keyboard */
+document.querySelectorAll('.foundation-header').forEach(function (h) {
+  h.tabIndex = 0; h.setAttribute('role', 'button');
+  if (!h.hasAttribute('aria-expanded')) h.setAttribute('aria-expanded', 'false');
+  h.addEventListener('keydown', function (e) { if (e.target === h && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggleFoundation(h); } });
+});
+</script>
 <script src="phone-menu.js" defer></script>
 <script>
-/* ── Experiment model: CYM-002 chamber (standard acoustics, loads cymatics-model.js on first open) ── */
+/* ── Experiment model: CYM-002 chamber. Physics in cymatics-model.js, picture in chamber-view.js ── */
 window._simInit = window._simInit || {};
 window._simInit.chamber = function () {
   if (window._simInit.chamber._done) return;
   window._simInit.chamber._done = true;
-  var status = document.getElementById('ch-status');
-  status.textContent = 'Loading the chamber model...';
-  var tag = document.createElement('script');
-  tag.src = 'cymatics-model.js?v=20261227';
-  tag.onload = start;
-  tag.onerror = function () { status.textContent = 'The chamber model could not load. Refresh the page to try again.'; };
-  document.head.appendChild(tag);
-
-  function start() {
-    var M = window.SphereModel;
-    if (!window.THREE || !M) { status.textContent = 'This browser could not start the 3D view.'; return; }
-    var A = 0.2, Q = 1000, P0 = 3000, NP = 6000;
-    var MEDIA = {
-      mist: { fluid: 'air', particle: 'water', R: 50e-6, label: 'air' },
-      bubbles: { fluid: 'air', particle: 'soapBubble', R: 1e-3, label: 'air' },
-      beads: { fluid: 'water', particle: 'polystyrene', R: 50e-6, label: 'water' }
-    };
-    var PRESETS = {
-      shell1: M.modeX(0, 1), shell2: M.modeX(0, 2), shell3: M.modeX(0, 3),
-      four: M.modeX(0, 1) * 0.998, twelve: M.modeX(3, 1), twentyfour: M.modeX(4, 1)
-    };
-    // all eight transducers for the shells, one tetrahedral set of four for the clusters
-    var CUBE = M.TETRA.concat(M.TETRA.map(function (v) { return v.map(function (u) { return -u; }); }));
-    var SY = { 4: M.TETRA.map(M.ylmAt), 8: CUBE.map(M.ylmAt) };
-    var FOUR = { four: 1, twelve: 1, twentyfour: 1 };
-    function drive(n) { return CUBE.slice(0, n).map(function () { return { re: 1, im: 0 }; }); }
-    var state = { medium: 'mist', x: PRESETS.shell1, gravity: false, n: 8 };
-    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var wrap = document.getElementById('w-chamber'), canvas = document.getElementById('c-chamber');
-    var acc = wrap.closest('.foundation-accordion');
-    var freq = document.getElementById('ch-freq'), freqVal = document.getElementById('ch-freq-val');
-
-    function c() { return M.FLUIDS[MEDIA[state.medium].fluid].c; }
-    function fOf(x) { return x * c() / (2 * Math.PI * A); }
-    function xOf(f) { return f * 2 * Math.PI * A / c(); }
-    function hz(f) { return Math.round(f).toLocaleString('en-US') + ' Hz'; }
-
-    var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    var scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x070b0a);
-    var camera = new THREE.PerspectiveCamera(34, 1, 0.1, 50);
-    camera.up.set(0, 0, 1);
-    var orbit = { theta: -0.65, phi: 1.2, dist: 4.4, drag: false, ox: 0, oy: 0 };
-    function placeCamera() {
-      camera.position.set(orbit.dist * Math.sin(orbit.phi) * Math.cos(orbit.theta), orbit.dist * Math.sin(orbit.phi) * Math.sin(orbit.theta), orbit.dist * Math.cos(orbit.phi));
-      camera.lookAt(0, 0, 0);
-    }
-    function dragTo(x, y) {
-      orbit.theta -= (x - orbit.ox) * 0.008;
-      orbit.phi = Math.max(0.1, Math.min(Math.PI - 0.1, orbit.phi - (y - orbit.oy) * 0.008));
-      orbit.ox = x; orbit.oy = y;
-    }
-    canvas.addEventListener('mousedown', function (e) { orbit.drag = true; orbit.ox = e.clientX; orbit.oy = e.clientY; });
-    window.addEventListener('mouseup', function () { orbit.drag = false; });
-    canvas.addEventListener('mousemove', function (e) { if (orbit.drag) dragTo(e.clientX, e.clientY); });
-    canvas.addEventListener('touchstart', function (e) { orbit.drag = true; orbit.ox = e.touches[0].clientX; orbit.oy = e.touches[0].clientY; }, { passive: true });
-    window.addEventListener('touchend', function () { orbit.drag = false; });
-    canvas.addEventListener('touchmove', function (e) { if (orbit.drag) dragTo(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
-
-    function resize() {
-      var r = wrap.getBoundingClientRect();
-      if (!r.width) return;
-      renderer.setSize(r.width, r.height, false);
-      camera.aspect = r.width / r.height;
-      camera.updateProjectionMatrix();
-    }
-    window.addEventListener('resize', resize);
-
-    var ringMat = new THREE.LineBasicMaterial({ color: 0x33463f });
-    [[0, 0, 0], [Math.PI / 2, 0, 0], [0, Math.PI / 2, 0]].forEach(function (rot) {
-      var pts = [];
-      for (var i = 0; i <= 160; i++) { var t = i / 160 * Math.PI * 2; pts.push(new THREE.Vector3(Math.cos(t), Math.sin(t), 0)); }
-      var line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), ringMat);
-      line.rotation.set(rot[0], rot[1], rot[2]);
-      scene.add(line);
-    });
-    scene.add(new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), new THREE.MeshBasicMaterial({ color: 0x9fd8c0, transparent: true, opacity: 0.035, depthWrite: false, side: THREE.BackSide })));
-    var tMat = new THREE.MeshBasicMaterial({ color: 0xf0a13a });
-    var tOff = new THREE.MeshBasicMaterial({ color: 0x4a4438 });
-    var speakers = CUBE.map(function (v) { var m = new THREE.Mesh(new THREE.SphereGeometry(0.045, 20, 14), tMat); m.position.set(v[0], v[1], v[2]); scene.add(m); return m; });
-
-    var dotCanvas = document.createElement('canvas'); dotCanvas.width = dotCanvas.height = 64;
-    var g2 = dotCanvas.getContext('2d'), gr = g2.createRadialGradient(32, 32, 0, 32, 32, 32);
-    gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.4, 'rgba(255,255,255,0.85)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
-    g2.fillStyle = gr; g2.fillRect(0, 0, 64, 64);
-    var dot = new THREE.CanvasTexture(dotCanvas);
-
-    var pos = new Float32Array(NP * 3);
-    var partGeo = new THREE.BufferGeometry(); partGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    scene.add(new THREE.Points(partGeo, new THREE.PointsMaterial({ color: 0x86f5b8, size: 0.026, map: dot, transparent: true, opacity: 0.85, depthWrite: false, blending: THREE.AdditiveBlending })));
-    var nodeGeo = new THREE.BufferGeometry();
-    scene.add(new THREE.Points(nodeGeo, new THREE.PointsMaterial({ color: 0x7f9fc4, size: 0.02, map: dot, transparent: true, opacity: 0.3, depthWrite: false, blending: THREE.AdditiveBlending })));
-
-    var field = null, budget = null, tmp = new Float64Array(3);
-    function scatter() {
-      for (var i = 0; i < NP; i++) {
-        var x, y, z;
-        do { x = Math.random() * 2 - 1; y = Math.random() * 2 - 1; z = Math.random() * 2 - 1; } while (x * x + y * y + z * z > 0.94);
-        pos[i * 3] = x; pos[i * 3 + 1] = y; pos[i * 3 + 2] = z;
-      }
-      partGeo.attributes.position.needsUpdate = true;
-    }
-    function step(n) {
-      if (!field || !(field.maxF > 0)) return;
-      var gw = state.gravity ? Math.min(budget.ratio, 6) : 0, s = 0.0035, inv = 1 / field.maxF;
-      for (var it = 0; it < n; it++) {
-        for (var i = 0; i < NP; i++) {
-          var o = i * 3, x = pos[o], y = pos[o + 1], z = pos[o + 2];
-          M.sampleForce(field, x, y, z, tmp);
-          var fx = tmp[0] * inv, fy = tmp[1] * inv, fz = tmp[2] * inv, fm = Math.sqrt(fx * fx + fy * fy + fz * fz);
-          if (fm > 1.5) { fx *= 1.5 / fm; fy *= 1.5 / fm; fz *= 1.5 / fm; }
-          x += s * fx + (Math.random() - 0.5) * 0.0012;
-          y += s * fy + (Math.random() - 0.5) * 0.0012;
-          z += s * (fz - gw) + (Math.random() - 0.5) * 0.0012;
-          var r = Math.sqrt(x * x + y * y + z * z);
-          if (r > 0.975) { var k = 0.975 / r; x *= k; y *= k; z *= k; }
-          pos[o] = x; pos[o + 1] = y; pos[o + 2] = z;
-        }
-      }
-      partGeo.attributes.position.needsUpdate = true;
-    }
-
-    function compute(fine) {
-      var md = MEDIA[state.medium];
-      var con = M.contrast(md.fluid, M.particleProps(md.particle, md.R, md.fluid));
-      speakers.forEach(function (m, i) { m.material = i < state.n ? tMat : tOff; });
-      field = M.field({ X: state.x, Q: Q, q: drive(state.n), sy: SY[state.n], f1: con.f1, f2: con.f2, N: fine ? 48 : 30 });
-      budget = M.forceBudget({ fluid: md.fluid, particle: md.particle, R: md.R, f: fOf(state.x), p0: P0 });
-      var nodes = M.nodePoints(field, 0.035, 30000);
-      nodeGeo.setAttribute('position', new THREE.BufferAttribute(nodes, 3));
-      nodeGeo.computeBoundingSphere();
-      var top = field.shares.slice(0, 2).filter(function (sh) { return sh.share >= 0.02; }).map(function (sh) {
-        var name = sh.n === 0 ? 'uniform compression' : (sh.l === 0 ? (sh.n === 1 ? 'one-shell mode' : sh.n + '-shell mode') : 'l = ' + sh.l + ' mode');
-        return name + ' ' + Math.round(sh.share * 100) + '%';
-      });
-      status.textContent = (state.n === 8 ? 'Eight' : 'Four') + ' transducers · ' + hz(fOf(state.x)) + ' · ka ' + state.x.toFixed(3) + ' · field: ' + top.join(', ') +
-        (state.gravity ? ' · Earth gravity is ' + budget.ratio.toFixed(1) + ' times the peak acoustic force' : ' · microgravity');
-      freqVal.textContent = hz(fOf(state.x));
-    }
-    function syncSlider() {
-      freq.min = Math.round(fOf(1.5)); freq.max = Math.round(fOf(12));
-      freq.value = Math.round(fOf(state.x));
-      document.getElementById('ch-pill').textContent = '40 cm sphere · ' + MEDIA[state.medium].label + ' · Q 1,000';
-    }
-    function markPreset(key) {
-      document.querySelectorAll('.ch-preset').forEach(function (b) { var on = b.getAttribute('data-preset') === key; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-    }
-
-    var pending = 0;
-    freq.addEventListener('input', function () {
-      state.x = xOf(+freq.value); markPreset(null);
-      if (!pending) pending = requestAnimationFrame(function () { pending = 0; compute(false); });
-    });
-    freq.addEventListener('change', function () { compute(true); });
-    document.getElementById('ch-medium').addEventListener('change', function (e) { state.medium = e.target.value; syncSlider(); compute(true); scatter(); step(160); });
-    document.getElementById('ch-gravity').addEventListener('change', function (e) { state.gravity = e.target.checked; compute(true); });
-    document.getElementById('ch-scatter').addEventListener('click', scatter);
-    document.querySelectorAll('.ch-preset').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var key = b.getAttribute('data-preset');
-        state.x = PRESETS[key]; state.n = FOUR[key] ? 4 : 8; markPreset(key); syncSlider(); compute(true); scatter(); step(160);
-      });
-    });
-
-    resize(); placeCamera(); syncSlider(); compute(true); scatter(); step(260);
-    (function frame() {
-      requestAnimationFrame(frame);
-      if (!acc.classList.contains('active')) return;
-      var r = wrap.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > window.innerHeight) return;
-      if (r.width && Math.abs(renderer.domElement.width / (window.devicePixelRatio > 2 ? 2 : (window.devicePixelRatio || 1)) - r.width) > 2) resize();
-      step(2);
-      if (!orbit.drag && !reduced) orbit.theta += 0.0025;
-      placeCamera();
-      renderer.render(scene, camera);
-    })();
+  function load(src, next) {
+    var tag = document.createElement('script'); tag.src = src; tag.onload = next;
+    tag.onerror = function () { document.getElementById('ch-title').textContent = 'The chamber could not load'; document.getElementById('ch-status').textContent = 'Refresh the page to try again.'; };
+    document.head.appendChild(tag);
   }
+  load('cymatics-model.js?v=20261227b', function () { load('chamber-view.js?v=20261227', function () { window.startChamber(); }); });
 };
 
 /* ══════════════════════════════════════════════════════════
@@ -3247,9 +3147,9 @@ window._simInit.nowwin = function () {
         ['#ffb74d', 'happened, not conscious yet'],
         ['rgba(255,255,255,.22)', 'gone']
       ];
-      var cw = W / keys.length;
+      var cw = W < 500 ? 0 : W / keys.length;   // side by side, or stacked on a phone
       for (var k = 0; k < keys.length; k++) {
-        var kx = cw * k + 22;
+        var kx = cw * k + 22; if (!cw) ly2 = H - 48 + k * 18;
         ctx.beginPath(); ctx.arc(kx, ly2 - 4, 5, 0, Math.PI * 2);
         ctx.fillStyle = keys[k][0]; ctx.fill();
         label(keys[k][1], kx + 13, ly2, 'rgba(255,255,255,.62)', 11, 'left');
