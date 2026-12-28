@@ -387,7 +387,7 @@ footer:not(.rb-a):not(.rb-b) { padding-top: var(--band); margin-top: 0; }
    and footer links a finger can hit. The :not() clauses only add weight. */
 .pm-toggle, .pm-menu { display: none; }
 
-@media (max-width: 900px) {
+@media (max-width: 1120px) {
   .site-header[data-phone-menu] .main-navigation { display: none; }
   .site-header[data-phone-menu] .header-container {
     display: flex; align-items: center; justify-content: space-between;
@@ -461,6 +461,28 @@ header nav a { white-space: nowrap; }
   .site-header .main-navigation ul, header nav ul { gap: .95rem !important; column-gap: .95rem !important; }
   .site-header .main-navigation ul li, header nav ul li { margin-left: 0 !important; margin-right: 0 !important; }
   header nav .ml-word { display: none; }
+}
+/* 28 Dec 2026: between a tablet and a small laptop the twelve links were wider
+   than the screen, and Login was cut off. Below 1120px the menu button takes
+   over; up to 1200px the links sit closer together. */
+@media (min-width: 769px) and (max-width: 1120px) {
+  header:has(.hamburger):has(nav) nav:not(.mobile-menu):not(.mobile-nav) { display: none !important; }
+  header:has(nav) .hamburger:not(.rb-a) { display: flex !important; flex-direction: column; }
+  body:has(header nav):has(header .hamburger) .mobile-menu { display: block !important; }
+  .mobile-menu:not(.active) { border: 0 !important; box-shadow: none !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+}
+@media (min-width: 1121px) and (max-width: 1200px) {
+  .site-header:not(.bigtoe-header) .header-container { padding-left: 1rem; padding-right: 1rem; }
+  .site-header:not(.bigtoe-header) .main-navigation ul { gap: .6rem !important; column-gap: .6rem !important; }
+}
+/* the menu list was cut off after Contribute; it now fits, and scrolls on short screens */
+body .mobile-menu.active { max-height: calc(100vh - 64px); overflow-y: auto; }
+/* the centred menu row on About, Contribute, Events and Terms: Login stays on the same line */
+@media (min-width: 969px) {
+  .logo-navbar .ml-word { display: none; }
+  .logo-navbar ul { gap: .9rem !important; flex-wrap: nowrap !important; }
+  .logo-navbar ul li { margin: 0 !important; }
+  .logo-navbar a { white-space: nowrap; }
 }
 /* == header-fit:end == */
 
@@ -598,7 +620,7 @@ html:has(.bigtoe-header) { scroll-padding-top: 7rem; }
 }
 @media (max-width: 560px) { .family-bar ul { justify-content: center; } .family-bar li.fb-contribute { margin-right: 0 !important; } }
 /* the Quest has three links, so its menu stays out until phone width */
-@media (min-width: 901px) and (max-width: 1100px) {
+@media (min-width: 901px) and (max-width: 1120px) {
   .quest-header.bigtoe-header[data-phone-menu] .main-navigation { display: block; }
   .quest-header.bigtoe-header .pm-toggle { display: none; }
 }

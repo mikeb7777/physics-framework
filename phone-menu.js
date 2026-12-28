@@ -1,6 +1,6 @@
 // Phone menu for the pages whose header was built without one.
 //
-// A header opts in with data-phone-menu. Below 900px the stylesheet hides its
+// A header opts in with data-phone-menu. Below 1120px the stylesheet hides its
 // row of links and this script supplies the button and a drop-down list,
 // copied from those same links so the two can never disagree. Pages that
 // already carry a hamburger of their own are left alone.
@@ -74,5 +74,5 @@
   btn.addEventListener('click', function () { set(!menu.classList.contains('open')); });
   menu.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
-  window.addEventListener('resize', function () { if (window.innerWidth > (header.classList.contains("bigtoe-header") ? 1100 : 900)) set(false); });
+  window.addEventListener('resize', function () { if (window.innerWidth > (header.classList.contains("bigtoe-header") ? 1100 : 1120)) set(false); });
 })();
